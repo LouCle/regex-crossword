@@ -1164,7 +1164,7 @@ function toggleRuleDone() {
   }
   localSave(doneKey(), done);
 }
-// Hint mode: double-click a cell to toggle. A hint cell holds free text,
+// Hint mode: press space (or double-click) in a cell to toggle. A hint cell holds free text,
 // shown in yellow, and counts as empty for the regexes. The cell's normal
 // letter and its hint text are both remembered across toggles.
 var HINT_MAX_FONT = 24;      // a single character: same size as a normal letter
@@ -1229,6 +1229,37 @@ function onHintInput() {
   hints[this.id] = rec;
   localSave(hintKey(), hints);
   fitHint(this);
+}
+// Space toggles hint mode in the selected cell. Phone keyboards often send
+// no usable key code, so three routes are covered: keydown (desktop),
+// beforeinput (most mobile browsers) and, as a fallback, an input event
+// that already inserted the space (undone by restoring the previous value).
+function onCellKeyDown(event) {
+  if (event.which == 32 || event.key == ' ') {
+    event.preventDefault();
+    toggleHint.call(this);
+    rememberValue.call(this);
+  }
+}
+function onCellBeforeInput(event) {
+  if (event.data && event.data.indexOf(' ') >= 0) {
+    event.preventDefault();
+    toggleHint.call(this);
+    rememberValue.call(this);
+  }
+}
+function rememberValue() {
+  $(this).data('prev', this.value);
+}
+function onCellInput() {
+  if (this.value.indexOf(' ') >= 0) {
+    var prev = $(this).data('prev');
+    this.value = prev !== undefined ? prev : this.value.replace(/ /g, '');
+    toggleHint.call(this);
+  } else {
+    onHintInput.call(this);
+  }
+  rememberValue.call(this);
 }
 // Yellow dot on normal-mode cells that have hint text stored
 function refreshHintDots() {
@@ -1663,8 +1694,12 @@ function init() {
   applyRuleDone();
   $('.cell_input').dblclick(toggleHint);
   $('.cell_input').mousedown(onCellMouseDown);
-  $('.cell_input').bind('input', onHintInput);
+  $('.cell_input').keydown(onCellKeyDown);
+  $('.cell_input').each(function() { this.addEventListener('beforeinput', onCellBeforeInput); });
+  $('.cell_input').bind('input', onCellInput);
   applyHints();
+  $('.cell_input').each(rememberValue);
+  $('.cell_input').focus(rememberValue);
   if (use_editor) {
     $('.no_edit').hide();
     $('#make_link').click(function() {
@@ -1734,6 +1769,11 @@ body
   margin-top: 8px;
   font-family: "DejaVu Sans Mono", "JetBrains Mono", Menlo, Consolas, monospace;
   letter-spacing: 1px;
+}
+#help {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #666;
 }
 #board_table {
   margin: 0 auto;
@@ -1939,6 +1979,7 @@ span {
       <button id="reset">Reset</button>
       <span id="puzzle_credit"></span>
       <div id="alphabet"></div>
+      <div id="help">Space (or double-click) in a cell toggles hint mode: free notes, shown in yellow, ignored by the clues.</div>
     </div>
     <table id="board_table"><tbody><tr><td id="board" align="center"></td></tr></tbody></table>
     <div id="debug"></div>
