@@ -1785,6 +1785,9 @@ function onFocusCell() {
   var x = y > mid ? b + a - mid : b;
   var z = y < mid ? b - a + mid : b;
 
+  // Row from the top, cell from the left, both counted from 1
+  $('#cell_position').text('R' + (a + 1) + ' C' + (b + 1));
+
   // Set the relevant rules as highlighted
   $('#rule_x_' + x).addClass('highlighted');
   $('#rule_y_' + y).addClass('highlighted');
@@ -2113,6 +2116,22 @@ body
   font-size: 13px;
   color: #666;
 }
+/* position of the last selected cell, pinned to the corner of the window */
+#cell_position {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 10;
+  padding: 3px 8px;
+  font-size: 15px;
+  background: #1b2030;
+  border: 1px solid var(--grid);
+  border-radius: 4px;
+  pointer-events: none;
+}
+#cell_position:empty {
+  display: none;
+}
 #board_table {
   margin: 0 auto;
   padding-bottom: 225px;
@@ -2329,6 +2348,7 @@ span {
       <div id="help">Space (or double-click) in a cell toggles hint mode: free notes, shown in yellow, ignored by the clues.</div>
     </div>
     <table id="board_table"><tbody><tr><td id="board" align="center"></td></tr></tbody></table>
+    <div id="cell_position"></div>
     <div id="debug"></div>
     <footer id="footer">
       Inspired by <a href="https://jimbly.github.io/regex-crossword/">Jimbly's Regex Crossword</a>
