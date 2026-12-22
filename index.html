@@ -1856,6 +1856,16 @@ function ruleInput(axis, idx) {
   return form + '<input name="rule" value="' + escapeHtml(board_data[axis][idx]) + '"/></form>';
 }
 
+// Clue numbers run clockwise from the top-left clue (x0) round to the first row (y0)
+function ruleNumber(axis, idx) {
+  if (axis == 'x') {
+    return idx + 1;                 // top, then upper right
+  } else if (axis == 'z') {
+    return 2 * size - idx;          // lower right, then bottom (right to left)
+  }
+  return 3 * size - idx;            // left side, bottom to top
+}
+
 function ruleDisplay(axis, idx) {
   var open = '';
   var close = '';
@@ -1863,7 +1873,10 @@ function ruleDisplay(axis, idx) {
     open = '<span ondblclick="editRule(\'' + axis + '\', ' + idx + ');">';
     close = '</span>';
   }
-  return open + '<span class="rule_text">' + escapeHtml(board_data[axis][idx]) + '</span>' + close;
+  var text = open + '<span class="rule_text">' + escapeHtml(board_data[axis][idx]) + '</span>' + close;
+  var num = '<span class="rule_num">' + ruleNumber(axis, idx) + '</span>';
+  // on the end furthest from the board
+  return axis == 'y' ? num + text : text + num;
 }
 
 function getSearchParams(){
@@ -2102,13 +2115,13 @@ body
 }
 #board_table {
   margin: 0 auto;
-  padding-bottom: 150px;
+  padding-bottom: 225px;
 }
 
 #board {
   padding-left: 200px;
   padding-right: 200px;
-  padding-top: 200px;
+  padding-top: 255px;
 }
 .cell_input,
 .rule {
@@ -2269,6 +2282,15 @@ body
 .rule {
   cursor: pointer;
   user-select: none;
+}
+/* clue number, at the end of the clue furthest from the board */
+.rule_num {
+  margin: 0 10px;
+  font-family: "Helvetica Neue", "Segoe UI", Roboto, "Noto Sans", "Open Sans", Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0;
+  color: #a4a9b5;
 }
 /* done: black bar with a light outline, drawn over the regex (text keeps its match colour) */
 .rule_text {
