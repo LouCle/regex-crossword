@@ -2032,6 +2032,84 @@ var generated_boards = {
    }
   ]
  },
+ "ring7-1": {
+  "size": 13,
+  "n": 7,
+  "author": "generator (seed 10)",
+  "alphabet": "ABCDILNOQSTVZ",
+  "difficulty": "medium",
+  "x": [
+   ".*D.*B.*",
+   "([BV]|[BTVZ]B)*",
+   "(CIA|BA|BS)*",
+   "(DO|BA)*",
+   "([BLNO]|[^IOT])+",
+   "(..)(TB|\\1|BA)*",
+   "([DLNQST]|(.)\\2)*",
+   "(III|OQ|B)*.?",
+   ".*",
+   "(ZI|LT|DB|[DO]O|[LV]T)*",
+   "(TAB|QBI|VO)*.?",
+   ".*",
+   ".*I.*"
+  ],
+  "y": [
+   "(AA|AB|BAB)*",
+   "C*B*",
+   "(IQ|ABB|ABA)*.?",
+   ".*(.)\\1[BIOST]*\\1.*",
+   "([^Z]|ZV)*",
+   ".*(.)(.)(.)\\1\\2.*",
+   ".*[LOSTV][^NQ]*[BIT]O.*",
+   ".*(.)([^V]).\\2\\1.*",
+   "([OS]I|AS|BO|AL|[BO]B)*.",
+   "[DLQSTZ]*",
+   "([^T]|TV)*",
+   "[BIN]*",
+   "(B|[BCSV]AD|Q[LNO])*.?"
+  ],
+  "z": [
+   "(DL|[AI]|ZBB)*.?",
+   "(DBS|B|OLD)*[BDLOS]?",
+   "(ABB|BB|TNB)*.?",
+   "(I[BD]|A[ADV]|S[DO]|BB)*",
+   "(BS|QTB|ABC)*[ABCQST]?",
+   "(B[BLV]|IA?|[ALV]T|SV?)+",
+   "[ABIT]*",
+   ".*",
+   "[^ISV]*",
+   "A[BDIQSZ]*",
+   ".([BO][TV]|IA|[BOQTV]I)*",
+   "(S[NQV]|QO|AB|ZO)*",
+   "([LS]L|B[BV]Z|IV)*"
+  ],
+  "rings": [
+   {
+    "radius": 1,
+    "clue": ".*C.*T.*I.*"
+   },
+   {
+    "radius": 2,
+    "clue": "[ADZ].*A"
+   },
+   {
+    "radius": 3,
+    "clue": "(.)(.)..\\1D\\2.*"
+   },
+   {
+    "radius": 4,
+    "clue": "(.)(.)(.)\\2\\3B.*"
+   },
+   {
+    "radius": 5,
+    "clue": "(.)(.)L\\2\\1.*"
+   },
+   {
+    "radius": 6,
+    "clue": "([ANT])(.)Z\\1\\1.*"
+   }
+  ]
+ },
  "tile-1": {
   "size": 5,
   "n": 3,
@@ -2328,6 +2406,11 @@ var catalogue = [
     "id": "hex4-h1",
     "title": "Backtracking",
     "stars": 6
+   },
+   {
+    "id": "ring7-1",
+    "title": "Inferno",
+    "stars": 7
    },
    {
     "id": "hex5-vh1",
@@ -3455,6 +3538,7 @@ function openBoard() {
   }
   lines.push(row.join(''));
   $('#board').html(lines.join('<br/>'));
+  $('#rings').toggleClass('many', (board_data.rings || []).length > 4);
   $.each(board_data.rings || [], function(idx, ring) {
     $.each(ringCells(ring.radius), function(_, c) {
       $('#wrap_cell_' + c[0] + '_' + c[1]).addClass('ring-cell ring-' + idx);
@@ -4388,6 +4472,9 @@ body
 .ring-0 { --ring: 120, 140, 190; }
 .ring-1 { --ring: 85, 150, 140; }
 .ring-2 { --ring: 150, 110, 150; }
+.ring-3 { --ring: 178, 118, 72; }
+.ring-4 { --ring: 122, 134, 70; }
+.ring-5 { --ring: 182, 84, 94; }
 .cell.ring-cell::after { background-color: color-mix(in srgb, rgb(var(--ring)) 42%, var(--cell)); }
 .cell.ring-cell:where(.ring-on)::after { background-color: color-mix(in srgb, rgb(var(--ring)) 70%, var(--cell)); }
 /* cells in the focused cell's row / diagonals */
@@ -4507,6 +4594,9 @@ body
   gap: 4px 12px;
   padding: 4px 10px;
 }
+/* five or six rings: three to a row */
+#rings.many { display: grid; grid-template-columns: repeat(3, auto); }
+#rings.many .ring_row { justify-content: flex-start; }
 /* a sample of the ring's cell colour */
 .ring_row::before {
   content: "";
@@ -4588,6 +4678,10 @@ span {
 .phone .ring_row { flex: 1 0 auto; box-sizing: border-box; max-width: 100%; }
 .phone .ring_row:not(:only-child) .rule_r { font-size: 17px; }
 .phone .ring_row { padding: 6px 8px; }
+.phone #rings.many { display: grid; grid-template-columns: auto auto; }
+.phone #rings.many .ring_row { justify-content: flex-start; flex-wrap: nowrap; padding: 4px 6px; gap: 8px; }
+.phone #rings.many .rule_r { font-size: 14px; }
+.phone #rings.many .ring_row::before { flex: none; width: 14px; height: 16px; }
 .phone #cell_position { position: absolute; left: 8px; bottom: 6px; font-size: 13px; }
 .phone #tools { position: absolute; right: 8px; bottom: 6px; }
 .phone #tools button { height: 42px; padding: 0 13px; }
