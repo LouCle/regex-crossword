@@ -1449,6 +1449,46 @@ var generated_boards = {
    "(YC|TIC|IUH)*",
    "[CJQV]*"
   ]
+ },
+ "ring4-1": {
+  "size": 7,
+  "n": 4,
+  "author": "generator (seed 18)",
+  "alphabet": "CGIJLMPR",
+  "difficulty": "easy",
+  "x": [
+   "(G|MI|C)*",
+   "(CI?|G|P)*",
+   "(.)\\1.*",
+   "[IP].*",
+   "([JPR]R|[JPR]G)*",
+   "(.)(.).*\\2\\1",
+   "(GG|CC)*"
+  ],
+  "y": [
+   "[CG]*CG*",
+   "(I|CMJ)*.?",
+   "[^CJL]*",
+   "[^IP]*",
+   "(R[GP]|IJ|JP|PR)*",
+   ".(RR|GG)*",
+   "[MP].*"
+  ],
+  "z": [
+   "(PR[PR]|[GR])*",
+   "[CJMR](CR|RJ)*",
+   ".*(.)[GMR]\\1.*",
+   "([^J]|JJG)*",
+   "G.*",
+   "(G|JPG)*",
+   "G*R*"
+  ],
+  "rings": [
+   {
+    "radius": 1,
+    "clue": "J*I*R*"
+   }
+  ]
  }
 };
 /* END GENERATED PUZZLES */
@@ -1902,6 +1942,31 @@ function strReverse(str) {
   return ret;
 }
 
+// Ring clues (optional, board_data.rings): the cells at a given distance from the
+// centre, clockwise from the top-left corner. The clue may start at any of them.
+function ringCells(radius) {
+  var top = mid - radius, bottom = mid + radius;
+  var left = mid - radius;   // the ring's first cell in every row it touches
+  function right(row) { return left + 2 * radius - Math.abs(row - mid); }
+  var out = [], ii, jj;
+  for (jj = left; jj <= right(top); ++jj) { out.push([top, jj]); }
+  for (ii = top + 1; ii < bottom; ++ii) { out.push([ii, right(ii)]); }
+  for (jj = right(bottom); jj >= left; --jj) { out.push([bottom, jj]); }
+  for (ii = bottom - 1; ii > top; --ii) { out.push([ii, left]); }
+  return out;
+}
+function checkRings() {
+  $.each(board_data.rings || [], function(idx, ring) {
+    var regex = new RegExp('^(?:' + ring.clue + ')$');
+    var str = $.map(ringCells(ring.radius), function(c) { return user_data.rows[c[0]][c[1]]; }).join('');
+    var match = false;
+    for (var start = 0; start < str.length; ++start) {
+      match = match || regex.test(str.slice(start) + str.slice(0, start));
+    }
+    $('#rule_r_' + idx).addClass(match ? 'match' : 'nomatch').removeClass(match ? 'nomatch' : 'match');
+  });
+}
+
 function checkRules() {
   var ii;
   var debug = [];
@@ -1957,6 +2022,9 @@ function checkRules() {
 
   }
   $('#debug').html(debug.join('<br/>'));
+  if (board_data.rings) {
+    checkRings();
+  }
 }
 
 function checkArrowKeys(elem, event) {
@@ -2056,6 +2124,11 @@ function onFocusCell() {
   $('#rule_z_' + z).addClass('highlighted');
 
   $('.line-cell').removeClass('line-cell');
+  $.each(board_data.rings || [], function(idx, ring) {
+    var on = $.grep(ringCells(ring.radius), function(c) { return c[0] == a && c[1] == b; }).length > 0;
+    $('#rule_r_' + idx).toggleClass('highlighted', on);
+    $('.ring-' + idx).toggleClass('ring-on', on);
+  });
 
   function highlightCell(a, b) {
     $('#wrap_cell_' + a + '_' + b).addClass('line-cell');
@@ -2182,7 +2255,8 @@ function toggleColorBlind() {
 function init() {
   for (var name in all_boards) {
     var b = all_boards[name];
-    var label = name + ' \u2014 n=' + (b.n || (Number(b.size) + 1) / 2) + (b.difficulty ? ', ' + b.difficulty : '');
+    var label = name + ' \u2014 n=' + (b.n || (Number(b.size) + 1) / 2) + (b.difficulty ? ', ' + b.difficulty : '')
+      + (b.rings ? ', ' + b.rings.length + (b.rings.length > 1 ? ' rings' : ' ring') : '');
     var option = $('<option>', {value: name, text: label});
     $('#puzzle_picker').append(option);
     all_boards[name]['name'] = name;
@@ -2279,6 +2353,13 @@ function init() {
   }
   lines.push(row.join(''));
   $('#board').html(lines.join('<br/>'));
+  $.each(board_data.rings || [], function(idx, ring) {
+    $.each(ringCells(ring.radius), function(_, c) {
+      $('#wrap_cell_' + c[0] + '_' + c[1]).addClass('ring-cell ring-' + idx);
+    });
+    $('#rings').append('<div class="ring_row"><span class="rule rule_r" id="rule_r_' + idx + '"><span class="rule_text">'
+      + escapeHtml(ring.clue) + '</span></span><span class="ring_help">Ring: read clockwise, starting from an unknown cell.</span></div>');
+  });
   $('.cell_input').change(onInputChange);
   $('.cell_input').keyup(onInputChange);
   $('.cell_input').click(onFocus);
@@ -2511,7 +2592,7 @@ function jumpHistory(target) {
   flash(marks);
   if (is_phone) {
     phoneHintKey();
-    phoneShow(marks);
+    phoneShow($.grep(marks, function(el) { return !$(el).closest('#rings').length; }));
   }
 }
 function flash(els) {
@@ -2736,7 +2817,7 @@ function phoneMeasure() {
   var b = { l: 1e9, t: 1e9, r: -1e9, b: -1e9 };
   phoneUnscaled(function(o) {
     // not .rule: its box is narrower than the clue text that overflows it
-    $('.cell, .rule_num, .rule_text').each(function() {
+    $('#board').find('.cell, .rule_num, .rule_text').each(function() {
       var r = this.getBoundingClientRect();
       b.l = Math.min(b.l, r.left - o.left); b.r = Math.max(b.r, r.right - o.left);
       b.t = Math.min(b.t, r.top - o.top); b.b = Math.max(b.b, r.bottom - o.top);
@@ -2824,6 +2905,7 @@ function phoneGestures(st) {
 function initPhone() {
   $('body').prepend('<div id="app"><div id="stage"></div><div id="keypad"></div></div>');
   $('#app').prepend($('#controls'));
+  $('#keypad').before($('#rings'));
   $('#stage').append($('#board_table')).append($('#cell_position')).append($('#tools'));
   $('#footer').prepend($('#puzzle_credit'));
 
@@ -3135,6 +3217,12 @@ body
   position: relative;
   z-index: 3;
 }
+.cell.ring-cell::after {
+  background: rgba(150, 165, 255, 0.17);
+}
+.cell.ring-cell.ring-on::after {
+  background: rgba(150, 165, 255, 0.3);
+}
 .cell.link-mate::after {
   background: hsla(var(--link-hue), 90%, 62%, 0.32);
 }
@@ -3220,6 +3308,28 @@ body
   cursor: pointer;
   user-select: none;
 }
+/* ring clues sit above the board, in the colour family of their cells */
+#rings:empty { display: none; }
+#rings { margin-top: 14px; }
+.ring_row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 14px;
+  padding: 7px 14px;
+  background: rgba(150, 165, 255, 0.13);
+  border: 1px solid rgba(150, 165, 255, 0.45);
+  border-radius: 6px;
+}
+.rule.rule_r {
+  position: static;
+  font-size: 21px;
+}
+.ring_help {
+  font-size: 13px;
+  color: #b8bdc8;
+}
 /* clue number, at the end of the clue furthest from the board */
 .rule_num {
   margin: 0 10px;
@@ -3270,6 +3380,8 @@ span {
 .phone #stage { flex: 1; min-height: 0; position: relative; overflow: hidden; overflow: clip; touch-action: none; }
 .phone #board_table { position: absolute; left: 0; top: 0; margin: 0; padding: 0; width: max-content; transform-origin: 0 0; }
 .phone #board { padding: 0; white-space: nowrap; }
+.phone #rings { flex: none; margin: 0; }
+.phone .ring_row { border-width: 1px 0; border-radius: 0; padding: 6px 8px; }
 .phone #cell_position { position: absolute; left: 8px; bottom: 6px; font-size: 13px; }
 .phone #tools { position: absolute; right: 8px; bottom: 6px; }
 .phone #tools button { height: 42px; }
@@ -3297,10 +3409,11 @@ span {
 #keypad.full button.fn { font-size: 13px; }
 /* on its side, the keypad goes next to the board */
 @media (orientation: landscape) {
-  .phone #app { display: grid; grid-template: auto 1fr / 1fr minmax(0, 44%); }
+  .phone #app { display: grid; grid-template: auto 1fr auto / 1fr minmax(0, 44%); }
   .phone #controls { grid-column: 2; }
-  .phone #stage { grid-column: 1; grid-row: 1 / 3; }
-  .phone #keypad { grid-column: 2; align-self: end; }
+  .phone #stage { grid-column: 1; grid-row: 1 / 4; }
+  .phone #rings { grid-column: 2; grid-row: 2; align-self: end; }
+  .phone #keypad { grid-column: 2; grid-row: 3; }
 }
 
 </style>
@@ -3313,6 +3426,7 @@ span {
       <div id="alphabet"></div>
       <div id="help">Space (or double-click) in a cell toggles hint mode: free notes, shown in yellow, ignored by the clues.<br>Link: click it, then the cells you know are equal; click it again to finish. Or hold Shift and click them.</div>
     </div>
+    <div id="rings"></div>
     <table id="board_table"><tbody><tr><td id="board" align="center"></td></tr></tbody></table>
     <div id="cell_position"></div>
     <aside id="history" aria-label="Change history"><ol></ol></aside>
