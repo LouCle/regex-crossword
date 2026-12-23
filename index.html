@@ -1489,6 +1489,50 @@ var generated_boards = {
     "clue": "J*I*R*"
    }
   ]
+ },
+ "ring4-2": {
+  "size": 7,
+  "n": 4,
+  "author": "generator (seed 11)",
+  "alphabet": "ACFMPRTU",
+  "difficulty": "hard",
+  "x": [
+   ".*[ACMR]",
+   ".*M[^AR]*",
+   "([^M]|MM)*",
+   "M.*",
+   "([^R]|RM)*",
+   ".*CU.*T.*",
+   "(C[APU]|F[FP])+"
+  ],
+  "y": [
+   "(FRF|R)*",
+   "[AMPT]*",
+   "(..)(RT|\\1|[CP]F)*",
+   "(MF|[ACP]A|P[CU]C)*",
+   "(.)(\\1|[ACT])*",
+   ".*C.*.",
+   "(CF|MM)*"
+  ],
+  "z": [
+   ".*[CMPT]",
+   "([MU]U?|A.)+",
+   "P*M*F*C*",
+   "([RU]M?|R|F|[PU]P)*",
+   "(.).*\\1",
+   "([^R]|RP)*",
+   "([^T]|TA)*"
+  ],
+  "rings": [
+   {
+    "radius": 1,
+    "clue": "M*P*F*C*"
+   },
+   {
+    "radius": 2,
+    "clue": "[MT][^AMT]*[CU]"
+   }
+  ]
  }
 };
 /* END GENERATED PUZZLES */
@@ -2357,9 +2401,15 @@ function init() {
     $.each(ringCells(ring.radius), function(_, c) {
       $('#wrap_cell_' + c[0] + '_' + c[1]).addClass('ring-cell ring-' + idx);
     });
-    $('#rings').append('<div class="ring_row"><span class="rule rule_r" id="rule_r_' + idx + '"><span class="rule_text">'
-      + escapeHtml(ring.clue) + '</span></span><span class="ring_help">Ring: read clockwise, starting from an unknown cell.</span></div>');
+    // with several rings, colour and cell count tell them apart
+    $('#rings').append('<div class="ring_row ring-' + idx + '">'
+      + (board_data.rings.length > 1 ? '<span class="ring_size">' + 6 * ring.radius + ' cells</span>' : '')
+      + '<span class="rule rule_r" id="rule_r_' + idx + '"><span class="rule_text">' + escapeHtml(ring.clue) + '</span></span></div>');
   });
+  if (board_data.rings) {
+    var help = '<span class="ring_help">Ring: read clockwise, starting from an unknown cell.</span>';
+    $(board_data.rings.length > 1 ? '#rings' : '.ring_row').append(help);
+  }
   $('.cell_input').change(onInputChange);
   $('.cell_input').keyup(onInputChange);
   $('.cell_input').click(onFocus);
@@ -3217,11 +3267,14 @@ body
   position: relative;
   z-index: 3;
 }
+.ring-0 { --ring: 150, 165, 255; }
+.ring-1 { --ring: 60, 200, 200; }
+.ring-2 { --ring: 230, 150, 210; }
 .cell.ring-cell::after {
-  background: rgba(150, 165, 255, 0.17);
+  background: rgba(var(--ring), 0.17);
 }
 .cell.ring-cell.ring-on::after {
-  background: rgba(150, 165, 255, 0.3);
+  background: rgba(var(--ring), 0.3);
 }
 .cell.link-mate::after {
   background: hsla(var(--link-hue), 90%, 62%, 0.32);
@@ -3310,7 +3363,14 @@ body
 }
 /* ring clues sit above the board, in the colour family of their cells */
 #rings:empty { display: none; }
-#rings { margin-top: 14px; }
+#rings {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 10px;
+}
+#rings > .ring_help { flex-basis: 100%; text-align: center; }
 .ring_row {
   display: flex;
   flex-wrap: wrap;
@@ -3318,14 +3378,16 @@ body
   justify-content: center;
   gap: 4px 14px;
   padding: 7px 14px;
-  background: rgba(150, 165, 255, 0.13);
-  border: 1px solid rgba(150, 165, 255, 0.45);
+  background: rgba(var(--ring), 0.13);
+  border: 1px solid rgba(var(--ring), 0.45);
   border-radius: 6px;
 }
 .rule.rule_r {
   position: static;
   font-size: 21px;
 }
+.ring_row.ring-on { border-color: rgb(var(--ring)); }
+.ring_size { font-size: 12px; color: rgb(var(--ring)); }
 .ring_help {
   font-size: 13px;
   color: #b8bdc8;
@@ -3380,7 +3442,10 @@ span {
 .phone #stage { flex: 1; min-height: 0; position: relative; overflow: hidden; overflow: clip; touch-action: none; }
 .phone #board_table { position: absolute; left: 0; top: 0; margin: 0; padding: 0; width: max-content; transform-origin: 0 0; }
 .phone #board { padding: 0; white-space: nowrap; }
-.phone #rings { flex: none; margin: 0; }
+.phone #rings { flex: none; margin: 0; gap: 0; }
+.phone .ring_row { flex: 1 0 auto; box-sizing: border-box; max-width: 100%; }
+.phone #rings > .ring_help { padding: 4px 0 2px; background: #141926; }
+.phone .ring_size ~ .rule_r { font-size: 17px; }
 .phone .ring_row { border-width: 1px 0; border-radius: 0; padding: 6px 8px; }
 .phone #cell_position { position: absolute; left: 8px; bottom: 6px; font-size: 13px; }
 .phone #tools { position: absolute; right: 8px; bottom: 6px; }
