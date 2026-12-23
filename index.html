@@ -2234,6 +2234,7 @@ function updateRule(axis, idx, value) {
   var rule_span = document.getElementById('rule_' + axis + '_' + idx);
   rule_span.innerHTML = ruleDisplay(axis, idx);
   checkRules();
+  fitMargins();
 }
 
 function ruleInput(axis, idx) {
@@ -2294,6 +2295,26 @@ function toggleColorBlind() {
     $('.mode_normal').show();
     $('.mode_colorblind').hide();
   }
+}
+
+// The slanted clues stick out above and below the grid without taking up space.
+// Leave just enough room for this puzzle's own clues (phones place the board themselves).
+var BOARD_GAP = 20;
+function fitMargins() {
+  if (is_phone) {
+    return;
+  }
+  var board = $('#board')[0], table = $('#board_table')[0];
+  var b = board.getBoundingClientRect(), top = Infinity, bottom = -Infinity;
+  $(board).find('.cell, .rule_text, .rule_num').each(function() {
+    var r = this.getBoundingClientRect();
+    top = Math.min(top, r.top);
+    bottom = Math.max(bottom, r.bottom);
+  });
+  var above = parseFloat($(board).css('padding-top')) - (top - b.top) + BOARD_GAP;
+  var below = parseFloat($(table).css('padding-bottom')) - (table.getBoundingClientRect().bottom - bottom) + BOARD_GAP;
+  board.style.paddingTop = Math.max(0, above) + 'px';
+  table.style.paddingBottom = Math.max(0, below) + 'px';
 }
 
 function init() {
@@ -2453,6 +2474,7 @@ function init() {
   }
   onInputChange();
   refreshLinks();
+  fitMargins();
   if (is_phone) {
     initPhone();
   }
