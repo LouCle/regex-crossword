@@ -186,6 +186,114 @@ all_boards = {
 // Puzzles written by regex-crossword-gen/bin/generate.js --embed (do not edit by hand).
 /* BEGIN GENERATED PUZZLES */
 var generated_boards = {
+ "backref-1": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 5)",
+  "alphabet": "CFNQTW",
+  "difficulty": "medium",
+  "x": [
+   ".(..)\\1*",
+   "(.)(\\1|C)*",
+   "N[CF]*F",
+   "(...)\\1*.?",
+   ".([^FQ])\\1"
+  ],
+  "y": [
+   "(.)([CW]\\1)*",
+   "(.)(.)\\2\\1",
+   "(.)(.)\\2T\\1",
+   "(..)(\\1|FW)*",
+   ".*(.)\\1"
+  ],
+  "z": [
+   "(.)\\1.*",
+   "(..)(FQ|\\1)*",
+   "(.)(.)\\2\\1Q",
+   "([FTW])..\\1",
+   "(.)\\1."
+  ]
+ },
+ "backref-2": {
+  "size": 7,
+  "n": 4,
+  "author": "generator (seed 3)",
+  "alphabet": "BEFKMPTU",
+  "difficulty": "hard",
+  "x": [
+   "(...)\\1*.?",
+   "(.)B\\1(.)\\2",
+   "(..)(\\1|MM)*",
+   ".*(.)K(.)\\1\\2",
+   "(.)(.)(.)\\3T\\1",
+   "(.)(.)\\2\\1F",
+   ".(.)(P\\1)*"
+  ],
+  "y": [
+   ".([EKU])\\1.*",
+   "(.)\\1.*",
+   "(.)(.)(.)\\3\\2F",
+   "((.)\\2|[KM])*",
+   "(..)\\1.*",
+   "((.).\\2|E)*",
+   ".*E.*UP.*"
+  ],
+  "z": [
+   ".*(.)\\1",
+   "(.).\\1.*",
+   "(.).*\\1",
+   "(P|(.).\\2)*",
+   ".*[BMT]",
+   "(.)(.)\\2\\1.*",
+   ".*ME.*"
+  ]
+ },
+ "backref-3": {
+  "size": 9,
+  "n": 5,
+  "author": "generator (seed 1)",
+  "alphabet": "ADELMQRSVY",
+  "difficulty": "hard",
+  "x": [
+   "(.)E(.)\\1\\2",
+   ".*(.)\\1(.)\\2",
+   "(S|(.)\\2)*",
+   ".*(.)\\1(.)(.)\\3\\2",
+   ".*(.)\\1.*\\1.*",
+   "(.).*(.)\\2\\1",
+   "R[DRSV]*D",
+   "[DMQS]*[DRY]",
+   "(.).*\\1"
+  ],
+  "y": [
+   "(.)\\1.*",
+   "(.)(.).\\2\\1E",
+   ".*(.)(.).\\2\\1D",
+   "(.).\\1.*",
+   "(EM?|RM|QR|AV)+",
+   "(.)(.).*\\1\\2.*",
+   "(..)(.)A\\2\\1",
+   "A*Y*V*D*",
+   "(.)(.)(.).*\\1\\3"
+  ],
+  "z": [
+   "[AMR]*[EMR]",
+   "[DEMY]*",
+   ".*(.)V\\1",
+   ".*(.).*\\1.",
+   "[DLMRS]*",
+   "(LD?|S|M[DR]|AS)*",
+   "(.)(.)(.).*\\3\\1",
+   "(..)(QQ|\\1|VD)*",
+   "((.)\\2|R)*"
+  ],
+  "rings": [
+   {
+    "radius": 1,
+    "clue": "(..)(RS|RE|\\1)*"
+   }
+  ]
+ },
  "christmas-01": {
   "size": 5,
   "n": 3,
@@ -1096,6 +1204,254 @@ var generated_boards = {
    "[FQTXYZ]*T"
   ]
  },
+ "count-1": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 3)",
+  "alphabet": "HMOTU",
+  "difficulty": "easy",
+  "x": [
+   ".{2}H",
+   "([HMU].)*",
+   "O.{3}U.*",
+   "[^U]*U[^U]*",
+   ".{2}O"
+  ],
+  "y": [
+   "[^O]*O[^O]*",
+   "[OU]{2}[HM]{2}",
+   "(.*T){2}.*",
+   ".*HOT.*",
+   ".{2}M"
+  ],
+  "z": [
+   "[MT]{2}.*",
+   ".*O.*HU.*",
+   "([^U]|U[^U]*U)*",
+   ".*M{2}.*",
+   "[HOU]{3}"
+  ]
+ },
+ "count-2": {
+  "size": 7,
+  "n": 4,
+  "author": "generator (seed 4)",
+  "alphabet": "DHIKQRT",
+  "difficulty": "medium",
+  "x": [
+   "[HQ]{2}[IT]{2}",
+   "(.*D){2}.*",
+   ".*H.{2}I.*",
+   "(.*Q){2}.*",
+   "([^I]|I[^I]*I)*",
+   ".*H.{2}",
+   "([DR].)*"
+  ],
+  "y": [
+   ".*RQD.*",
+   ".*Q.{2}I.*",
+   "(.*H){3}.*",
+   ".*D.{3}K",
+   ".*K.{3}R",
+   ".*Q{2}.*",
+   "(R[KQ]|ID)+"
+  ],
+  "z": [
+   "[DQR]{2}.*",
+   ".*H.*DQ.*",
+   "I.{3}R.*",
+   "T.{3}R.*",
+   ".*D{2}.*",
+   "(.*K){2}.*",
+   "[^Q]*Q[^Q]*"
+  ]
+ },
+ "count-3": {
+  "size": 9,
+  "n": 5,
+  "author": "generator (seed 1)",
+  "alphabet": "AGKLMORTW",
+  "difficulty": "hard",
+  "x": [
+   "(.*R){2}.*",
+   "([^W]|W[^W]*W)*",
+   ".*K.{4}M",
+   "[ALR]{4}[GOW]{4}",
+   "(TA?|LO|KT|OM)+",
+   "(.*L){2}.*",
+   "(OO|TA|[KM])*",
+   ".*O.{3}T.*",
+   "[^O]*O[^O]*"
+  ],
+  "y": [
+   ".*A{2}.*",
+   "(.*W){2}.*",
+   "(L[KOT]|RM|KO?)*",
+   "(.*M){2}.*",
+   "([^GR]*[GR]){3}[^GR]*",
+   "(.*R){3}.*",
+   ".*A.{4}G.*",
+   "[^W]*W[^W]*",
+   "[LW]{2}[LORT]{3}"
+  ],
+  "z": [
+   ".*MW.*R.*",
+   "[KRTW]{3}[AOW]{3}",
+   ".*L.{3}A.*",
+   "([ARW].)*",
+   "(AK?|R|OO)+",
+   ".*M.{3}",
+   "(.*G){2}.*",
+   ".*W.{2}A.*",
+   ".*O.{2}G.*"
+  ],
+  "rings": [
+   {
+    "radius": 2,
+    "clue": "[GLT]{2}[GMW]{2}.*"
+   }
+  ]
+ },
+ "exclude-1": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 4)",
+  "alphabet": "BGVZ",
+  "difficulty": "easy",
+  "x": [
+   "[^GZ]*G[^B]*",
+   "([^Z][^BG])*",
+   "[^GV]{3}[^Z]*",
+   "[^GZ]{2}[^V]*",
+   "[^BVZ][^GZ]*"
+  ],
+  "y": [
+   "[^BGV][^BZ]*",
+   "[^B]*B[^BG]*",
+   "[^BG]{2}[^Z]*",
+   "[^B]*B",
+   "([^B]|B[^BV])*"
+  ],
+  "z": [
+   "[^BG]*G[^V]*",
+   "[^BV]*[^GV]*",
+   "[^GV]*[^B]*",
+   "[^B]*G[^Z]*",
+   "[^VZ].*[^BZ]"
+  ]
+ },
+ "exclude-2": {
+  "size": 7,
+  "n": 4,
+  "author": "generator (seed 5)",
+  "alphabet": "DGIMPU",
+  "difficulty": "hard",
+  "x": [
+   "[^GM]*",
+   "I[GMU]*",
+   "[^DGM]*I[^DPU]*",
+   ".*PPG.*",
+   "[^GP]*",
+   "[^DIPU]{2}[^IM]*",
+   "D[GMU]*"
+  ],
+  "y": [
+   "I.*MD.*",
+   "P[DIU]*",
+   "[GMU][IM]*G",
+   "[^IPU]*P[^G]*",
+   "([^M][^DMP])*",
+   ".[^IMU]*[^IMP]",
+   "([^P]|P[^MU])*"
+  ],
+  "z": [
+   "[^MP]*U[^D]*",
+   "[^IMP]{2}[^DGM]*",
+   "[^DIU]*[^GPU]*",
+   "[^M]*M[^IMP]*",
+   "G[DI]*[MU]",
+   "[DMP]*[GI]",
+   "([^U][^DGU])*"
+  ],
+  "rings": [
+   {
+    "radius": 1,
+    "clue": "[^DMPU]{3}[^G]*"
+   }
+  ]
+ },
+ "exclude-3": {
+  "size": 7,
+  "n": 4,
+  "author": "generator (seed 6)",
+  "alphabet": "AJKNRZ",
+  "difficulty": "hard",
+  "x": [
+   "[^J]*A[^AZ]*",
+   "[^JNZ]*N[^R]*",
+   "[^AKR]*A[^KRZ]*",
+   "[^ANZ]*[^AJ]",
+   "[^AK]*K[^AKN]*",
+   "[^RZ]*",
+   "[^NZ]*"
+  ],
+  "y": [
+   "([^K]|K[^KN])*",
+   "[^JKZ]*K[^AZ]*",
+   "[^JKN]*J[^RZ]*",
+   "[AJK][ARZ]*",
+   "[^RZ]*[^ANZ]*",
+   ".*K.*JK.*",
+   "[KRZ]*[JN]"
+  ],
+  "z": [
+   "[KN][AN]*R",
+   "([^JR][^AZ])*[^JR]",
+   "[^AN]*",
+   "N.*K.*",
+   ".*K.*K.*J.*",
+   "[JK].*[NR]",
+   "[JZ][NR]*A"
+  ],
+  "rings": [
+   {
+    "radius": 1,
+    "clue": "[^AKR]{3}[^ANR]*"
+   },
+   {
+    "radius": 2,
+    "clue": "[^KNRZ]{4}[^JZ]*"
+   }
+  ]
+ },
+ "hex3-e1": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 1)",
+  "alphabet": "AGKOVX",
+  "difficulty": "easy",
+  "x": [
+   "[KOX]*",
+   "[AX].*K",
+   "[AKV]*",
+   "([^A]|AX)*",
+   ".(XA|XX)*"
+  ],
+  "y": [
+   "([AOV]K|K)+",
+   "(O[GO]|VK)*",
+   "(.)(.)([AX])\\1\\2",
+   "(GV|KG|AX|AA)*",
+   ".*(.)\\1.*\\1.*"
+  ],
+  "z": [
+   ".*V",
+   "[^O]*O.*",
+   "(V|(.)\\2)*",
+   ".*K.*XX.*",
+   "X*K*A*"
+  ]
+ },
  "hex3-m1": {
   "size": 5,
   "n": 3,
@@ -1122,6 +1478,40 @@ var generated_boards = {
    "([NO]|(.)\\2)*",
    ".*N[NY].*N.*",
    ".(..)\\1*"
+  ]
+ },
+ "hex4-e1": {
+  "size": 7,
+  "n": 4,
+  "author": "generator (seed 1)",
+  "alphabet": "CDFGHKVY",
+  "difficulty": "easy",
+  "x": [
+   "((.).\\2|[KY])*",
+   "F*H*K*Y*",
+   ".*GY.*Y",
+   "(DH?|Y)*",
+   "(.)(.)\\1\\1H.*",
+   "(KF|GC|KC|YY)*.",
+   "(..).*\\1"
+  ],
+  "y": [
+   "(.)(\\1|H)*",
+   ".*F.*Y.*V.*",
+   ".*C.*HG",
+   "[^Y]*Y[^Y]*Y[^Y]*",
+   ".(.)(\\1|V)*",
+   "[CHKV]*",
+   "(..)(GY|\\1)*"
+  ],
+  "z": [
+   "(F[DFK]|H)*.?",
+   ".*(..)\\1.*",
+   "(FKF|Y|KG)*",
+   "(YGD|Y|YC)*",
+   "V*Y*H*G*",
+   ".(YY|YH|GK)*",
+   ".*"
   ]
  },
  "hex4-h1": {
@@ -1450,6 +1840,114 @@ var generated_boards = {
    "[CJQV]*"
   ]
  },
+ "mirror-1": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 1)",
+  "alphabet": "DEMQWZ",
+  "difficulty": "medium",
+  "x": [
+   ".*(.)D\\1.*",
+   "[DEQ].*Q",
+   "[DEMWZ]*",
+   ".*(.)(.)\\2\\1",
+   "([DEWZ]).*\\1"
+  ],
+  "y": [
+   "([EMW]).\\1",
+   ".(.)\\1.*",
+   ".(.)Z\\1.",
+   ".*(.)\\1.*",
+   "([EZ])D\\1"
+  ],
+  "z": [
+   "(.)Q\\1",
+   "(.)(.)\\2\\1",
+   "(.)(.).*\\2\\1",
+   ".*WWM.*",
+   "(.).\\1"
+  ]
+ },
+ "mirror-2": {
+  "size": 7,
+  "n": 4,
+  "author": "generator (seed 1)",
+  "alphabet": "EFGHIKMT",
+  "difficulty": "hard",
+  "x": [
+   ".*(.).*\\1",
+   "(GH|TE?)*",
+   "[GIKM]*",
+   "(.)(.).*\\2\\1",
+   "(.).*\\1.*",
+   "(.)F\\1.*",
+   "(.)H\\1."
+  ],
+  "y": [
+   "(.).\\1.*",
+   ".*([^GT])\\1",
+   ".*(.)(.).\\2\\1.*",
+   "(G[FKT]|E|M[EIT]|T)*",
+   "(.)I(.)\\2.\\1",
+   "([^IM])E\\1.*",
+   ".*(.)E\\1.*"
+  ],
+  "z": [
+   "[KT]*I",
+   ".*(.)\\1",
+   ".*F.*I",
+   ".*(.)(.)\\2\\1.*",
+   "[EHI]*",
+   "([EK]).\\1.*",
+   "(.)(.)\\2\\1"
+  ],
+  "rings": [
+   {
+    "radius": 1,
+    "clue": "([^FK])E(.)\\2\\1."
+   }
+  ]
+ },
+ "mirror-3": {
+  "size": 9,
+  "n": 5,
+  "author": "generator (seed 2)",
+  "alphabet": "ACEHJNSUWY",
+  "difficulty": "hard",
+  "x": [
+   ".*(.)U\\1.",
+   "[AE][ENS]*",
+   "(.)C(.)U\\2C\\1",
+   ".(.)U(.).\\2U\\1",
+   ".*(.)(.)C\\2.\\1",
+   ".*([ACY])J\\1.*",
+   ".*(.)(.).\\2\\1.*",
+   ".*(.)(.)(.)\\3\\2\\1.*",
+   "J*Y*A*W*"
+  ],
+  "y": [
+   "(SY|W|Y[ASW])*",
+   "(.)N\\1.*",
+   "U[AEJ]*",
+   "(.)(.)U\\2\\1.*",
+   "[ACJSUW]*",
+   "A[CJUW]*",
+   ".*(.)(.).*\\2\\1",
+   "(AA|N|Y|W[CEN])*",
+   "W*H*U*J*"
+  ],
+  "z": [
+   "(.)(.)S\\2\\1",
+   "[ACHSY]*",
+   ".(.)(.).*\\2\\1.",
+   ".*(.)(.).\\2\\1",
+   ".*(.)(.)\\2\\1",
+   "[^U]*U[^U]*",
+   ".(.)(.)\\2\\1.*",
+   "(.)(.)\\2\\1.*",
+   ".*(.)E\\1.*"
+  ]
+ },
  "ring4-1": {
   "size": 7,
   "n": 4,
@@ -1533,8 +2031,453 @@ var generated_boards = {
     "clue": "[MT][^AMT]*[CU]"
    }
   ]
+ },
+ "tile-1": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 1)",
+  "alphabet": "GJLOWY",
+  "difficulty": "easy",
+  "x": [
+   "(JW|LW)*.",
+   "(J|Y|GO)*",
+   "(GYW|J)*.?",
+   "(OO|WL|JG)*",
+   "([JLY]|OL)+"
+  ],
+  "y": [
+   "(J|YG)*",
+   "(WO|J)*.?",
+   "(GW|L|WJ)*",
+   "(JY|GL|WJ)*",
+   "(J[OW]|G)*"
+  ],
+  "z": [
+   ".(OL|JG)*",
+   "(WG|YJ)*",
+   ".(OW|GO)*",
+   "(YJ|J)+(WL|L)*",
+   "(L[JWY]|G)+"
+  ]
+ },
+ "tile-2": {
+  "size": 7,
+  "n": 4,
+  "author": "generator (seed 2)",
+  "alphabet": "ABORSTVW",
+  "difficulty": "medium",
+  "x": [
+   "(BT|RA)*",
+   "(A|OS|R)*",
+   "(WS?|B|V)*",
+   "(WWS|RAV|V)*",
+   "(VR|O|BBA)*",
+   "(BA|A|OS)*",
+   ".(BOR|AWT)*"
+  ],
+  "y": [
+   "(WV|AR)*",
+   "(R|AB)+(T|SO)*",
+   ".(RVW|AA)*",
+   "(BSB|WB|BT)*",
+   ".(SVB|AW)*",
+   "(S|W|AR?)*",
+   "(R|V|O[ABS])*"
+  ],
+  "z": [
+   "(WR|BO)*",
+   ".(AV|SS)*",
+   "(R|BV|RR)*.?",
+   "(VWB|AA|SS)*",
+   "(RB|AA|WB)*",
+   "(TV|WS)+(BW|A)*",
+   "(AT|VO)*"
+  ]
+ },
+ "tile-3": {
+  "size": 7,
+  "n": 4,
+  "author": "generator (seed 2)",
+  "alphabet": "ABCHQSVY",
+  "difficulty": "hard",
+  "x": [
+   ".(SAH|QHS)*",
+   "(YS?|A|Q)+",
+   ".(VB|SHY)*",
+   "(H|CS?|BV?)*",
+   "[^V]*",
+   "(S|BA|H)*.?",
+   "(AQ|SC)*"
+  ],
+  "y": [
+   ".(QBS|HAS)*",
+   ".(SV|QH|CQ)*",
+   "(A|S|YYV)*.?",
+   "(AA|YY|HB)*.",
+   "(AS|B|HB)*.?",
+   "(H|V|BS)*.?",
+   "(A|C|H[BSV])+"
+  ],
+  "z": [
+   "(Y|AV)*.?",
+   "(H|SYS)+(BH|A)*",
+   "[^A]*A[^A]*",
+   "(BH|HS|YB)*.",
+   "(AB|QVV)*.?",
+   "(S|AA|BC)*",
+   "(BC|SQ|YSQ)*"
+  ],
+  "rings": [
+   {
+    "radius": 1,
+    "clue": "(YVA|HH)*.?"
+   },
+   {
+    "radius": 2,
+    "clue": ".(AA|SYY|SVC|BHS)*"
+   }
+  ]
+ },
+ "words-fungi": {
+  "size": 9,
+  "n": 5,
+  "author": "generator (seed 2)",
+  "alphabet": "ABCDEGHIKLMNOPRSTY",
+  "difficulty": "hard",
+  "x": [
+   ".*HAP.*",
+   ".[^LICHEN]*.",
+   "[^SMUT]*.",
+   "[SPORE]+[^CEP]*",
+   ".[^HYPHA]*",
+   "[^RUSSULA]*.",
+   "[^RUST]*.",
+   ".[^MOREL]*",
+   ".[MYCELIUM]*"
+  ],
+  "y": [
+   "(YEAST|[INKCAP])*",
+   "(GILL|[CEP])*",
+   ".*AGARIC.*",
+   ".*BOLETE.*",
+   "([^S]|SHIITAKE)*",
+   ".*.ORCINI.*",
+   "(MOLD|[MOREL])*",
+   "(ERGOT|[HYPHA])*",
+   ".*KD.*"
+  ],
+  "z": [
+   "(MOREL|[SMUT])*",
+   ".*(SPORE|YEAST)",
+   ".[^CEP]*.",
+   "[SPORE].*[MOLD]",
+   ".*A.*A.*",
+   "[ERGOT]{3}.*",
+   "..[AMANITA]*",
+   "[^HYPHA]*",
+   ".*YG.*"
+  ]
+ },
+ "words-math": {
+  "size": 9,
+  "n": 5,
+  "author": "generator (seed 1)",
+  "alphabet": "ABCEGIMNOPQRSTUV",
+  "difficulty": "hard",
+  "x": [
+   ".*(NORM|COSET)",
+   "(ORBIT|[RING])*",
+   ".*TRAC..*",
+   ".*TOPOS.*",
+   ".*RING",
+   ".*SOA.*",
+   "Q.*V.*N.*",
+   ".[QUIVER]*.",
+   ".*G.RM.*"
+  ],
+  "y": [
+   "[TENSOR]*..",
+   ".[^LEMMA]*.",
+   ".[^KNOT]*.",
+   "[OPERAD]+[TORUS]*",
+   ".*T.RUS.*",
+   "(TENSOR|[MONOID])*",
+   "(QUIVER|[IDEAL])*",
+   "(MOTIVE|[TRACE])*",
+   ".*EP.*C.*"
+  ],
+  "z": [
+   ".[TENSOR]*..",
+   "[^KERNEL]*.",
+   ".[^MONOID]*.",
+   "[FIBER]{3}.*",
+   "[^KERNEL]*",
+   "[STACK]+[^STACK]*",
+   "[FIELD].*[ORBIT]",
+   ".*EO.*",
+   "([^G]|GENUS)*"
+  ]
+ },
+ "words-psych": {
+  "size": 9,
+  "n": 5,
+  "author": "generator (seed 6)",
+  "alphabet": "ACDEGIJLMNOPRSTUVWY",
+  "difficulty": "hard",
+  "x": [
+   "(CAN|[ZOMBIES])*",
+   ".[^CAN]*",
+   "[DOORS].*[^CREAM]",
+   ".*JMD.*",
+   "(.)(..)\\2..\\1.*",
+   "[^KAK]*.",
+   "[MOBYGRAPE]*",
+   "..[ELOY]*..",
+   ".[^LOVE]*."
+  ],
+  "y": [
+   ".*LOVE.*",
+   "(SEEDS|[TOMORROW])*",
+   "(NIRVANA|[CAN])*",
+   "([^T]|TEMPLES)*",
+   ".*GONG",
+   "(TOMORROW|[DOORS])*",
+   "(JULY|[TEMPLES])*",
+   ".*(MORGEN|JULY).*",
+   "(DOORS|[NEU])*"
+  ],
+  "z": [
+   ".[^NAZZ]*.",
+   ".*U.*JO.*",
+   ".*NTA.*",
+   "[CREAM].*[BYRDS]",
+   "[BYRDS]+[^GONG]*",
+   ".*[MORGEN]{4}",
+   "[LOVE].*[TRAFFIC]",
+   ".[^SPIRIT]*",
+   "[^JULY]*"
+  ]
  }
 };
+var catalogue = [
+ {
+  "title": "Regular",
+  "example": ".*(..)\\1P+",
+  "puzzles": [
+   {
+    "id": "hex3-e1",
+    "title": "Warm-up",
+    "stars": 1
+   },
+   {
+    "id": "hex4-e1",
+    "title": "Dot Star",
+    "stars": 2
+   },
+   {
+    "id": "ring4-1",
+    "title": "Roundabout",
+    "stars": 2
+   },
+   {
+    "id": "tumbler",
+    "title": "Tumbler",
+    "stars": 3
+   },
+   {
+    "id": "hex3-m1",
+    "title": "Honeycomb",
+    "stars": 3
+   },
+   {
+    "id": "hex5-m1",
+    "title": "Escape Character",
+    "stars": 3
+   },
+   {
+    "id": "hex4-m1",
+    "title": "Wildcard",
+    "stars": 3
+   },
+   {
+    "id": "hex5-h1",
+    "title": "Greedy Match",
+    "stars": 4
+   },
+   {
+    "id": "hex7-1",
+    "title": "Full House",
+    "stars": 5
+   },
+   {
+    "id": "hex6-1",
+    "title": "Quantifier",
+    "stars": 5
+   },
+   {
+    "id": "ring4-2",
+    "title": "Double Ring",
+    "stars": 5
+   },
+   {
+    "id": "original",
+    "title": "A Regular Crossword",
+    "stars": 6
+   },
+   {
+    "id": "hex4-h1",
+    "title": "Backtracking",
+    "stars": 6
+   },
+   {
+    "id": "hex5-vh1",
+    "title": "Catastrophic Backtracking",
+    "stars": 7
+   },
+   {
+    "id": "hex5-vh2",
+    "title": "Halting Problem",
+    "stars": 8
+   }
+  ]
+ },
+ {
+  "title": "Words",
+  "example": ".*(BLUE|GREEN)",
+  "puzzles": [
+   {
+    "id": "words-math",
+    "title": "Commutative Diagram",
+    "stars": 5
+   },
+   {
+    "id": "digital",
+    "title": "Digital",
+    "stars": 5
+   },
+   {
+    "id": "words-fungi",
+    "title": "Foraging",
+    "stars": 5
+   },
+   {
+    "id": "words-psych",
+    "title": "Summer of ’67",
+    "stars": 5
+   },
+   {
+    "id": "colors",
+    "title": "Colors",
+    "stars": 6
+   }
+  ]
+ },
+ {
+  "title": "Backreferences",
+  "example": "(.)(.).*\\1\\2",
+  "puzzles": [
+   {
+    "id": "backref-1",
+    "title": "Echo",
+    "stars": 2
+   },
+   {
+    "id": "backref-2",
+    "title": "Déjà Vu",
+    "stars": 5
+   },
+   {
+    "id": "backref-3",
+    "title": "Total Recall",
+    "stars": 6
+   }
+  ]
+ },
+ {
+  "title": "Mirrors",
+  "example": "(.)(.)\\2\\1",
+  "puzzles": [
+   {
+    "id": "mirror-1",
+    "title": "Looking Glass",
+    "stars": 2
+   },
+   {
+    "id": "mirror-2",
+    "title": "Never Odd or Even",
+    "stars": 4
+   },
+   {
+    "id": "mirror-3",
+    "title": "Able Was I",
+    "stars": 6
+   }
+  ]
+ },
+ {
+  "title": "Counting",
+  "example": ".{3}A.*",
+  "puzzles": [
+   {
+    "id": "count-1",
+    "title": "Headcount",
+    "stars": 2
+   },
+   {
+    "id": "count-2",
+    "title": "Interval",
+    "stars": 3
+   },
+   {
+    "id": "count-3",
+    "title": "Bean Counter",
+    "stars": 6
+   }
+  ]
+ },
+ {
+  "title": "Exclusion",
+  "example": "[^ABC]*",
+  "puzzles": [
+   {
+    "id": "exclude-1",
+    "title": "Not This One",
+    "stars": 1
+   },
+   {
+    "id": "exclude-2",
+    "title": "Persona Non Grata",
+    "stars": 4
+   },
+   {
+    "id": "exclude-3",
+    "title": "None of the Above",
+    "stars": 6
+   }
+  ]
+ },
+ {
+  "title": "Tiling",
+  "example": "(AB|CDE|F)*",
+  "puzzles": [
+   {
+    "id": "tile-1",
+    "title": "Bricks",
+    "stars": 1
+   },
+   {
+    "id": "tile-2",
+    "title": "Parquet",
+    "stars": 3
+   },
+   {
+    "id": "tile-3",
+    "title": "Tessellation",
+    "stars": 4
+   }
+  ]
+ }
+];
 /* END GENERATED PUZZLES */
 for (var gk in generated_boards) {
   all_boards[gk] = generated_boards[gk];
@@ -1852,7 +2795,7 @@ function startShiftLink(wrap) {
   return true;
 }
 function endShiftLink() {
-  if (link.shift) {
+  if (link.shift && board_data) {
     setLinkMode(false);
     recordHistory();
   }
@@ -1988,7 +2931,8 @@ function strReverse(str) {
 
 // Ring clues (optional, board_data.rings): the cells at a given distance from the
 // centre, clockwise from the top-left corner. The clue may start at any of them.
-function ringCells(radius) {
+function ringCells(radius, sz) {   // sz: the board's row count, if it isn't the open one
+  var mid = ((sz || size) - 1) / 2;
   var top = mid - radius, bottom = mid + radius;
   var left = mid - radius;   // the ring's first cell in every row it touches
   function right(row) { return left + 2 * radius - Math.abs(row - mid); }
@@ -2317,26 +3261,25 @@ function fitMargins() {
   table.style.paddingBottom = Math.max(0, below) + 'px';
 }
 
+// The menu and the puzzles share one document. bindPage() runs once; showPage()
+// follows the address, and openBoard() builds a puzzle from scratch each time.
 function init() {
   for (var name in all_boards) {
-    var b = all_boards[name];
-    var label = name + ' \u2014 n=' + (b.n || (Number(b.size) + 1) / 2) + (b.difficulty ? ', ' + b.difficulty : '')
-      + (b.rings ? ', ' + b.rings.length + (b.rings.length > 1 ? ' rings' : ' ring') : '');
-    var option = $('<option>', {value: name, text: label});
-    $('#puzzle_picker').append(option);
     all_boards[name]['name'] = name;
   }
-  $('#puzzle_picker').change(function() {
-    window.location.search = '?puzzle_name=' + encodeURIComponent(this.value);
-  });
+  use_editor = 'edit' in getSearchParams();
+  bindPage();
+  showPage();
+}
 
+function boardFromAddress() {
   var url_params = getSearchParams();
-  use_editor = 'edit' in url_params;
   if ('puzzle' in url_params) {
-    board_data = loadPuzzle(url_params['puzzle']);
-  } else if ('new_size' in url_params) {
+    return loadPuzzle(url_params['puzzle']);
+  }
+  if ('new_size' in url_params) {
     var sz = url_params['new_size'];
-    board_data = {
+    return {
       size: sz,
       author: url_params['new_author'],
       name: url_params['new_name'],
@@ -2344,32 +3287,126 @@ function init() {
       y: blankRules(sz),
       z: blankRules(sz)
     };
-  } else if ('puzzle_name' in url_params) {
-    board_data = all_boards[url_params['puzzle_name']];
-  } else {
-    board_data = all_boards['original'];
   }
-  $('#puzzle_picker').val(board_data['name']);
+  var name = decodeURIComponent(url_params['puzzle_name'] || '');
+  return all_boards.hasOwnProperty(name) ? all_boards[name] : null;
+}
+
+function showPage() {
+  if ($('#help')[0].open) { $('#help')[0].close(); }
+  if (board_data) { recordHistory(); }
+  board_data = boardFromAddress();
+  $('body').toggleClass('in-menu', !board_data);
+  if (board_data) {
+    openBoard();
+    window.scrollTo(0, 0);
+  } else {
+    document.title = 'RegEx Crossword';
+    $('#board, #rings, #alphabet, #cell_position').empty();
+    drawMenu();
+    window.scrollTo(0, menu_scroll);
+  }
+}
+// Follow a link within the page without loading it again
+function goTo(href) {
+  if (!board_data) { menu_scroll = window.pageYOffset; }
+  try {
+    history.pushState(null, '', href);
+  } catch (e) {
+    window.location.href = href;   // not allowed here: load the page after all
+    return;
+  }
+  showPage();
+}
+
+// --- Menu -------------------------------------------------------------------
+// The puzzles in `catalogue` (made by the generator from catalogue.json). Other
+// boards aren't listed but still open from their address.
+var menu_scroll = 0;
+function puzzleInfo(name) {
+  var found = null;
+  $.each(catalogue, function(_, section) {
+    $.each(section.puzzles, function(_, p) { if (p.id === name) { found = p; } });
+  });
+  return found;
+}
+function starsHtml(n) {
+  return '<span class="stars" role="img" aria-label="' + n + ' of 8 stars"><span>' + Array(n + 1).join('\u2605')
+    + '</span>' + Array(9 - n).join('\u2605') + '</span>';
+}
+// Do these letters satisfy every clue? (rows as saved: '?' is an empty cell)
+function boardSolved(board, rows) {
+  var sz = Number(board.size), m = (sz - 1) / 2, ok = rows.length == sz;
+  $.each(rows, function(_, row) { if (row.indexOf('?') >= 0) { ok = false; } });
+  function fits(clue, str) { return new RegExp('^(?:' + clue + ')$').test(str); }
+  for (var i = 0; ok && i < sz; ++i) {
+    var x = '', z = '';
+    for (var j = 0; j < sz; ++j) {
+      x = (rows[j][i - Math.max(0, j - m)] || '') + x;
+      z += rows[j][i - Math.max(0, m - j)] || '';
+    }
+    ok = fits(board.x[i], x) && fits(board.y[i], rows[i].join('')) && fits(board.z[i], z);
+  }
+  $.each(board.rings || [], function(_, ring) {
+    if (!ok) { return; }
+    var str = $.map(ringCells(ring.radius, sz), function(c) { return rows[c[0]][c[1]]; }).join('');
+    ok = false;
+    for (var k = 0; k < str.length; ++k) { ok = ok || fits(ring.clue, str.slice(k) + str.slice(0, k)); }
+  });
+  return ok;
+}
+// A small picture of the board: rings tinted, filled cells light, all green once solved
+function boardPicture(board, rows, solved) {
+  var sz = Number(board.size), m = (sz - 1) / 2, w = 84 / sz, h = w * 2 / Math.sqrt(3), out = '';
+  var ring = {};
+  $.each(board.rings || [], function(idx, r) {
+    $.each(ringCells(r.radius, sz), function(_, c) { ring[c.join()] = idx; });
+  });
+  for (var i = 0; i < sz; ++i) {
+    var len = m + 1 + (i > m ? sz - 1 - i : i);
+    for (var j = 0; j < len; ++j) {
+      var cx = 42 + (j - (len - 1) / 2) * w, cy = 42 + (i - m) * h * 0.75, a = w * 0.46, b = h * 0.46;
+      var full = rows[i] && rows[i][j] && rows[i][j] != '?';
+      var idx = ring[i + ',' + j];
+      out += '<path class="' + (full ? 'full' : '') + (idx === undefined ? '' : ' in-ring ring-' + idx) + '" d="M' + cx.toFixed(1) + ' ' + (cy - b).toFixed(1)
+        + 'l' + a.toFixed(1) + ' ' + (b / 2).toFixed(1) + 'v' + b.toFixed(1) + 'l' + (-a).toFixed(1) + ' ' + (b / 2).toFixed(1)
+        + 'l' + (-a).toFixed(1) + ' ' + (-b / 2).toFixed(1) + 'v' + (-b).toFixed(1) + 'z"/>';
+    }
+  }
+  return '<svg viewBox="0 0 84 84" aria-hidden="true"' + (solved ? ' class="solved"' : '') + '>' + out + '</svg>';
+}
+function drawMenu() {
+  var html = '<button class="help_button" type="button" aria-label="Help" title="Help">?</button><h1>RegEx Crossword</h1>';
+  $.each(catalogue, function(_, section) {
+    html += '<section><h2>' + escapeHtml(section.title) + '<code>' + escapeHtml(section.example) + '</code></h2><ul>';
+    $.each(section.puzzles, function(_, p) {
+      var board = all_boards[p.id], data = localLoad('xword_data_' + p.id);
+      var rows = data && data.rows || [], solved = rows.length > 0 && boardSolved(board, rows);
+      html += '<li><a href="?puzzle_name=' + p.id + '">' + boardPicture(board, rows, solved)
+        + '<span class="title">' + escapeHtml(p.title) + '</span>' + starsHtml(p.stars)
+        + (solved ? '<span class="sr">Solved</span>' : '') + '</a></li>';
+    });
+    html += '</ul></section>';
+  });
+  $('#menu').html(html);
+}
+
+// --- Opening a puzzle -------------------------------------------------------
+function openBoard() {
+  link = { on: false, group: null, auto: false, shift: false, from: null };
+  undo = { steps: [], base: 0, pos: 0, last: {}, note: null };
+  $('#rings, #alphabet, #cell_position').empty();
   if (board_data.alphabet) {
     $('#alphabet').text('Alphabet: ' + board_data.alphabet.split('').join(' '));
   }
-  if (board_data['name'] != 'original') {
-    $('#puzzle_credit').html("puzzle <b>" + escapeHtml(board_data['name']) + "</b> by " + escapeHtml(board_data['author']));
-  }
-
-
-  if (window.localStorage) {
-    $('#nolocalstorage').hide();
-  } else {
-    $('#localstorage').hide();
-  }
-
-  if (localLoad('colorblind')) {
-    toggleColorBlind();
-  } else {
-    $('.mode_colorblind').hide();
-  }
-  $('.colorblind_toggle').click(toggleColorBlind);
+  var info = puzzleInfo(board_data['name']);
+  var title = info ? info.title : board_data['name'] || '';
+  document.title = title + ' \u2013 RegEx Crossword';
+  $('#puzzle_title').html('<b>' + escapeHtml(title) + '</b>' + (info ? starsHtml(info.stars) : ''));
+  // the generator's own puzzles need no credit
+  var by = board_data['author'];
+  $('#puzzle_credit').text(by && !/^generator \(/.test(by) ? 'by ' + by : '');
+  if (is_phone) { $('#puzzle_title').append($('#puzzle_credit').clone().removeAttr('id').addClass('credit')); }
 
   loadData();
   mid = (board_data.size - 1) / 2;
@@ -2426,17 +3463,12 @@ function init() {
     $('#rings').append('<div class="ring_row ring-' + idx + '">'
       + '<span class="rule rule_r" id="rule_r_' + idx + '"><span class="rule_text">' + escapeHtml(ring.clue) + '</span></span></div>');
   });
-  if (board_data.rings) {
-    var help = '<span class="ring_help">Ring: read clockwise, starting from an unknown cell.</span>';
-    $(board_data.rings.length > 1 ? '#rings' : '.ring_row').append(help);
-  }
   $('.cell_input').change(onInputChange);
   $('.cell_input').keyup(onInputChange);
   $('.cell_input').click(onFocus);
   $('.cell').click(onClickCell);
   $('.cell_input').focus(onFocusCell);
   $('.cell_input').focus(onSelectForLinks);
-  $('#reset').click(reset);
   $('.rule').click(toggleRuleDone);
   applyRuleDone();
   $('.cell_input').dblclick(function() {
@@ -2444,6 +3476,46 @@ function init() {
   });
   $('.cell').click(onLinkTap);
   $('.cell').mousedown(onLinkMouseDown);
+  $('.cell_input').mousedown(onCellMouseDown);
+  $('.cell_input').keydown(onCellKeyDown);
+  $('.cell_input').each(function() { this.addEventListener('beforeinput', onCellBeforeInput); });
+  $('.cell_input').bind('input', onCellInput);
+  applyHints();
+  $('.cell_input').each(rememberValue);
+  $('.cell_input').focus(rememberValue);
+  onInputChange();
+  refreshLinks();
+  fitMargins();
+  if (is_phone) {
+    phoneOpen();
+  }
+  syncLinkMode();
+  refreshLinks();
+  loadHistory();
+  list_rows = LIST_PAGE;
+  showHistory();
+}
+
+// Everything that outlives a single puzzle
+function bindPage() {
+  if (localLoad('colorblind')) {
+    toggleColorBlind();
+  } else {
+    $('.mode_colorblind').hide();
+  }
+  $('.colorblind_toggle').click(toggleColorBlind);
+  $('#reset').click(reset);
+  var help = $('#help')[0];
+  $('.help_button').live('mousedown', function(e) { e.preventDefault(); });  // the cell gets its focus back on closing
+  $('.help_button').live('click', function() { help.showModal(); help.scrollTop = 0; });
+  $('#help_close').click(function() { help.close(); });
+  $('#help').click(function(e) { if (e.target === help) { help.close(); } });   // outside the box
+  $('#menu, #controls').delegate('a', 'click', function(e) {
+    if (e.which > 1 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) { return; }  // new tab or window
+    e.preventDefault();
+    goTo(this.getAttribute('href'));
+  });
+  window.addEventListener('popstate', showPage);
   window.addEventListener('keyup', function(e) {
     if (e.key == 'Shift') { endShiftLink(); }
   }, true);
@@ -2452,28 +3524,6 @@ function init() {
   });
   $('#tools').mousedown(function(e) { e.preventDefault(); });  // keep the cell focused
   $('#link_button').click(function() { setLinkMode(!link.on); });
-  $('.cell_input').mousedown(onCellMouseDown);
-  $('.cell_input').keydown(onCellKeyDown);
-  $('.cell_input').each(function() { this.addEventListener('beforeinput', onCellBeforeInput); });
-  $('.cell_input').bind('input', onCellInput);
-  applyHints();
-  $('.cell_input').each(rememberValue);
-  $('.cell_input').focus(rememberValue);
-  if (use_editor) {
-    $('.no_edit').hide();
-    $('#make_link').click(function() {
-      $('#puzzle_link').attr('value', savePuzzle(board_data));
-    });
-  } else {
-    $('.edit').hide();
-    $('.new_parameters').hide();
-    $('#new_puzzle').click(function() {
-      $('.new_parameters').show();
-    });
-  }
-  onInputChange();
-  refreshLinks();
-  fitMargins();
   if (is_phone) {
     initPhone();
   }
@@ -2556,6 +3606,9 @@ function loadHistory() {
   undo.last = historyState();
 }
 function recordHistory() {
+  if (!board_data) {
+    return;   // in the menu
+  }
   var now = historyState();
   var step = {}, changed = false, k;
   for (k in now) {
@@ -2736,7 +3789,7 @@ function toggleList(open) {
   $('body').toggleClass('history-open', open);
   $('#history_button').toggleClass('on', open).attr('aria-expanded', String(open));
   list_rows = LIST_PAGE;
-  drawList();
+  if (board_data) { drawList(); }
 }
 function initList() {
   $('#history_button').click(function() {
@@ -2770,12 +3823,8 @@ function initList() {
   toggleList(!is_phone && localLoad('history_open', false));
 }
 function initHistory() {
-  syncLinkMode();
-  refreshLinks();
-  loadHistory();
-  showHistory();
   initList();
-  // The page's own handlers sit on the elements, so they have run by now
+  // The puzzle's own handlers sit on the elements, so they have run by now
   $.each(['keydown', 'beforeinput', 'input', 'keyup', 'change', 'click', 'dblclick'], function(_, type) {
     document.addEventListener(type, function(e) {
       if (!e.isComposing) { recordHistory(); }
@@ -2785,7 +3834,7 @@ function initHistory() {
   $('#redo_button').click(function() { moveHistory(1); });
   document.addEventListener('keydown', function(e) {
     var key = e.key.toLowerCase(), t = e.target;
-    if (!(e.ctrlKey || e.metaKey) || e.altKey || (key != 'z' && key != 'y')) {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey || (key != 'z' && key != 'y') || !board_data || $('#help')[0].open) {
       return;
     }
     if (t.tagName == 'INPUT' && !$(t).hasClass('cell_input')) {
@@ -2978,28 +4027,30 @@ function initPhone() {
   $('#app').prepend($('#controls'));
   $('#keypad').before($('#rings'));
   $('#stage').append($('#board_table')).append($('#cell_position')).append($('#tools'));
-  $('#footer').prepend($('#puzzle_credit'));
-
-  // no system keyboard; a hardware keyboard still works
-  $('.cell_input').attr({ inputmode: 'none', autocomplete: 'off', spellcheck: 'false' });
-  $('.cell_input').focus(function() { phoneSelect(this); });
-  $('.cell_input').dblclick(phoneHintKey);
-
+  $('#tools').prepend($('#help_button'));
   $('#keypad').bind('mousedown', function(e) { e.preventDefault(); });
   $('#keypad').delegate('button', 'click', function() {
     var key = this.getAttribute('data-key');
     if (key == 'swap') { phoneKeypad(this.innerHTML != 'ABC'); } else { phoneKey(key); }
   });
 
+  $('#stage')[0].addEventListener('scroll', phoneUnscroll);
+  phoneGestures($('#stage')[0]);
+  $(window).resize(function() { if (board_data) { phoneResize(); } });
+}
+function phoneOpen() {
+  // no system keyboard; a hardware keyboard still works
+  $('.cell_input').attr({ inputmode: 'none', autocomplete: 'off', spellcheck: 'false' });
+  $('.cell_input').focus(function() { phoneSelect(this); });
+  $('.cell_input').dblclick(phoneHintKey);
   var first = $('#cell_' + mid + '_' + mid)[0];
   onFocusCell.call(first);
   onSelectForLinks.call(first);
   phoneSelect(first);
   phoneKeypad(false);
-  $('#stage')[0].addEventListener('scroll', phoneUnscroll);
-  phoneGestures($('#stage')[0]);
+  phone.s = PHONE_SCALE;
+  phone.width = 0;   // centre the board
   phoneResize();
-  $(window).resize(phoneResize);
 }
 
 $(init);
@@ -3007,6 +4058,7 @@ $(init);
 $(function() {
   if (document.fonts) {
     document.fonts.ready.then(function() {
+      if (!board_data) { return; }
       if (is_phone) { phoneResize(); } else { fitMargins(); }
     });
   }
@@ -3055,7 +4107,7 @@ body
   text-align: center;
   font-size: 15px;
 }
-#controls select, #controls button {
+#controls a, #controls button {
   font-family: var(--ui);
   font-size: 15px;
   background: var(--panel);
@@ -3065,11 +4117,13 @@ body
   padding: 3px 8px;
   margin: 0 3px;
 }
-#controls button { background: none; cursor: pointer; }
-#controls button:hover, #tools button:hover:not(:disabled):not(.on) { color: #ffffff; text-decoration: underline; }
+#controls a, #controls button { background: none; cursor: pointer; text-decoration: none; }
+#controls a:hover, #controls button:hover, #tools button:hover:not(:disabled):not(.on) { color: #ffffff; text-decoration: underline; }
 #controls :focus-visible, #tools :focus-visible, #history :focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+#puzzle_title { margin: 0 10px; }
+#puzzle_title .stars { margin-left: 10px; }
 #puzzle_credit {
-  margin-left: 8px;
+  margin-left: 4px;
   color: var(--soft);
 }
 #alphabet {
@@ -3077,6 +4131,27 @@ body
   font-family: var(--mono);
   letter-spacing: 1px;
 }
+/* the menu takes the place of the puzzle */
+.in-menu #controls, .in-menu #rings, .in-menu #board_table, .in-menu #tools, .in-menu #history, .in-menu #cell_position,
+.in-menu #app, .in-menu #puzzle_credit, #menu { display: none; }
+.in-menu #menu { display: block; box-sizing: border-box; width: 100%; max-width: 1000px; padding: 12px 28px 0; }
+#menu h1 { margin: 24px 0 0; font-size: 30px; font-weight: 400; }
+#menu h2 { margin: 30px 0 14px; font-size: 21px; font-weight: 400; }
+#menu h2 code { margin-left: 16px; font-family: var(--mono); font-size: 15px; color: var(--soft); }
+#menu ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 12px; margin: 0; padding: 0; list-style: none; }
+#menu a { display: block; color: var(--text); text-decoration: none; text-align: center; font-size: 15px; }
+#menu a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+#menu svg { display: block; width: 104px; height: 104px; margin: 0 auto 6px; }
+#menu path { fill: #333333; }
+#menu path.in-ring { fill: color-mix(in srgb, rgb(var(--ring)) 60%, var(--cell)); }
+#menu path.full { fill: #9a9a9a; }
+#menu .solved path { fill: var(--match); }
+#menu a:hover svg { filter: brightness(1.25); }
+#menu a:hover .title { text-decoration: underline; }
+#menu .title { display: block; margin-bottom: 3px; }
+.stars { font-size: 12px; letter-spacing: 1px; color: #454545; white-space: nowrap; }
+.stars span { color: var(--hint); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #footer {
   margin: 20px auto 30px;
   max-width: 600px;
@@ -3088,10 +4163,49 @@ body
 #footer a {
   color: var(--soft);
 }
+/* help box, from the ? button */
 #help {
-  margin-top: 6px;
-  font-size: 13px;
-  color: var(--soft);
+  box-sizing: border-box;
+  width: min(920px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 22px 28px 26px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--panel);
+  color: var(--text);
+  border: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+#help::backdrop { background: rgba(0, 0, 0, 0.6); }
+#help h2 { outline: none; margin: 0 40px 8px 0; font-size: 21px; font-weight: 400; }
+#help h3 { margin: 20px 0 8px; font-size: 16px; font-weight: 400; color: var(--hint); }
+#help p { margin: 0; }
+#help code { font-family: var(--mono); font-size: 14px; white-space: pre; }
+.help_columns { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 40px; }
+#help dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 0; }
+#help dt { color: var(--soft); }
+#help dd { margin: 0; }
+#help .on_phone, .phone #help .on_desktop { display: none; }
+.phone #help .on_phone { display: grid; }
+#help table { border-collapse: collapse; }
+#help th, #help td { padding: 3px 16px 3px 0; text-align: left; vertical-align: top; font-weight: 400; }
+#help td:last-child { padding-right: 0; color: var(--match); }
+.help_ring { display: flex; align-items: center; gap: 16px; }
+.help_ring svg { flex: none; width: 112px; height: 112px; }
+.help_ring path { fill: color-mix(in srgb, rgb(var(--ring)) 60%, var(--cell)); }
+.help_ring path.start { fill: #a9b6da; }
+.help_ring path.turn { fill: none; stroke: var(--soft); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.help_ring text { fill: #ffffff; font: 17px var(--ui); text-anchor: middle; }
+.help_ring path.start + text { fill: #1a1a1a; }
+#help_close { position: sticky; top: 0; float: right; margin: -8px -12px 0 0; width: 36px; height: 36px; padding: 0; background: var(--panel); border: 0; color: var(--soft); font: 26px/1 var(--ui); cursor: pointer; }
+#help_close:hover { color: #ffffff; }
+#help_close:focus-visible { outline: 2px solid var(--text); }
+#menu .help_button { float: right; width: 36px; height: 36px; padding: 0; background: var(--panel); border: 0; color: var(--text); font: 18px var(--ui); cursor: pointer; }
+#menu .help_button:hover { background: #353535; }
+@media (max-width: 860px) {
+  .help_columns { display: block; }
 }
 /* position of the last selected cell, pinned to the corner of the window */
 #cell_position {
@@ -3153,7 +4267,7 @@ body
   box-sizing: border-box;
   background: var(--panel);
 }
-.history-open #history { display: block; }
+.history-open:not(.in-menu) #history { display: block; }
 .phone #history, .phone #tools #history_button { display: none; }
 #history ol {
   height: 100%;
@@ -3188,7 +4302,7 @@ body
 #history .undone .entry { opacity: 0.45; }
 /* move the board aside where there is room for both */
 @media (min-width: 1240px) {
-  body.history-open { padding-right: 252px; }
+  body.history-open:not(.in-menu) { padding-right: 252px; }
 }
 /* what an undo or redo just changed */
 @keyframes changed-cell { from { background-color: rgba(255, 255, 255, 0.75); } }
@@ -3385,7 +4499,6 @@ body
   justify-content: center;
   gap: 6px 10px;
 }
-#rings > .ring_help { flex-basis: 100%; text-align: center; }
 .ring_row {
   display: flex;
   flex-wrap: wrap;
@@ -3407,10 +4520,6 @@ body
   font-size: 20px;
 }
 .ring_row.ring-on::before { background: rgb(var(--ring)); }
-.ring_help {
-  font-size: 13px;
-  color: var(--soft);
-}
 /* clue number, at the end of the clue furthest from the board */
 .rule_num {
   margin: 0 10px;
@@ -3446,22 +4555,37 @@ span {
 
 /* --- Phone layout: only when the script puts .phone on <html> --- */
 .phone, .phone body { min-height: 0; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
-.phone #app {
+.phone body:not(.in-menu) #app {
   width: 100%; height: 100vh; height: 100dvh;
   display: flex; flex-direction: column; overflow: hidden;
 }
 .phone #controls { margin: 0; padding: 6px 8px; display: flex; gap: 6px; flex: none; }
-.phone #controls select { flex: 1; min-width: 0; }
+.phone #puzzle_title { flex: 1; min-width: 0; margin: 0; align-self: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.phone #puzzle_title b { display: block; overflow: hidden; text-overflow: ellipsis; }
+.phone #puzzle_title .stars { margin: 0 4px 0 0; letter-spacing: 0; }
+.phone #controls a { display: flex; align-items: center; }
+.phone.phone .in-menu #menu { padding: 0 14px; }
+.phone #menu ul { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+.phone #menu svg { width: 88px; height: 88px; }
 /* 16px stops iOS zooming in when the control is focused */
-.phone #controls select, .phone #controls button { margin: 0; height: 38px; font-size: 16px; }
-.phone #help, .phone #alphabet { display: none; }
-.phone #puzzle_credit { display: block; margin: 0 0 8px; }
+.phone #controls a, .phone #controls button { margin: 0; height: 38px; font-size: 16px; }
+.phone #alphabet { display: none; }
+.phone #puzzle_credit { display: none; }
+.phone #puzzle_title .credit { font-size: 11px; color: var(--soft); }
+.phone body:not(.in-menu) #footer { display: none; }
+.phone #help { width: calc(100vw - 16px); max-width: none; padding: 16px; }
+.phone #help code { font-size: 13px; }
+.phone #help_close { margin: -6px -6px 0 0; }
+.phone #help table, .phone #help tbody { display: block; }
+.phone #help tr:not(.sr) { display: grid; grid-template-columns: 64px 96px 1fr; padding: 5px 0; }
+.phone #help th, .phone #help td { padding: 0; }
+.phone #help td:nth-child(2) { grid-column: 2 / 4; }
+.phone #help td:nth-child(3) { grid-column: 2; }
 .phone #stage { flex: 1; min-height: 0; position: relative; overflow: hidden; overflow: clip; touch-action: none; }
 .phone #board_table { position: absolute; left: 0; top: 0; margin: 0; padding: 0; width: max-content; transform-origin: 0 0; }
 .phone #board { padding: 0; white-space: nowrap; }
 .phone #rings { flex: none; margin: 0; gap: 0; }
 .phone .ring_row { flex: 1 0 auto; box-sizing: border-box; max-width: 100%; }
-.phone #rings > .ring_help { padding: 4px 0 2px; background: #151515; }
 .phone .ring_row:not(:only-child) .rule_r { font-size: 17px; }
 .phone .ring_row { padding: 6px 8px; }
 .phone #cell_position { position: absolute; left: 8px; bottom: 6px; font-size: 13px; }
@@ -3493,7 +4617,7 @@ span {
 #keypad.full button.fn { font-size: 13px; }
 /* on its side, the keypad goes next to the board */
 @media (orientation: landscape) {
-  .phone #app { display: grid; grid-template: auto 1fr auto / 1fr minmax(0, 44%); }
+  .phone body:not(.in-menu) #app { display: grid; grid-template: auto 1fr auto / 1fr minmax(0, 44%); }
   .phone #controls { grid-column: 2; }
   .phone #stage { grid-column: 1; grid-row: 1 / 4; }
   .phone #rings { grid-column: 2; grid-row: 2; align-self: end; }
@@ -3503,12 +4627,14 @@ span {
 </style>
   </head>
   <body>
+    <nav id="menu" aria-label="Puzzles"></nav>
     <div id="controls">
-      <select id="puzzle_picker"></select>
+      <a id="menu_link" href="?">All puzzles</a>
+      <span id="puzzle_title"></span>
       <button id="reset">Reset</button>
+      <button id="help_button" class="help_button" type="button" aria-label="Help" title="Help">?</button>
       <span id="puzzle_credit"></span>
       <div id="alphabet"></div>
-      <div id="help">Space (or double-click) in a cell toggles hint mode: free notes, shown in yellow, ignored by the clues.<br>Link: click it, then the cells you know are equal; click it again to finish. Or hold Shift and click them.</div>
     </div>
     <div id="rings"></div>
     <table id="board_table"><tbody><tr><td id="board" align="center"></td></tr></tbody></table>
@@ -3520,6 +4646,52 @@ span {
       <button id="redo_button" type="button" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled><svg viewBox="0 0 24 24"><path d="m15 5 5 5-5 5M20 10H10a5.5 5.5 0 0 0 0 11h3"/></svg></button>
       <button id="link_button" type="button" aria-pressed="false">Link</button>
     </div>
+    <dialog id="help" aria-labelledby="help_title">
+      <button id="help_close" type="button" aria-label="Close">&times;</button>
+      <h2 id="help_title" tabindex="-1" autofocus>How to play</h2>
+      <p>Fill in the board so that every clue fits its whole line. Each clue reads in the direction it&rsquo;s written, and turns green when its line fits.</p>
+      <div class="help_columns">
+      <div>
+      <h3>Controls</h3>
+      <dl class="on_desktop">
+        <dt>Hints</dt><dd>Press Space in a cell, or double-click it, to write notes in yellow. The clues ignore them. Do it again to go back; a yellow dot means the cell still has notes.</dd>
+        <dt>Links</dt><dd>For cells you know are equal: hold Shift and click them, or click Link, then the cells, then Link again. A letter typed in one fills them all.</dd>
+        <dt>Clues</dt><dd>Click a clue to cross it out.</dd>
+        <dt>Undo</dt><dd>Ctrl+Z, and Ctrl+Shift+Z to redo. History lists your letters and can go back to any of them.</dd>
+      </dl>
+      <dl class="on_phone">
+        <dt>Board</dt><dd>Drag to move it, pinch to zoom.</dd>
+        <dt>Hints</dt><dd>Tap Hint to write notes in yellow. The clues ignore them. Tap it again to go back; a yellow dot means the cell still has notes.</dd>
+        <dt>Links</dt><dd>For cells you know are equal: tap Link, then the cells, then Link again. A letter typed in one fills them all.</dd>
+        <dt>Clues</dt><dd>Tap a clue to cross it out.</dd>
+      </dl>
+      <h3>Rings</h3>
+      <div class="help_ring">
+        <svg viewBox="4 0 112 112" class="ring-0" role="img" aria-label="A ring of six cells, clockwise from the marked one: A, A, B, C, C, C"><path d="M43.0 8.1l16.0 9.2v18.5l-16.0 9.2l-16.0 -9.2v-18.5z"/><text x="43.0" y="32.6">C</text><path d="M77.0 8.1l16.0 9.2v18.5l-16.0 9.2l-16.0 -9.2v-18.5z"/><text x="77.0" y="32.6">C</text><path class="start" d="M94.0 37.5l16.0 9.2v18.5l-16.0 9.2l-16.0 -9.2v-18.5z"/><text x="94.0" y="62.0">A</text><path d="M77.0 67.0l16.0 9.2v18.5l-16.0 9.2l-16.0 -9.2v-18.5z"/><text x="77.0" y="91.4">A</text><path d="M43.0 67.0l16.0 9.2v18.5l-16.0 9.2l-16.0 -9.2v-18.5z"/><text x="43.0" y="91.4">B</text><path d="M26.0 37.5l16.0 9.2v18.5l-16.0 9.2l-16.0 -9.2v-18.5z"/><text x="26.0" y="62.0">C</text><path class="turn" d="M68 52a9 9 0 1 0 -1 11M68 45v7h-7"/></svg>
+        <p>A ring clue goes once round the cells in its colour, clockwise. You aren&rsquo;t told where it starts. Here, <code>A*B*C*</code> starts at the light cell.</p>
+      </div>
+      </div>
+      <div>
+      <h3>Symbols</h3>
+      <table>
+        <tr class="sr"><th>Symbol</th><th>Meaning</th><th>Example</th><th>Fits</th></tr>
+        <tr><th><code>.</code></th><td>any letter</td><td><code>A.C</code></td><td><code>ABC  AXC</code></td></tr>
+        <tr><th><code>[AB]</code></th><td>A or B</td><td><code>[AB]C</code></td><td><code>AC  BC</code></td></tr>
+        <tr><th><code>[^AB]</code></th><td>any letter except A and B</td><td><code>[^AB]C</code></td><td><code>CC  XC</code></td></tr>
+        <tr><th><code>[A-F]</code></th><td>any letter from A to F</td><td><code>X[A-F]</code></td><td><code>XB  XF</code></td></tr>
+        <tr><th><code>A*</code></th><td>any number of As, even none</td><td><code>AB*</code></td><td><code>A  AB  ABBB</code></td></tr>
+        <tr><th><code>A+</code></th><td>one or more As</td><td><code>AB+</code></td><td><code>AB  ABBB</code></td></tr>
+        <tr><th><code>A?</code></th><td>one A or none</td><td><code>AB?C</code></td><td><code>AC  ABC</code></td></tr>
+        <tr><th><code>A{3}</code></th><td>exactly three As</td><td><code>A{3}B</code></td><td><code>AAAB</code></td></tr>
+        <tr><th><code>.*</code></th><td>anything, even nothing</td><td><code>A.*</code></td><td><code>A  AXYZ</code></td></tr>
+        <tr><th><code>AB|CD</code></th><td>AB or CD</td><td><code>(AB|CD)E</code></td><td><code>ABE  CDE</code></td></tr>
+        <tr><th><code>(AB)*</code></th><td>brackets repeat as a whole</td><td><code>(AB)*C</code></td><td><code>C  ABC  ABABC</code></td></tr>
+        <tr><th><code>\1</code></th><td>the same as in the first brackets</td><td><code>(.)X\1</code></td><td><code>AXA  BXB</code></td></tr>
+        <tr><th><code>\2</code></th><td>the same as in the second</td><td><code>(.)(.)\2\1</code></td><td><code>ABBA  XYYX</code></td></tr>
+      </table>
+      </div>
+      </div>
+    </dialog>
     <div id="debug"></div>
     <footer id="footer">
       Inspired by <a href="https://jimbly.github.io/regex-crossword/">Jimbly's Regex Crossword</a>
