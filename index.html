@@ -1463,6 +1463,15 @@ var size;
 var user_data;
 var use_editor;
 
+// Phones get their own layout (see "Phone layout" below); tablets and desktops
+// keep the normal page. The editor needs the system keyboard, so not there.
+var is_phone = !!window.matchMedia && window.matchMedia('(pointer: coarse)').matches
+  && Math.min(screen.width, screen.height) <= 600 && !/[?&]edit\b/.test(location.search);
+if (is_phone) {
+  document.documentElement.className += ' phone';
+  $('head').append('<meta name="viewport" content="width=device-width, initial-scale=1">');
+}
+
 function loadPuzzle(data) {
     return JSON.parse(atob(data));
 }
@@ -1484,10 +1493,15 @@ function localLoad(key, deflt) {
   return ret;
 }
 function localSave(key, value) {
-  try {
-    localStorage[key] = JSON.stringify(value);
-  } catch (e) {
-    // No localstorage
+  var text = JSON.stringify(value);
+  for (;;) {
+    try {
+      localStorage[key] = text;
+      return;
+    } catch (e) {
+      // Full: progress matters more than old undo steps. Or no localStorage at all.
+      if (!dropOldHistory()) { return; }
+    }
   }
 }
 
@@ -1554,6 +1568,7 @@ function setHintMode(input, on, text) {
 function toggleHint() {
   var hints = localLoad(hintKey(), {});
   var rec = hints[this.id] || { text: '' };
+  delete rec.auto;
   if ($(this).hasClass('hint')) {
     rec.on = false;
     rec.text = this.value;
@@ -1572,6 +1587,7 @@ function toggleHint() {
   refreshHintDots();
   getData();
   checkRules();
+  refreshLinks();
 }
 function onHintInput() {
   if (!$(this).hasClass('hint')) {
@@ -1612,8 +1628,210 @@ function onCellInput() {
     toggleHint.call(this);
   } else {
     onHintInput.call(this);
+    fillLinked(this);
   }
   rememberValue.call(this);
+}
+
+// Links: cells known to hold the same letter share a number, stored as
+// { cell id: number }. A letter typed in one of them fills the whole group.
+var LINK_HUES = [205, 28, 280, 180, 318, 240]; // clear of yellow, green and red
+var link = { on: false, group: null, auto: false, shift: false, from: null }; // group being edited in link mode
+function linkKey() {
+  return 'xword_links_' + board_data.name;
+}
+function linkGroup(links, num) {
+  return $.map(links, function(n, id) { return n === num ? id : null; });
+}
+function cellLetter(id) {
+  var el = document.getElementById(id);
+  return $(el).hasClass('hint') ? '' : el.value.toUpperCase();
+}
+// The different letters currently showing in a list of cells
+function linkLetters(ids) {
+  var out = [];
+  $.each(ids, function(_, id) {
+    var v = cellLetter(id);
+    if (v && out.indexOf(v) < 0) { out.push(v); }
+  });
+  return out;
+}
+// Put a letter in a linked cell, or clear it. A letter takes a hint cell out of
+// hint mode; its hint is kept, and comes back if the letter is cleared again.
+function setLinkedLetter(id, letter) {
+  var el = document.getElementById(id);
+  var hints = localLoad(hintKey(), {});
+  var rec = hints[id];
+  if ($(el).hasClass('hint')) {
+    rec = rec || { text: el.value };
+    if (letter) {
+      rec.on = false;
+      rec.auto = true;
+      delete rec.letter;
+      setHintMode(el, false, letter);
+    } else {
+      rec.letter = '';
+    }
+    hints[id] = rec;
+  } else if (!letter && rec && rec.auto) {
+    rec.on = true;
+    delete rec.auto;
+    setHintMode(el, true, rec.text);
+  } else {
+    el.value = letter;
+  }
+  localSave(hintKey(), hints);
+  rememberValue.call(el);
+}
+function fillLinked(el) {
+  if ($(el).hasClass('hint')) {
+    return;
+  }
+  var links = localLoad(linkKey(), {});
+  if (links[el.id]) {
+    var letter = el.value.toUpperCase();
+    $.each(linkGroup(links, links[el.id]), function(_, id) {
+      if (id != el.id) { setLinkedLetter(id, letter); }
+    });
+    refreshHintDots();
+    getData();
+    checkRules();
+  }
+  refreshLinks();
+}
+// Draw the link numbers, and tint the group being edited or the selected cell's group
+function refreshLinks() {
+  var links = localLoad(linkKey(), {});
+  var selected = $('.link-selected')[0];
+  var active = link.on ? link.group : selected && links[selected.id.slice('wrap_'.length)];
+  $('.link_num').remove();
+  $('.link-mate').removeClass('link-mate');
+  for (var id in links) {
+    var wrap = document.getElementById('wrap_' + id);
+    if (!wrap) { continue; }
+    var num = links[id];
+    var clash = linkLetters(linkGroup(links, num)).length > 1;
+    wrap.style.setProperty('--link-hue', LINK_HUES[(num - 1) % LINK_HUES.length]);
+    $(wrap).toggleClass('link-mate', num === active)
+      .append('<span class="link_num' + (clash ? ' clash' : '') + '">' + num + '</span>');
+  }
+}
+function onSelectForLinks() {
+  $('.link-selected').removeClass('link-selected');
+  $(this).parent().addClass('link-selected');
+  refreshLinks();
+}
+// In link mode, a tap adds a cell to the group, takes it out again, or merges
+// in the group it already belongs to. The first tap starts or picks up a group.
+function onLinkTap(event) {
+  if (event.shiftKey && !link.on && !is_phone) {
+    if (!startShiftLink(this)) { return; }
+  } else if (link.shift && !event.shiftKey) {
+    setLinkMode(false);   // Shift was released where the page couldn't see it
+  }
+  if (!link.on) {
+    return;
+  }
+  link.auto = false;
+  var id = this.id.slice('wrap_'.length);
+  var links = localLoad(linkKey(), {});
+  var old = links[id];
+  if (link.group === null) {
+    link.group = old || 1;
+    while (!old && linkGroup(links, link.group).length) { ++link.group; }
+    links[id] = link.group;
+  } else if (old === link.group) {
+    delete links[id];
+  } else {
+    $.each(old ? linkGroup(links, old) : [id], function(_, other) { links[other] = link.group; });
+  }
+  localSave(linkKey(), links);
+  refreshLinks();
+}
+// Shift+click: link mode until Shift is released, starting with the cell that
+// was selected before the click.
+function onLinkMouseDown(event) {
+  if (event.shiftKey && !is_phone) {
+    event.preventDefault();   // no text selection; the click still selects the cell
+    link.from = $('.link-selected')[0] || null;
+  }
+}
+function startShiftLink(wrap) {
+  if (link.from === wrap) {
+    return false;
+  }
+  setLinkMode(true);
+  link.shift = true;
+  if (link.from) {
+    onLinkTap.call(link.from, { shiftKey: true });
+  }
+  return true;
+}
+function endShiftLink() {
+  if (link.shift) {
+    setLinkMode(false);
+    recordHistory();
+  }
+}
+function showLinkMode() {
+  $('#link_button').toggleClass('on', link.on).attr('aria-pressed', String(link.on));
+}
+// After undo, redo or a reload: a lone linked cell only makes sense in link
+// mode, so go back into it; leave again once that cell is gone.
+function syncLinkMode() {
+  var links = localLoad(linkKey(), {});
+  var lone = null;
+  for (var id in links) {
+    if (linkGroup(links, links[id]).length == 1) { lone = links[id]; }
+  }
+  if (lone !== null) {
+    link.auto = link.auto || !link.on;
+    link.on = true;
+    link.group = lone;
+  } else if (link.auto) {
+    link.on = link.auto = false;
+    link.group = null;
+  } else if (link.group !== null && !linkGroup(links, link.group).length) {
+    link.group = null;
+  }
+  showLinkMode();
+}
+function setLinkMode(on) {
+  link.on = on;
+  link.group = null;
+  link.auto = false;
+  link.shift = false;
+  showLinkMode();
+  if (!on) {
+    finishLinks();
+  }
+  refreshLinks();
+}
+// Drop groups of one, and give a group's letter to its empty cells
+function finishLinks() {
+  var links = localLoad(linkKey(), {});
+  var seen = {};
+  for (var id in links) {
+    var num = links[id];
+    if (seen[num]) { continue; }
+    seen[num] = true;
+    var ids = linkGroup(links, num);
+    var letters = linkLetters(ids);
+    if (ids.length < 2) {
+      delete links[id];
+    } else if (letters.length == 1) {
+      $.each(ids, function(_, other) {
+        if (!cellLetter(other)) { setLinkedLetter(other, letters[0]); }
+      });
+    }
+  }
+  localSave(linkKey(), links);
+  refreshHintDots();
+  getData();
+  checkRules();
+  if (is_phone && phone.cur) {
+    phoneHintKey();
+  }
 }
 // Yellow dot on normal-mode cells that have hint text stored
 function refreshHintDots() {
@@ -1810,7 +2028,11 @@ function onClickCell() {
   var elem = $('#' + this.id.slice('wrap_'.length));
   elem.focus();
   selectCell(elem[0]);
-
+  // Clicking a letter that is already selected makes the browser deselect it
+  // after this handler, and the next letter typed would be ignored: select again.
+  setTimeout(function() {
+    if (document.activeElement === elem[0]) { selectCell(elem[0]); }
+  }, 0);
 }
 
 function onFocusCell() {
@@ -1867,6 +2089,7 @@ function escapeHtml(text) {
 }
 
 function reset() {
+  undo.note = 'reset';
   user_data.rows = [];
   saveData();
   localSave(doneKey(), {});
@@ -1875,6 +2098,8 @@ function reset() {
   $('.cell_input.hint').each(function() { setHintMode(this, false, ''); });
   refreshHintDots();
   $('.cell_input').val('');
+  localSave(linkKey(), {});
+  setLinkMode(false);
   getData();
   checkRules();
 }
@@ -2059,10 +2284,23 @@ function init() {
   $('.cell_input').click(onFocus);
   $('.cell').click(onClickCell);
   $('.cell_input').focus(onFocusCell);
+  $('.cell_input').focus(onSelectForLinks);
   $('#reset').click(reset);
   $('.rule').click(toggleRuleDone);
   applyRuleDone();
-  $('.cell_input').dblclick(toggleHint);
+  $('.cell_input').dblclick(function() {
+    if (!link.on) { toggleHint.call(this); }
+  });
+  $('.cell').click(onLinkTap);
+  $('.cell').mousedown(onLinkMouseDown);
+  window.addEventListener('keyup', function(e) {
+    if (e.key == 'Shift') { endShiftLink(); }
+  }, true);
+  window.addEventListener('blur', function(e) {
+    if (e.target === window) { endShiftLink(); }
+  });
+  $('#tools').mousedown(function(e) { e.preventDefault(); });  // keep the cell focused
+  $('#link_button').click(function() { setLinkMode(!link.on); });
   $('.cell_input').mousedown(onCellMouseDown);
   $('.cell_input').keydown(onCellKeyDown);
   $('.cell_input').each(function() { this.addEventListener('beforeinput', onCellBeforeInput); });
@@ -2083,6 +2321,532 @@ function init() {
     });
   }
   onInputChange();
+  refreshLinks();
+  if (is_phone) {
+    initPhone();
+  }
+  initHistory();
+}
+
+// --- Undo and redo ----------------------------------------------------------
+// After every interaction the puzzle's state is compared with the last known
+// one, and the difference is one step: { key: [before, after] }. Keys are
+// r:cell (letter), h:cell (hint record), l:cell (link number), d:rule (done).
+// n: is a note for the change list: 'reset', or the cell typed in when several changed.
+// Steps are numbered from the first one ever made and stored in chunks, so a
+// keystroke only rewrites the newest chunk.
+var HISTORY_CHUNK = 100;
+var HISTORY_MAX = 10000;   // steps kept per puzzle
+var undo = { steps: [], base: 0, pos: 0, last: {}, note: null };  // steps[0] is number base; pos = steps applied
+
+function historyKey(chunk) {
+  return 'xword_history_' + board_data.name + (chunk === undefined ? '' : '#' + chunk);
+}
+// Free some space: remove the oldest chunk of the puzzle with the most chunks
+function dropOldHistory() {
+  var found = {}, pick = null;
+  try {
+    for (var i = 0; i < localStorage.length; ++i) {
+      var m = localStorage.key(i).match(/^(xword_history_.*)#(\d+)$/);
+      if (m) { (found[m[1]] = found[m[1]] || []).push(Number(m[2])); }
+    }
+    for (var name in found) {
+      if (!pick || found[name].length > found[pick].length) { pick = name; }
+    }
+    if (!pick) { return false; }
+    localStorage.removeItem(pick + '#' + Math.min.apply(null, found[pick]));
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+function historyState() {
+  var out = {};
+  function add(prefix, map) {
+    for (var id in map) { out[prefix + id] = map[id]; }
+  }
+  getData();
+  $.each(user_data.rows, function(i, row) {
+    $.each(row, function(j, v) {
+      if (v != '?') { out['r:cell_' + i + '_' + j] = v; }
+    });
+  });
+  var hints = localLoad(hintKey(), {});
+  for (var id in hints) { out['h:' + id] = JSON.stringify(hints[id]); }
+  add('l:', localLoad(linkKey(), {}));
+  add('d:', localLoad(doneKey(), {}));
+  return out;
+}
+function saveHistory(from) {
+  var end = undo.base + undo.steps.length;
+  for (var c = Math.floor(from / HISTORY_CHUNK); c * HISTORY_CHUNK < end; ++c) {
+    var lo = Math.max(0, c * HISTORY_CHUNK - undo.base);
+    localSave(historyKey(c), undo.steps.slice(lo, (c + 1) * HISTORY_CHUNK - undo.base));
+  }
+  localSave(historyKey(), { end: end, pos: undo.pos });
+}
+function loadHistory() {
+  var meta = localLoad(historyKey(), { end: 0, pos: 0 });
+  undo.steps = [];
+  // newest chunk first; older ones may have been dropped to free space
+  for (var c = Math.ceil(meta.end / HISTORY_CHUNK) - 1; c >= 0; --c) {
+    var chunk = localLoad(historyKey(c), null);
+    if (!chunk) { break; }
+    undo.steps = chunk.concat(undo.steps);
+  }
+  undo.base = meta.end - undo.steps.length;
+  undo.pos = meta.pos;
+  if (undo.pos < undo.base) {
+    // the steps next to the current state are gone, so the rest can't be used
+    undo.steps = [];
+    undo.base = undo.pos = meta.end;
+  }
+  undo.last = historyState();
+}
+function recordHistory() {
+  var now = historyState();
+  var step = {}, changed = false, k;
+  for (k in now) {
+    if (now[k] !== undo.last[k]) { step[k] = [undo.last[k], now[k]]; changed = true; }
+  }
+  for (k in undo.last) {
+    if (!(k in now)) { step[k] = [undo.last[k], null]; changed = true; }
+  }
+  var note = undo.note;
+  undo.note = null;
+  if (!changed) {
+    return;
+  }
+  var typed = $('.link-selected')[0];
+  if (!note && typed && stepLetters(step).length > 1) {
+    note = typed.id.slice('wrap_'.length);
+  }
+  if (note) {
+    step['n:'] = note;
+  }
+  undo.last = now;
+  var oldEnd = undo.base + undo.steps.length;
+  undo.steps.length = undo.pos - undo.base;    // a new change drops the redo steps
+  undo.steps.push(step);
+  ++undo.pos;
+  for (var c = Math.ceil(undo.pos / HISTORY_CHUNK); c * HISTORY_CHUNK < oldEnd; ++c) {
+    try { localStorage.removeItem(historyKey(c)); } catch (e) {}
+  }
+  while (undo.steps.length > HISTORY_MAX) {
+    var first = Math.floor(undo.base / HISTORY_CHUNK);
+    var n = (first + 1) * HISTORY_CHUNK - undo.base;
+    undo.steps.splice(0, n);
+    undo.base += n;
+    try { localStorage.removeItem(historyKey(first)); } catch (e) {}
+  }
+  saveHistory(undo.pos - 1);
+  showHistory();
+}
+function showHistory() {
+  $('#undo_button')[0].disabled = undo.pos <= undo.base;
+  $('#redo_button')[0].disabled = undo.pos >= undo.base + undo.steps.length;
+  drawList();
+}
+// Undo (dir -1) or redo (dir 1) one step
+function moveHistory(dir) {
+  recordHistory();   // anything not recorded yet comes first
+  jumpHistory(undo.pos + dir);
+}
+// Go to the state after the given number of steps, in one go
+function jumpHistory(target) {
+  if (target < undo.base || target > undo.base + undo.steps.length || target == undo.pos) {
+    return;
+  }
+  var net = {}, i;
+  function collect(step, side) {
+    for (var k in step) {
+      if (k != 'n:') { net[k] = step[k][side]; }
+    }
+  }
+  for (i = undo.pos; i > target; --i) { collect(undo.steps[i - 1 - undo.base], 0); }
+  for (i = undo.pos; i < target; ++i) { collect(undo.steps[i - undo.base], 1); }
+  var stores = { h: localLoad(hintKey(), {}), l: localLoad(linkKey(), {}), d: localLoad(doneKey(), {}) };
+  var letters = {}, cells = {}, rules = {};
+  $.each(net, function(k, v) {
+    var type = k.charAt(0), id = k.slice(2);
+    var none = v === null || v === undefined;
+    (type == 'd' ? rules : cells)[id] = true;
+    if (type == 'r') {
+      letters[id] = none ? '' : v;
+    } else if (none) {
+      delete stores[type][id];
+    } else {
+      stores[type][id] = type == 'h' ? JSON.parse(v) : v;
+    }
+  });
+  localSave(hintKey(), stores.h);
+  localSave(linkKey(), stores.l);
+  localSave(doneKey(), stores.d);
+  $.each(cells, function(id) {
+    var el = document.getElementById(id), rec = stores.h[id];
+    if (!el) { return; }
+    if (rec && rec.on) {
+      setHintMode(el, true, rec.text);
+    } else {
+      setHintMode(el, false, id in letters ? letters[id] : cellLetter(id));
+    }
+    rememberValue.call(el);
+  });
+  undo.pos = target;
+  localSave(historyKey(), { end: undo.base + undo.steps.length, pos: undo.pos });
+  refreshHintDots();
+  applyRuleDone();
+  getData();
+  checkRules();
+  syncLinkMode();
+  refreshLinks();
+  undo.last = historyState();
+  showHistory();
+  if ($(document.activeElement).hasClass('cell_input')) {
+    selectCell(document.activeElement);
+  }
+  // point out what changed
+  var marks = $.map(cells, function(_, id) { return document.getElementById('wrap_' + id); })
+    .concat($.map(rules, function(_, id) { return document.getElementById(id); }));
+  flash(marks);
+  if (is_phone) {
+    phoneHintKey();
+    phoneShow(marks);
+  }
+}
+function flash(els) {
+  $('.changed').removeClass('changed');
+  $('#board')[0].getBoundingClientRect();   // restart the flash when repeated
+  $(els).addClass('changed');
+}
+
+// --- Change list (not on phones): the steps that changed regular letters ---
+var LIST_PAGE = 200;     // rows drawn at first, and added when scrolled to the end
+var list_rows = LIST_PAGE;
+
+// Cells whose letter changed in a step. Switching a cell to or from hint mode
+// also hides or shows its letter, but that alone is not a letter change.
+function stepLetters(step) {
+  var ids = [], real = false;
+  for (var k in step) {
+    if (k.charAt(0) != 'r') { continue; }
+    var id = k.slice(2), hint = step['h:' + id];
+    ids.push(id);
+    real = real || !hint || !hint[1] || !!JSON.parse(hint[1]).auto;
+  }
+  return real ? ids : [];
+}
+function cellName(id) {
+  var p = id.split('_');
+  return 'R' + (Number(p[1]) + 1) + ' C' + (Number(p[2]) + 1);
+}
+function stepRow(step, number) {
+  var ids = stepLetters(step);
+  if (!ids.length) {
+    return '';
+  }
+  var note = step['n:'], text;
+  if (note == 'reset') {
+    text = 'Reset';
+  } else {
+    var id = ids.indexOf(note) >= 0 ? note : ids[0];
+    var pair = step['r:' + id];
+    text = '<span class="where">' + cellName(id) + (ids.length > 1 ? ' +' + (ids.length - 1) + ' linked' : '') + '</span>'
+      + '<b>' + escapeHtml(pair[0] || '\u2013') + ' \u2192 ' + escapeHtml(pair[1] || '\u2013') + '</b>';
+  }
+  return listRow(text, number, number > undo.pos ? ' undone' : '');
+}
+// number = steps applied once this change has been made
+function listRow(text, number, cls) {
+  return '<li class="' + cls + '"><button type="button" class="entry" data-step="' + number + '">' + text + '</button>'
+    + (number == undo.pos ? '' : '<button type="button" class="back" data-step="' + number
+      + '" title="Go to this point" aria-label="Go to this point"><svg viewBox="0 0 24 24"><path d="'
+      + (number > undo.pos ? 'm15 5 5 5-5 5M20 10H10a5.5 5.5 0 0 0 0 11h3' : 'M9 5 4 10l5 5M4 10h10a5.5 5.5 0 0 1 0 11h-3')
+      + '"/></svg></button>') + '</li>';
+}
+function drawList() {
+  if (is_phone || !$('body').hasClass('history-open')) {
+    return;
+  }
+  var html = '', done = 0, i = undo.steps.length;
+  for (; i > 0 && done < list_rows; --i) {
+    var number = undo.base + i;
+    var row = stepRow(undo.steps[i - 1], number);
+    html += row;
+    if (row && number <= undo.pos) { ++done; }
+  }
+  if (i == 0) {
+    html += listRow('Start', undo.base, ' start');
+  }
+  $('#history ol').html(html);
+}
+function toggleList(open) {
+  $('body').toggleClass('history-open', open);
+  $('#history_button').toggleClass('on', open).attr('aria-expanded', String(open));
+  list_rows = LIST_PAGE;
+  drawList();
+}
+function initList() {
+  $('#history_button').click(function() {
+    var open = !$('body').hasClass('history-open');
+    localSave('history_open', open);
+    toggleList(open);
+  });
+  $('#history').mousedown(function(e) {
+    if ($(e.target).closest('button').length) { e.preventDefault(); }  // keep the cell focused
+  });
+  $('#history').delegate('.back', 'click', function() {
+    recordHistory();
+    jumpHistory(Number(this.getAttribute('data-step')));
+  });
+  $('#history').delegate('.entry', 'click', function() {
+    var step = undo.steps[Number(this.getAttribute('data-step')) - 1 - undo.base];
+    if (!step) { return; }
+    var ids = stepLetters(step), note = step['n:'];
+    if (note != 'reset') {
+      $('#' + (ids.indexOf(note) >= 0 ? note : ids[0])).focus();
+      selectCell(document.activeElement);
+    }
+    flash($.map(ids, function(id) { return document.getElementById('wrap_' + id); }));
+  });
+  $('#history ol').bind('scroll', function() {
+    if (this.scrollTop + this.clientHeight > this.scrollHeight - 200 && !$(this).find('.start').length) {
+      list_rows += LIST_PAGE;
+      drawList();
+    }
+  });
+  toggleList(!is_phone && localLoad('history_open', false));
+}
+function initHistory() {
+  syncLinkMode();
+  refreshLinks();
+  loadHistory();
+  showHistory();
+  initList();
+  // The page's own handlers sit on the elements, so they have run by now
+  $.each(['keydown', 'beforeinput', 'input', 'keyup', 'change', 'click', 'dblclick'], function(_, type) {
+    document.addEventListener(type, function(e) {
+      if (!e.isComposing) { recordHistory(); }
+    });
+  });
+  $('#undo_button').click(function() { moveHistory(-1); });
+  $('#redo_button').click(function() { moveHistory(1); });
+  document.addEventListener('keydown', function(e) {
+    var key = e.key.toLowerCase(), t = e.target;
+    if (!(e.ctrlKey || e.metaKey) || e.altKey || (key != 'z' && key != 'y')) {
+      return;
+    }
+    if (t.tagName == 'INPUT' && !$(t).hasClass('cell_input')) {
+      return;   // the clue editor keeps the browser's own undo
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    moveHistory(key == 'y' || e.shiftKey ? 1 : -1);
+  }, true);
+}
+
+// --- Phone layout ---------------------------------------------------------
+// A large board to drag and pinch, above a built-in keypad.
+var PHONE_PAD = 10;      // px kept free around the board
+var PHONE_PAD_BOTTOM = 56; // more at the bottom, so the buttons never cover a clue for good
+var PHONE_SCALE = 1.1;   // starting zoom: cells about 44px wide
+var phone = { s: PHONE_SCALE, x: 0, y: 0, min: 0.3, width: 0, cur: null, box: null };
+
+function phoneSelect(el) {
+  phone.cur = el;
+  $('.cur-cell').removeClass('cur-cell');
+  $(el).parent().addClass('cur-cell');
+  phoneHintKey();
+}
+function phoneHintKey() {
+  $('.key-hint').toggleClass('hint-on', $(phone.cur).hasClass('hint'));
+}
+
+function phoneKey(key) {
+  var el = phone.cur;
+  if (key == 'hint') {
+    toggleHint.call(el);
+    phoneHintKey();
+  } else {
+    var hint = $(el).hasClass('hint');
+    if (key == 'del') {
+      el.value = hint ? el.value.slice(0, -1) : '';
+    } else {
+      el.value = hint ? el.value + key : key;
+    }
+    onHintInput.call(el);
+    getData();
+    checkRules();
+    fillLinked(el);
+  }
+  rememberValue.call(el);
+}
+
+// Three QWERTY rows. A puzzle with an alphabet shows only its own letters, as
+// wider keys; the others get every letter plus a 0-9 page. The function keys sit
+// at the ends of the last row, in the same place on both pages.
+function phoneKeypad(symbols) {
+  var alphabet = board_data.alphabet;
+  var rows = symbols ? ['1234567890', '#_-+*/.,:', ''] : ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
+  function key(name, label, cls) {
+    return '<button class="' + cls + '" data-key="' + name + '">' + label + '</button>';
+  }
+  var html = '';
+  $.each(rows, function(i, row) {
+    var keys = $.grep(row.split(''), function(c) { return !alphabet || alphabet.indexOf(c) >= 0; });
+    var letters = $.map(keys, function(c) { return key(c, c, 'letter'); }).join('');
+    if (i < 2) {
+      if (letters) { html += '<div class="keys">' + letters + '</div>'; }
+      return;
+    }
+    html += '<div class="keys">' + (alphabet ? '' : key('swap', symbols ? 'ABC' : '0-9', 'fn'))
+      + key('hint', 'Hint', 'fn key-hint') + '<div class="keys mid">' + letters + '</div>'
+      + '<button class="fn" data-key="del" aria-label="Delete">\u232b</button></div>';
+  });
+  $('#keypad').toggleClass('full', !alphabet).html(html);
+  phoneHintKey();
+}
+
+// Focusing a cell can scroll the stage even though it is overflow: hidden
+function phoneUnscroll() {
+  var st = $('#stage')[0];
+  if (st.scrollLeft || st.scrollTop) { st.scrollLeft = st.scrollTop = 0; }
+}
+// Run fn(stage rectangle) with the board at its natural size and position
+function phoneUnscaled(fn) {
+  var tb = $('#board_table')[0], keep = tb.style.transform;
+  phoneUnscroll();
+  tb.style.transform = 'none';
+  fn($('#stage')[0].getBoundingClientRect());
+  tb.style.transform = keep;
+}
+function phoneApply() {
+  var b = phone.box, st = $('#stage')[0];
+  function clamp(pos, lo, hi, view, pad) {
+    var len = (hi - lo) * phone.s;
+    view -= pad;
+    if (len + PHONE_PAD <= view) { return (view + PHONE_PAD - len) / 2 - lo * phone.s; }
+    return Math.min(PHONE_PAD - lo * phone.s, Math.max(view - hi * phone.s, pos));
+  }
+  phone.x = clamp(phone.x, b.l, b.r, st.clientWidth, PHONE_PAD);
+  phone.y = clamp(phone.y, b.t, b.b, st.clientHeight, PHONE_PAD_BOTTOM);
+  $('#board_table')[0].style.transform = 'translate(' + phone.x + 'px,' + phone.y + 'px) scale(' + phone.s + ')';
+}
+function phoneMeasure() {
+  var b = { l: 1e9, t: 1e9, r: -1e9, b: -1e9 };
+  phoneUnscaled(function(o) {
+    // not .rule: its box is narrower than the clue text that overflows it
+    $('.cell, .rule_num, .rule_text').each(function() {
+      var r = this.getBoundingClientRect();
+      b.l = Math.min(b.l, r.left - o.left); b.r = Math.max(b.r, r.right - o.left);
+      b.t = Math.min(b.t, r.top - o.top); b.b = Math.max(b.b, r.bottom - o.top);
+    });
+  });
+  phone.box = b;
+}
+function phoneCentre(el) {
+  phoneUnscaled(function(o) {
+    var r = el.parentNode.getBoundingClientRect();
+    phone.x = o.width / 2 - (r.left + r.width / 2 - o.left) * phone.s;
+    phone.y = o.height / 2 - (r.top + r.height / 2 - o.top) * phone.s;
+  });
+}
+// Bring the first of these elements into view if none of them is
+function phoneShow(els) {
+  var o = $('#stage')[0].getBoundingClientRect();
+  var seen = $.grep(els, function(el) {
+    var r = el.getBoundingClientRect(), x = (r.left + r.right) / 2, y = (r.top + r.bottom) / 2;
+    return x > o.left && x < o.right && y > o.top && y < o.bottom;
+  });
+  if (els.length && !seen.length) {
+    var r = els[0].getBoundingClientRect();
+    phone.x += (o.left + o.right - r.left - r.right) / 2;
+    phone.y += (o.top + o.bottom - r.top - r.bottom) / 2;
+    phoneApply();
+  }
+}
+function phoneResize() {
+  var st = $('#stage')[0];
+  phoneMeasure();
+  var b = phone.box;
+  // zooming out stops when the whole board is visible
+  phone.min = Math.min(PHONE_SCALE, (st.clientWidth - 2 * PHONE_PAD) / (b.r - b.l), (st.clientHeight - PHONE_PAD - PHONE_PAD_BOTTOM) / (b.b - b.t));
+  // recentre at the start and on rotation, not when the address bar hides
+  if (st.clientWidth != phone.width) {
+    phone.width = st.clientWidth;
+    phoneCentre(phone.cur);
+  }
+  phoneApply();
+}
+function phoneZoom(f, cx, cy) {
+  var s = Math.min(3, Math.max(phone.min, phone.s * f));
+  phone.x = cx - (cx - phone.x) * s / phone.s;
+  phone.y = cy - (cy - phone.y) * s / phone.s;
+  phone.s = s;
+}
+function phoneGestures(st) {
+  var pts = {}, moved = false, start = null;
+  function at(e) {
+    var o = st.getBoundingClientRect();
+    return { x: e.clientX - o.left, y: e.clientY - o.top };
+  }
+  st.addEventListener('pointerdown', function(e) {
+    if (e.isPrimary) { pts = {}; moved = false; start = at(e); }
+    pts[e.pointerId] = at(e);
+  });
+  window.addEventListener('pointermove', function(e) {
+    var a = pts[e.pointerId];
+    if (!a) { return; }
+    var p = at(e), ids = Object.keys(pts);
+    if (!moved && ids.length == 1 && Math.hypot(p.x - start.x, p.y - start.y) < 8) { return; }
+    moved = true;
+    if (ids.length > 1) {
+      var q = pts[ids[0] == e.pointerId ? ids[1] : ids[0]];
+      phoneZoom(Math.hypot(p.x - q.x, p.y - q.y) / Math.max(1, Math.hypot(a.x - q.x, a.y - q.y)),
+        (p.x + q.x) / 2, (p.y + q.y) / 2);
+      phone.x += (p.x - a.x) / 2;
+      phone.y += (p.y - a.y) / 2;
+    } else {
+      phone.x += p.x - a.x;
+      phone.y += p.y - a.y;
+    }
+    pts[e.pointerId] = p;
+    phoneApply();
+  });
+  function up(e) { delete pts[e.pointerId]; }
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
+  // a drag must not select a cell or tick off a clue
+  st.addEventListener('click', function(e) {
+    if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; }
+  }, true);
+}
+function initPhone() {
+  $('body').prepend('<div id="app"><div id="stage"></div><div id="keypad"></div></div>');
+  $('#app').prepend($('#controls'));
+  $('#stage').append($('#board_table')).append($('#cell_position')).append($('#tools'));
+  $('#footer').prepend($('#puzzle_credit'));
+
+  // no system keyboard; a hardware keyboard still works
+  $('.cell_input').attr({ inputmode: 'none', autocomplete: 'off', spellcheck: 'false' });
+  $('.cell_input').focus(function() { phoneSelect(this); });
+  $('.cell_input').dblclick(phoneHintKey);
+
+  $('#keypad').bind('mousedown', function(e) { e.preventDefault(); });
+  $('#keypad').delegate('button', 'click', function() {
+    var key = this.getAttribute('data-key');
+    if (key == 'swap') { phoneKeypad(this.innerHTML != 'ABC'); } else { phoneKey(key); }
+  });
+
+  var first = $('#cell_' + mid + '_' + mid)[0];
+  onFocusCell.call(first);
+  onSelectForLinks.call(first);
+  phoneSelect(first);
+  phoneKeypad(false);
+  $('#stage')[0].addEventListener('scroll', phoneUnscroll);
+  phoneGestures($('#stage')[0]);
+  phoneResize();
+  $(window).resize(phoneResize);
 }
 
 $(init);
@@ -2172,6 +2936,117 @@ body
 #cell_position:empty {
   display: none;
 }
+/* undo, redo and link mode, in the corner opposite the cell position */
+#tools {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 10;
+  display: flex;
+  gap: 6px;
+}
+#tools button {
+  height: 34px;
+  padding: 0 13px;
+  font-size: 15px;
+  color: var(--text);
+  background: #1b2030;
+  border: 1px solid var(--grid);
+  border-radius: 4px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#tools svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#tools button:disabled {
+  color: #4d5466;
+  border-color: #343b4c;
+  cursor: default;
+}
+/* list of letter changes, newest first, above the buttons */
+#history {
+  display: none;
+  position: fixed;
+  right: 12px;
+  top: 12px;
+  bottom: 56px;
+  z-index: 10;
+  width: 240px;
+  box-sizing: border-box;
+  background: #11151f;
+  border: 1px solid var(--grid);
+  border-radius: 4px;
+}
+.history-open #history { display: block; }
+.phone #history, .phone #tools #history_button { display: none; }
+#history ol {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+#history li { display: flex; border-bottom: 1px solid #1f2535; }
+#history li:hover { background: #1b2030; }
+#history button {
+  background: none;
+  border: 0;
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+}
+#history .entry {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 6px 7px 10px;
+  text-align: left;
+}
+#history .where { color: #b8bdc8; }
+#history .back { width: 34px; padding: 0 8px; color: #a4a9b5; }
+#history .back:hover { color: #ffffff; }
+#history li > .entry:only-child { margin-right: 34px; }
+#history svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#history .undone .entry { opacity: 0.45; }
+/* move the board aside where there is room for both */
+@media (min-width: 1240px) {
+  body.history-open { padding-right: 252px; }
+}
+/* what an undo or redo just changed */
+@keyframes changed-cell { from { background: rgba(255, 255, 255, 0.75); } }
+@keyframes changed-rule { from { background: rgba(255, 255, 255, 0.5); } }
+.cell.changed::after { animation: changed-cell 0.7s ease-out; }
+.rule.changed .rule_text { animation: changed-rule 0.7s ease-out; }
+#tools button.on {
+  background: #ffffff;
+  color: #0d1017;
+}
+/* number shared by linked cells, in the bottom point of the hexagon */
+.link_num {
+  position: absolute;
+  left: 50%;
+  top: 34px;
+  transform: translateX(-50%);
+  z-index: 4;
+  font: bold 11px/11px Helvetica, Arial, sans-serif;
+  color: hsl(var(--link-hue), 95%, 74%);
+  pointer-events: none;
+}
+.link_num.clash {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: #c8102e;
+  color: #ffffff;
+}
 #board_table {
   margin: 0 auto;
   padding-bottom: 225px;
@@ -2259,6 +3134,9 @@ body
 .cell_input {
   position: relative;
   z-index: 3;
+}
+.cell.link-mate::after {
+  background: hsla(var(--link-hue), 90%, 62%, 0.32);
 }
 /* hint text: same box height as a normal letter so it stays centred */
 .cell_input.hint {
@@ -2377,6 +3255,54 @@ span {
   display: none;
 }
 
+/* --- Phone layout: only when the script puts .phone on <html> --- */
+.phone, .phone body { min-height: 0; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+.phone #app {
+  width: 100%; height: 100vh; height: 100dvh;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.phone #controls { margin: 0; padding: 6px 8px; display: flex; gap: 6px; flex: none; }
+.phone #controls select { flex: 1; min-width: 0; }
+/* 16px stops iOS zooming in when the control is focused */
+.phone #controls select, .phone #controls button { margin: 0; height: 38px; font-size: 16px; }
+.phone #help, .phone #alphabet { display: none; }
+.phone #puzzle_credit { display: block; margin: 0 0 8px; }
+.phone #stage { flex: 1; min-height: 0; position: relative; overflow: hidden; overflow: clip; touch-action: none; }
+.phone #board_table { position: absolute; left: 0; top: 0; margin: 0; padding: 0; width: max-content; transform-origin: 0 0; }
+.phone #board { padding: 0; white-space: nowrap; }
+.phone #cell_position { position: absolute; left: 8px; bottom: 6px; font-size: 13px; }
+.phone #tools { position: absolute; right: 8px; bottom: 6px; }
+.phone #tools button { height: 42px; }
+.phone .cell_input { caret-color: transparent; -webkit-tap-highlight-color: transparent; }
+.phone .cell.cur-cell:not(.hint-cell)::after { background: rgba(255, 255, 255, 0.25); }
+.phone .cell.cur-cell.hint-cell::after { background: var(--hint-fill-focus); }
+/* the wrappers overlap neighbouring clues and would swallow their taps */
+.phone .rule_parent { pointer-events: none; }
+.phone .rule { pointer-events: auto; }
+#keypad { flex: none; padding: 6px 4px 8px; background: #141926; -webkit-user-select: none; user-select: none; }
+#keypad .keys { display: flex; justify-content: center; }
+#keypad .keys + .keys { margin-top: 6px; }
+#keypad .keys .mid { flex: 1; min-width: 0; margin: 0; }
+#keypad button {
+  flex: 0 1 60px; min-width: 0; height: 42px; margin: 0 2px; padding: 0;
+  font-size: 19px; color: var(--text); background: #2a3144;
+  border: 0; border-radius: 6px; touch-action: manipulation;
+}
+#keypad button:active { background: #4a5470; }
+#keypad button.fn { flex: 0 0 60px; font-size: 14px; background: #1f2535; }
+#keypad button.hint-on { background: var(--hint); color: #111; }
+/* full A-Z: ten equal columns, as on a phone keyboard */
+#keypad.full button { flex: 0 0 calc(10% - 4px); }
+#keypad.full .mid button { flex: 0 0 calc(100% / 7 - 4px); }
+#keypad.full button.fn { font-size: 13px; }
+/* on its side, the keypad goes next to the board */
+@media (orientation: landscape) {
+  .phone #app { display: grid; grid-template: auto 1fr / 1fr minmax(0, 44%); }
+  .phone #controls { grid-column: 2; }
+  .phone #stage { grid-column: 1; grid-row: 1 / 3; }
+  .phone #keypad { grid-column: 2; align-self: end; }
+}
+
 </style>
   </head>
   <body>
@@ -2385,10 +3311,17 @@ span {
       <button id="reset">Reset</button>
       <span id="puzzle_credit"></span>
       <div id="alphabet"></div>
-      <div id="help">Space (or double-click) in a cell toggles hint mode: free notes, shown in yellow, ignored by the clues.</div>
+      <div id="help">Space (or double-click) in a cell toggles hint mode: free notes, shown in yellow, ignored by the clues.<br>Link: click it, then the cells you know are equal; click it again to finish. Or hold Shift and click them.</div>
     </div>
     <table id="board_table"><tbody><tr><td id="board" align="center"></td></tr></tbody></table>
     <div id="cell_position"></div>
+    <aside id="history" aria-label="Change history"><ol></ol></aside>
+    <div id="tools">
+      <button id="history_button" type="button" aria-expanded="false">History</button>
+      <button id="undo_button" type="button" aria-label="Undo" title="Undo (Ctrl+Z)" disabled><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a5.5 5.5 0 0 1 0 11h-3"/></svg></button>
+      <button id="redo_button" type="button" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled><svg viewBox="0 0 24 24"><path d="m15 5 5 5-5 5M20 10H10a5.5 5.5 0 0 0 0 11h3"/></svg></button>
+      <button id="link_button" type="button" aria-pressed="false">Link</button>
+    </div>
     <div id="debug"></div>
     <footer id="footer">
       Inspired by <a href="https://jimbly.github.io/regex-crossword/">Jimbly's Regex Crossword</a>
