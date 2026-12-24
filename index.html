@@ -1081,6 +1081,76 @@ var generated_boards = {
    "(¬B*B)²¬B*"
   ]
  },
+ "modal-a": {
+  "size": 7,
+  "n": 4,
+  "author": "generator (seed 7)",
+  "alphabet": "ABCD",
+  "defs": {},
+  "rules": [
+   "A⇒◇B∧◇C",
+   "D⇒□¬D"
+  ],
+  "x": [
+   "(CC∨BA)*",
+   "C[BD]²…",
+   "[AC]⁴…",
+   "…D…D…",
+   "(¬B∨BA)*",
+   "_[BD]³_",
+   "C*AB⁺"
+  ],
+  "y": [
+   "¬A*A¬A*",
+   "…C…A…",
+   "(CDC∨DAB)*",
+   "(C∨BCB∨A∨DB)*",
+   "…AD…",
+   "(C∨AAB)*",
+   "(DBB∨C)*"
+  ],
+  "z": [
+   "xx…D",
+   "¬D*",
+   "…[AD]²_",
+   "[AC]³…",
+   "(DCD∨AB∨C)*",
+   "¬B…",
+   "(DA∨BB)*"
+  ]
+ },
+ "modal3-1": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 2)",
+  "alphabet": "ABC",
+  "defs": {},
+  "rules": [
+   "A⇒◇B",
+   "C⇒□¬C"
+  ],
+  "x": [
+   "[BC][AC]²",
+   "CxxA",
+   "_xx…B",
+   "x…x_",
+   "…A…B…"
+  ],
+  "y": [
+   "xxB",
+   "…CB",
+   "(B∨AA∨C)*",
+   "C⁺AB*",
+   "…¬[BC]"
+  ],
+  "z": [
+   "¬A*",
+   "(C∨B∨AA)*",
+   "A…[AB]²",
+   "A…B",
+   "xx[AC]"
+  ]
+ },
  "rec-1": {
   "size": 5,
   "n": 3,
@@ -2304,6 +2374,22 @@ var catalogue = [
     "stars": 5
    }
   ]
+ },
+ {
+  "title": "Neighbors",
+  "example": "A⇒◇B",
+  "puzzles": [
+   {
+    "id": "modal3-1",
+    "title": "Possible Worlds",
+    "stars": 2
+   },
+   {
+    "id": "modal-a",
+    "title": "Kripke Frame",
+    "stars": 3
+   }
+  ]
  }
 ];
 /* END GENERATED PUZZLES */
@@ -2818,6 +2904,10 @@ function checkRings() {
 //   φ ψ       a piece that fits the board's definition of φ or ψ
 //   [AB]:x    a part with a name (drawn as a small x after it): x is that letter
 //             from then on. p and q name pieces of any length: (__?):p p*
+// Rules for the whole board, true at every cell (A⇒◇B: every A touches a B):
+//   A [AB]    this cell is A; is A or B     ¬ ∧ ∨ ( )  not, and, or, grouping
+//   ◇ □       some neighbour, every neighbour: the cells that touch this one
+//   ⇒         if this cell fits the left side, it must fit the right side
 var Notation = (function() {
   var POWERS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
   // text -> list of conjuncts, each a tree
@@ -2972,6 +3062,71 @@ var Notation = (function() {
     for (i = 0; i < r.length; ++i) { if (!r[i].test(str)) { return false; } }
     return true;
   }
+  // A rule for cells -> tree. ¬ ◇ □ take the one thing after them; ∧ and ∨ may
+  // only be mixed with brackets; ⇒ is outermost and stands at most once.
+  function parseRule(src) {
+    var s = src.replace(/ /g, ''), i = 0;
+    function fail(m) { throw new Error(m + ' in "' + src + '" at ' + i); }
+    function chain() {
+      var items = [unary()], op = s.charAt(i);
+      if (op != '∧' && op != '∨') { return items[0]; }
+      while (s.charAt(i) == op) { i++; items.push(unary()); }
+      if (s.charAt(i) == '∧' || s.charAt(i) == '∨') { fail('brackets needed between ∧ and ∨'); }
+      return {t: op == '∧' ? 'and' : 'or', items: items};
+    }
+    function unary() {
+      var c = s.charAt(i++), a, m;
+      if (c == '¬') { return {t: 'not', a: unary()}; }
+      if (c == '◇') { return {t: 'some', a: unary()}; }
+      if (c == '□') { return {t: 'every', a: unary()}; }
+      if (c == '(') { a = chain(); if (s.charAt(i++) != ')') { fail('missing )'); } return a; }
+      if (/[A-Z0-9#]/.test(c)) { return {t: 'is', set: c}; }
+      m = c == '[' && /^([A-Z0-9#]+)\]/.exec(s.slice(i));
+      if (!m) { fail('unexpected ' + (c || 'end')); }
+      i += m[0].length;
+      return {t: 'is', set: m[1]};
+    }
+    var out = chain();
+    if (s.charAt(i) == '⇒') { i++; out = {t: 'or', items: [{t: 'not', a: out}, chain()]}; }
+    if (i < s.length) { fail('leftover'); }
+    return out;
+  }
+  // The cells that touch a cell. rows: strings or arrays, a hexagon
+  function neighbours(rows, r, c) {
+    var out = [];
+    function add(r2, c2) { if (rows[r2] && c2 >= 0 && c2 < rows[r2].length) { out.push([r2, c2]); } }
+    function shift(r2) { return rows[r2] && rows[r2].length > rows[r].length ? 0 : -1; }
+    add(r - 1, c + shift(r - 1)); add(r - 1, c + shift(r - 1) + 1);
+    add(r, c - 1); add(r, c + 1);
+    add(r + 1, c + shift(r + 1)); add(r + 1, c + shift(r + 1) + 1);
+    return out;
+  }
+  // true, false, or null while empty cells ('?') leave it open
+  function ruleAt(nd, rows, r, c) {
+    var v, stop, list, i, open = false;
+    if (nd.t == 'is') { v = rows[r][c]; return !v || v == '?' ? null : nd.set.indexOf(v) >= 0; }
+    if (nd.t == 'not') { v = ruleAt(nd.a, rows, r, c); return v === null ? null : !v; }
+    stop = nd.t == 'or' || nd.t == 'some';   // the value that settles it
+    list = nd.items || neighbours(rows, r, c);
+    for (i = 0; i < list.length; ++i) {
+      v = nd.items ? ruleAt(list[i], rows, r, c) : ruleAt(nd.a, rows, list[i][0], list[i][1]);
+      if (v === stop) { return stop; }
+      if (v === null) { open = true; }
+    }
+    return open ? null : !stop;
+  }
+  // The whole board: false as soon as one cell breaks the rule for certain
+  function ruleHolds(src, rows) {
+    var nd = parseRule(src), out = true, r, c, v;
+    for (r = 0; r < rows.length; ++r) {
+      for (c = 0; c < rows[r].length; ++c) {
+        v = ruleAt(nd, rows, r, c);
+        if (v === false) { return false; }
+        if (v === null) { out = null; }
+      }
+    }
+    return out;
+  }
   // As HTML: letters stay plain, everything else gets a class and the maths font
   function toHtml(src) {
     var italic = {x: '𝑥', y: '𝑦', z: '𝑧', w: '𝑤', p: '𝑝', q: '𝑞', 'φ': '𝜑', 'ψ': '𝜓'}, out = '', s = src.replace(/ /g, '');
@@ -2984,12 +3139,12 @@ var Notation = (function() {
       else if (/[xyzwpq]/.test(c)) { out += '<i class="nv">' + italic[c] + '</i>'; }
       else if (/[φψ]/.test(c)) { out += '<i class="nd">' + italic[c] + '</i>'; }
       else if (c == '*' || c == '⁺' || k >= 0) { out += '<sup class="ns' + (c == '*' ? ' nstar' : '') + '">' + (c == '*' ? '⋆' : c == '⁺' ? '+' : k) + '</sup>'; }
-      else if (c == '∨' || c == '∧' || c == '=') { out += '<span class="ns no' + (c == '∧' ? ' nand' : '') + '">' + c + '</span>'; }
+      else if (c == '∨' || c == '∧' || c == '⇒' || c == '=') { out += '<span class="ns no' + (c == '∧' ? ' nand' : '') + '">' + c + '</span>'; }
       else { out += '<span class="ns' + (c == '_' ? ' ndot' : c == '…' ? ' nrest' : '') + '">' + c + '</span>'; }
     }
     return out;
   }
-  return {parse: parse, toRegexes: toRegexes, fits: fits, toHtml: toHtml};
+  return {parse: parse, toRegexes: toRegexes, fits: fits, toHtml: toHtml, parseRule: parseRule, neighbours: neighbours, ruleHolds: ruleHolds};
 })();
 if (typeof module !== 'undefined') { module.exports = Notation; }
 function checkRules() {
@@ -3043,6 +3198,7 @@ function checkRules() {
   if (board_data.rings) {
     checkRings();
   }
+  checkCellRules();
 }
 
 function checkArrowKeys(elem, event) {
@@ -3365,6 +3521,13 @@ function starsHtml(n) {
     + '</span>' + Array(9 - n).join('\u2605') + '</span>';
 }
 // Do these letters satisfy every clue? (rows as saved: '?' is an empty cell)
+// Rules for every cell (optional, board_data.rules), shown above the board
+function checkCellRules() {
+  $.each(board_data.rules || [], function(idx, rule) {
+    var holds = Notation.ruleHolds(rule, user_data.rows);
+    $('#rule_c_' + idx).toggleClass('match', holds === true).toggleClass('nomatch', holds !== true).toggleClass('wrong', holds === false);
+  });
+}
 function boardSolved(board, rows) {
   var sz = Number(board.size), m = (sz - 1) / 2, ok = rows.length == sz;
   $.each(rows, function(_, row) { if (row.indexOf('?') >= 0) { ok = false; } });
@@ -3383,6 +3546,7 @@ function boardSolved(board, rows) {
     ok = false;
     for (var k = 0; k < str.length; ++k) { ok = ok || fits(ring.clue, str.slice(k) + str.slice(0, k)); }
   });
+  $.each(board.rules || [], function(_, rule) { ok = ok && Notation.ruleHolds(rule, rows) === true; });
   return ok;
 }
 // A small picture of the board: rings tinted, filled cells light, all green once solved
@@ -3496,6 +3660,9 @@ function openBoard() {
   });
   $.each(board_data.defs || {}, function(name, text) {
     $('#rings').append('<div class="def_row">' + Notation.toHtml(name + '=' + text) + '</div>');
+  });
+  $.each(board_data.rules || [], function(idx, rule) {
+    $('#rings').append('<div class="def_row"><span class="rule rule_r" id="rule_c_' + idx + '"><span class="rule_text">' + Notation.toHtml(rule) + '</span></span></div>');
   });
   $('.cell_input').change(onInputChange);
   $('.cell_input').keyup(onInputChange);
@@ -4676,6 +4843,7 @@ span {
 
 /* Subset of STIX Two Math (SIL Open Font License 1.1) */
 @font-face { font-family: "Notation"; src: url(data:font/woff;base64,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) format("woff"); }
+@font-face { font-family: "Notation"; src: url(data:font/woff;base64,d09GRgABAAAAAAS4AA4AAAAABYgAAh64AAAAAAAAAAAAAAAAAAAAAAAAAABHREVGAAAERAAAABYAAAAWABAABEdQT1MAAARcAAAAIAAAACBEdkx1R1NVQgAABHwAAAA7AAAAPACs9pZPUy8yAAABtAAAAFUAAABgq+mW9WNtYXAAAAIcAAAANAAAAEQltUgDZ2FzcAAABDwAAAAIAAAACAAAABBnbHlmAAACXAAAANIAAADYUQJ0wWhlYWQAAAFEAAAANgAAADYmjtigaGhlYQAAAXwAAAAgAAAAJAgPA4BobXR4AAACDAAAABAAAAAQDbkAYGxvY2EAAAJQAAAACgAAAAoAqgBTbWF4cAAAAZwAAAAYAAAAIAAHACluYW1lAAADMAAAAPUAAAHsKNQ/5HBvc3QAAAQoAAAAEwAAACD/tQAzAAEAAAACHrjNf7oMXw889QAOA+gAAAAA2//GWQAAAADnUrCqAAD/CAQZAvoAAAAGAAIAAAAAAAB4nGNgZGBg+vVfiOEXiyMDA4MGiyQDUAQFsAAAZWADmHicY2BkYGBgYdBgYGIAAUYGNAAABNIAMXicY2BhOso4gYGVgYHxC+MXBgaGXxAaiI0ZpRkYmJjYmFlZWJmYWRjAQEGBAQqCQzwjGA4oXlI9zvTrvxDDLy5ntkygMCNIjvEm00SQYgYmAFOwERIAAAACXQAKA3cAAAOkAC4EQQAoeJxjYGBgYmBgYAZiESDJCKZZGAyANAcQAuUUL6kuVD3+/z+CdU//VuItG7BaMAAAKQ8NHQAAAAAAPgBTAGwAAHicY2BkYPh/idmKyYRBnYGBUZSNjV3djsnczMzURE1Z0VQRzFAHMozADDU1dXMxMWaruP1RYrzy0qy83Lx8/7iYuiSVlaX+ljN+4+Pl4RZWFxaLOsDIweXeEynCryTLyifIwyboLKgoLKTC5yLAzs/PI6IlKhrZw8DEoPc/jrmMaRkDMwM7AwOroqAis6CiIHPZnx3MHi5/7Rcxe/z5w3TgrwNQpcZ/DhZJpl8QlZzsLJL/OP+xMf5knPkv/V8a4yxGxn/sjL8YfwBJsAgAR2EyZQAAeJyNj81KAlEYhp+TmrTpAlrEWYSkoNksInQVgdhCEJWIdhk6TlgjM4p2V15HV9Dl+M6Z0UIM4jB8z/f3vt8ARZ7JYfInwFpfyoYzZSkfccpXxjlafGecp2LOMy5wYdoZH1MyU+4JmfFJRIDPhDkWj7reNVVHnsgyUG+k2Bc98CRqafND87G4q/2QN028OoU7FooT1SLXv3TKcznFNLjS8+WXTCwYUtNWyLuqsWqBppLqNlsx3jmVf/kPWKpu6fDilHpy97U5VR7p6pru9tQfKt5wq2pzt/1DqcpWo7qn8reb3Zt8VJb8a+ButQf9/+W5AQZJSdgAAAB4nGNgZgCD/5sYjBmwAAAskgHoAAABAAH//wAPAAEAAAAMAAAAAAAAAAIAAQAAAAMAAQAAAAEAAAAKABwAHgABREZMVAAIAAQAAAAA//8AAAAAAAB4nGNgZGBg4GKwYLBiYHVx8wlhUEiuLMph0EovSs1m0MpJLMlj0MpNLMlg0GJgAapk+P+fAQ4AVEILMwA=) format("woff"); unicode-range: U+21D2, U+25A1, U+25C7; }
 .ns, .nv, .nd { font-family: "Notation", "Cambria Math", serif; font-weight: 400; font-style: normal; letter-spacing: 0; }
 .ns { color: color-mix(in srgb, currentColor 72%, var(--bg)); }
 .nv { color: #83bfe8; font-size: 1.16em; margin: 0 1px; }
@@ -4712,6 +4880,8 @@ sub.nv { font-size: 0.78em; line-height: 0; vertical-align: -0.3em; margin: 0 2p
 .phone .def_row { font-size: 18px; padding: 5px 12px; }
 /* on one line with the title */
 #menu .help_button { margin-top: 24px; }
+#help .help_rules { margin-top: 10px; }
+#help .help_rules dt { color: inherit; }
 #help .help_note { margin-top: 12px; max-width: 30em; }
 #help code { font-size: 15px; }
 #help td:last-child { white-space: nowrap; }
@@ -4778,6 +4948,14 @@ html:not(.phone) #help { max-width: min(1000px, calc(100vw - 32px)); }
         <svg viewBox="4 0 112 112" class="ring-0" role="img" aria-label="A ring of six cells, clockwise from the marked one: A, A, B, C, C, C"><path d="M43.0 8.1l16.0 9.2v18.5l-16.0 9.2l-16.0 -9.2v-18.5z"/><text x="43.0" y="32.6">C</text><path d="M77.0 8.1l16.0 9.2v18.5l-16.0 9.2l-16.0 -9.2v-18.5z"/><text x="77.0" y="32.6">C</text><path class="start" d="M94.0 37.5l16.0 9.2v18.5l-16.0 9.2l-16.0 -9.2v-18.5z"/><text x="94.0" y="62.0">A</text><path d="M77.0 67.0l16.0 9.2v18.5l-16.0 9.2l-16.0 -9.2v-18.5z"/><text x="77.0" y="91.4">A</text><path d="M43.0 67.0l16.0 9.2v18.5l-16.0 9.2l-16.0 -9.2v-18.5z"/><text x="43.0" y="91.4">B</text><path d="M26.0 37.5l16.0 9.2v18.5l-16.0 9.2l-16.0 -9.2v-18.5z"/><text x="26.0" y="62.0">C</text><path class="turn" d="M68 52a9 9 0 1 0 -1 11M68 45v7h-7"/></svg>
         <p>A ring clue goes once round the cells in its colour, clockwise. You aren&rsquo;t told where it starts. Here, <code>A<sup class="ns nstar">⋆</sup>B<sup class="ns nstar">⋆</sup>C<sup class="ns nstar">⋆</sup></code> starts at the light cell.</p>
       </div>
+      <h3>Neighbors</h3>
+      <p>Some boards also have rules that every cell must follow. A cell&rsquo;s neighbors are the cells that touch it.</p>
+      <dl class="help_rules">
+        <dt><code><span class="ns">◇</span>B</code></dt><dd>at least one neighbor is B</dd>
+        <dt><code><span class="ns">□</span>B</code></dt><dd>every neighbor is B</dd>
+        <dt><code><span class="ns">□</span><span class="ns">¬</span>B</code></dt><dd>no neighbor is B</dd>
+        <dt><code>A<span class="ns no">⇒</span><span class="ns">◇</span>B</code></dt><dd>if the cell is A, at least one neighbor is B</dd>
+      </dl>
       </div>
       <div>
       <h3>Symbols</h3>
