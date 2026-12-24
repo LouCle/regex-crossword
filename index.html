@@ -3199,6 +3199,7 @@ function checkRules() {
     checkRings();
   }
   checkCellRules();
+  $('#puzzle_title').toggleClass('solved', boardSolved(board_data, user_data.rows));
 }
 
 function checkArrowKeys(elem, event) {
@@ -3576,7 +3577,7 @@ function drawMenu() {
     $.each(section.puzzles, function(_, p) {
       var board = all_boards[p.id], data = localLoad('xword_data_' + p.id);
       var rows = data && data.rows || [], solved = rows.length > 0 && boardSolved(board, rows);
-      html += '<li><a href="?puzzle_name=' + p.id + '">' + boardPicture(board, rows, solved)
+      html += '<li><a' + (solved ? ' class="solved"' : '') + ' href="?puzzle_name=' + p.id + '">' + boardPicture(board, rows, solved)
         + '<span class="title">' + escapeHtml(p.title) + '</span>' + starsHtml(p.stars)
         + (solved ? '<span class="sr">Solved</span>' : '') + '</a></li>';
     });
@@ -4901,6 +4902,7 @@ html:not(.phone) #help { max-width: min(1000px, calc(100vw - 32px)); }
 .cell_input:not(.hint) { font-family: var(--book); font-size: 25px; box-sizing: border-box; height: 28px; padding-top: 4px; line-height: 24px; }
 .help_ring text { font-family: var(--book); font-size: 19px; }
 .phone #puzzle_title b { font-size: 17px; }
+#menu .solved .title, #menu .solved .stars span, #puzzle_title.solved b { color: var(--match); }
 .phone #menu h1 { font-size: 31px; }
 </style>
   </head>
