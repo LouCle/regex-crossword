@@ -2144,6 +2144,22 @@ var catalogue = [
   ]
  },
  {
+  "title": "Neighbors",
+  "example": "A⇒◇B",
+  "puzzles": [
+   {
+    "id": "modal3-1",
+    "title": "Possible Worlds",
+    "stars": 2
+   },
+   {
+    "id": "modal-a",
+    "title": "Kripke Frame",
+    "stars": 3
+   }
+  ]
+ },
+ {
   "title": "Recursion",
   "example": "φ=Aφ?B",
   "puzzles": [
@@ -2372,22 +2388,6 @@ var catalogue = [
     "id": "tile-4",
     "title": "Girih",
     "stars": 5
-   }
-  ]
- },
- {
-  "title": "Neighbors",
-  "example": "A⇒◇B",
-  "puzzles": [
-   {
-    "id": "modal3-1",
-    "title": "Possible Worlds",
-    "stars": 2
-   },
-   {
-    "id": "modal-a",
-    "title": "Kripke Frame",
-    "stars": 3
    }
   ]
  }
@@ -3573,15 +3573,18 @@ function boardPicture(board, rows, solved) {
 function drawMenu() {
   var html = '<button class="help_button" type="button" aria-label="Help" title="Help">?</button><h1>RegEx Crossword</h1>';
   $.each(catalogue, function(_, section) {
-    html += '<section><h2>' + escapeHtml(section.title) + '<code>' + Notation.toHtml(section.example) + '</code></h2><ul>';
+    var done = 0, total = section.puzzles.length, list = '';
     $.each(section.puzzles, function(_, p) {
       var board = all_boards[p.id], data = localLoad('xword_data_' + p.id);
       var rows = data && data.rows || [], solved = rows.length > 0 && boardSolved(board, rows);
-      html += '<li><a' + (solved ? ' class="solved"' : '') + ' href="?puzzle_name=' + p.id + '">' + boardPicture(board, rows, solved)
+      var begun = !solved && $.grep(rows, function(row) { return $.grep(row, function(v) { return v && v != '?'; }).length; }).length > 0;
+      if (solved) { ++done; }
+      list += '<li><a' + (solved ? ' class="solved"' : begun ? ' class="begun"' : '') + ' href="?puzzle_name=' + p.id + '">' + boardPicture(board, rows, solved)
         + '<span class="title">' + escapeHtml(p.title) + '</span>' + starsHtml(p.stars)
-        + (solved ? '<span class="sr">Solved</span>' : '') + '</a></li>';
+        + (solved || begun ? '<span class="sr">' + (solved ? 'Solved' : 'In progress') + '</span>' : '') + '</a></li>';
     });
-    html += '</ul></section>';
+    html += '<section><h2>' + escapeHtml(section.title) + '<code>' + Notation.toHtml(section.example) + '</code>'
+      + '<span class="count' + (done == total ? ' complete' : '') + '"><span aria-hidden="true">' + done + '/' + total + '</span><span class="sr">' + done + ' of ' + total + ' solved</span></span></h2><ul>' + list + '</ul></section>';
   });
   $('#menu').html(html);
 }
@@ -4902,6 +4905,10 @@ html:not(.phone) #help { max-width: min(1000px, calc(100vw - 32px)); }
 .cell_input:not(.hint) { font-family: var(--book); font-size: 25px; box-sizing: border-box; height: 28px; padding-top: 4px; line-height: 24px; }
 .help_ring text { font-family: var(--book); font-size: 19px; }
 .phone #puzzle_title b { font-size: 17px; }
+#menu h2 { display: flex; align-items: baseline; }
+#menu .count { margin-left: auto; padding-left: 12px; font-family: var(--ui); font-size: 15px; color: var(--soft); }
+#menu .count.complete { color: var(--match); }
+#menu .begun .title, #menu .begun .stars span { color: var(--hint); }
 #menu .solved .title, #menu .solved .stars span, #puzzle_title.solved b { color: var(--match); }
 .phone #menu h1 { font-size: 31px; }
 </style>
