@@ -186,66 +186,66 @@ all_boards = {
 // Puzzles written by regex-crossword-gen/bin/generate.js --embed (do not edit by hand).
 /* BEGIN GENERATED PUZZLES */
 var generated_boards = {
- "backref-1": {
+ "back3-1": {
   "size": 5,
   "n": 3,
-  "author": "generator (seed 5)",
-  "alphabet": "CFNQTW",
-  "difficulty": "medium",
+  "author": "generator (seed 3)",
+  "alphabet": "ABCDE",
+  "defs": {},
   "x": [
-   ".(..)\\1*",
-   "(.)(\\1|C)*",
-   "N[CF]*F",
-   "(...)\\1*.?",
-   ".([^FQ])\\1"
+   "¬C:x…x",
+   "¬D*",
+   "_[CDE]⁴",
+   "(EC∨AB)*",
+   "Bxx"
   ],
   "y": [
-   "(.)([CW]\\1)*",
-   "(.)(.)\\2\\1",
-   "(.)(.)\\2T\\1",
-   "(..)(\\1|FW)*",
-   ".*(.)\\1"
+   "…A…C…",
+   "x…x_",
+   "…xx",
+   "¬B*B¬B*",
+   "xxB"
   ],
   "z": [
-   "(.)\\1.*",
-   "(..)(FQ|\\1)*",
-   "(.)(.)\\2\\1Q",
-   "([FTW])..\\1",
-   "(.)\\1."
+   "(D∨BE)*",
+   "[AE]:xxE…",
+   "xyxy…",
+   "x_x_",
+   "¬E…"
   ]
  },
- "backref-2": {
-  "size": 7,
-  "n": 4,
+ "back3-2": {
+  "size": 5,
+  "n": 3,
   "author": "generator (seed 3)",
-  "alphabet": "BEFKMPTU",
-  "difficulty": "hard",
+  "alphabet": "ABCDE",
+  "defs": {},
   "x": [
-   "(...)\\1*.?",
-   "(.)B\\1(.)\\2",
-   "(..)(\\1|MM)*",
-   ".*(.)K(.)\\1\\2",
-   "(.)(.)(.)\\3T\\1",
-   "(.)(.)\\2\\1F",
-   ".(.)(P\\1)*"
+   "(E∨BD)*",
+   "_¬A:x…x",
+   "xy…yx",
+   "¬[BE]*",
+   "xxD"
   ],
   "y": [
-   ".([EKU])\\1.*",
-   "(.)\\1.*",
-   "(.)(.)(.)\\3\\2F",
-   "((.)\\2|[KM])*",
-   "(..)\\1.*",
-   "((.).\\2|E)*",
-   ".*E.*UP.*"
+   "_[BC]²",
+   "(BAE∨D)*",
+   "_x…x[AD]",
+   "¬D*D¬D*",
+   "(¬D∨DC)*"
   ],
   "z": [
-   ".*(.)\\1",
-   "(.).\\1.*",
-   "(.).*\\1",
-   "(P|(.).\\2)*",
-   ".*[BMT]",
-   "(.)(.)\\2\\1.*",
-   ".*ME.*"
+   "¬[AC]*",
+   "(BCE∨D)*",
+   "…xx…",
+   "¬D:x…x",
+   "_xx"
+  ],
+  "rings": [
+   {
+    "radius": 1,
+    "clue": "(__⁺):pp"
+   }
   ]
  },
  "backref-3": {
@@ -294,976 +294,201 @@ var generated_boards = {
    }
   ]
  },
- "christmas-01": {
-  "size": 5,
-  "n": 3,
-  "author": "generator (seed 2)",
-  "alphabet": "EGHRVW",
-  "difficulty": "easy",
-  "x": [
-   "[EV].*",
-   "(W|ER)*.?",
-   "(GG|RG|GV|VR)*.",
-   "G*H*R*E*",
-   "[EGV].*W"
-  ],
-  "y": [
-   "(..?)\\1*",
-   ".*(.)(.)\\2\\1",
-   "[^HR]*",
-   "[^ER]*[ER][^ER]*",
-   "R+G*W*"
-  ],
-  "z": [
-   "V*W*[GHR]+E*",
-   "[EGH]*",
-   "[^V]*V.*",
-   "(EVV|H|GR)*",
-   "(W|GG)*"
-  ]
- },
- "christmas-02": {
-  "size": 5,
-  "n": 3,
-  "author": "generator (seed 4)",
-  "alphabet": "AJLQXZ",
-  "difficulty": "easy",
-  "x": [
-   "[AJQ]*",
-   "[JQ]*Q*",
-   "(ZQ|XLQ)*",
-   "([^Q]|QQQ)*",
-   "[JXZ]+L*"
-  ],
-  "y": [
-   "(A|QQ)*",
-   ".*[JQ].*LA.*",
-   "[^L]*L[^L]*",
-   ".*(.)\\1.*\\1.*",
-   "[^Q]*Q[^Q]*"
-  ],
-  "z": [
-   "[QXZ].*",
-   "(LL|JA|QQ|ZX)*",
-   "[AQX]*",
-   ".*X",
-   "[^QZ]*[QZ][^QZ]*"
-  ]
- },
- "christmas-03": {
-  "size": 5,
-  "n": 3,
-  "author": "generator (seed 1)",
-  "alphabet": "ANORVY",
-  "difficulty": "medium",
-  "x": [
-   "[^O]*O[^O]*",
-   ".*[ORY]",
-   "([AY]RV|R|Y)*",
-   ".*RRA.*",
-   "[^O]*"
-  ],
-  "y": [
-   "([^N]|[NY]A)*",
-   "O*V*R*N*",
-   ".*",
-   "(OR|RR|YA)*",
-   ".*Y.*A.*"
-  ],
-  "z": [
-   "(O[RVY]|N)*",
-   ".*(.)R\\1.*",
-   "(VR|VN|NN|AY)*.",
-   ".*(.)\\1.*\\1.*",
-   "(N|YN)*"
-  ]
- },
- "christmas-04": {
-  "size": 5,
-  "n": 3,
-  "author": "generator (seed 2)",
-  "alphabet": "ABEKNR",
-  "difficulty": "medium",
-  "x": [
-   "([^N]|NRE)*",
-   ".*AN.*",
-   ".*[ENR]",
-   ".*EEA.*",
-   ".*[KR]"
-  ],
-  "y": [
-   "[^R]*[KR][^R]*",
-   "[^KN]*",
-   "N*E*R*",
-   "(.).*\\1.*\\1",
-   "([^B]|BA)*"
-  ],
-  "z": [
-   "(R|NR)*",
-   ".*B[^B]*",
-   ".([AN]N|EA)*",
-   ".*(.)[BE]\\1.*",
-   "[EKR].*"
-  ]
- },
- "christmas-05": {
-  "size": 5,
-  "n": 3,
-  "author": "generator (seed 1)",
-  "alphabet": "ABDGOZ",
-  "difficulty": "hard",
-  "x": [
-   "([^A]|AA)*",
-   "[^O]*O.*",
-   "(BA|G|DO)*",
-   "([^Z]|ZO[GO])*",
-   "[^B]*B[^B]*"
-  ],
-  "y": [
-   "O*B*",
-   ".*A.*[DGO].*",
-   ".(DD|AO|AA)*",
-   "(A|O|BD)*",
-   "(.)\\1.*"
-  ],
-  "z": [
-   "[AG]*",
-   "A.*",
-   "([^O]|OA)*",
-   "(.)(.).*\\2\\1",
-   "(OO|B[BZ])*."
-  ]
- },
- "christmas-06": {
-  "size": 5,
-  "n": 3,
-  "author": "generator (seed 2)",
-  "alphabet": "GKMNST",
-  "difficulty": "hard",
-  "x": [
-   "(MG|KS|SK|MS)*.",
-   "M*S*N*",
-   ".*[KMN]",
-   "(T[GKS]|MMG)*.?",
-   "([^M]|MMT)*"
-  ],
-  "y": [
-   "(.).*\\1",
-   "[^T]*T[^T]*",
-   "K*S*G*T*",
-   "(GN|KT|MM)*",
-   "(..)\\1*."
-  ],
-  "z": [
-   ".*(.)M\\1.*",
-   "[MST]*",
-   "NN.*S.*",
-   ".*",
-   "([^N]|NM)*"
-  ]
- },
- "christmas-07": {
-  "size": 5,
-  "n": 3,
+ "backref-4": {
+  "size": 7,
+  "n": 4,
   "author": "generator (seed 12)",
-  "alphabet": "BMOVYZ",
-  "difficulty": "expert",
+  "alphabet": "ABCDE",
+  "defs": {},
   "x": [
-   ".([BVZ].|ZM)*",
-   "([BMOV]|ZZ)*.?",
-   ".*(.)(.)\\2\\1.*",
-   "(BO|VB|VY|MO)*",
-   "([^O]|OO[MOZ])*"
+   "…B…A…",
+   "(¬C∨CD)*",
+   "xxB…",
+   "¬D*∧x_x…AB…",
+   "(__⁺):pp",
+   "[CDE]*",
+   "B[CD]³"
   ],
   "y": [
-   ".*[BOY][BY].*",
-   "(.|M[VY][BMVZ])*",
-   "(V|OZ[MOY])*.?",
-   "[^BV].*.",
-   "([VZ]OZ|BO|O)*.?"
+   "[AD][AB]:xxC",
+   "xy…xy",
+   "¬B*B¬B*∧Cx…x",
+   "BD…",
+   "…¬[AE]:x…x",
+   "B*EBEC*",
+   "[BC]*"
   ],
   "z": [
-   "[^MV]*[MV][^MV]*",
-   "(YY|ZV|ZZ|MB)*",
-   ".*M[BMZ].*",
-   "[^YZ]*[YZ][^YZ]*",
-   "[MY]*"
+   "xyxy",
+   "…D¬[AD]:x…x",
+   "xy…yx…",
+   "…DED…",
+   "A*B⁺E*C",
+   "¬[CE]*",
+   "¬A:x…x"
   ]
  },
- "christmas-08": {
-  "size": 7,
-  "n": 4,
-  "author": "generator (seed 1)",
-  "alphabet": "CDFGHKVY",
-  "difficulty": "easy",
-  "x": [
-   "(VY|DC|KF|HK)*",
-   ".*DGV.*",
-   "(YK|VD|VY)*",
-   ".*K.*VY",
-   "D*V*K*Y*",
-   ".(KY|CH|CK|GD)*",
-   "(GVV|C)*"
-  ],
-  "y": [
-   "(.).*\\1.*\\1",
-   "[FGVY]*",
-   ".*(.)V\\1.*",
-   ".*Y.*YK.*",
-   "(VK|VYV)*.?",
-   ".*DC.*",
-   "[DGKY]*"
-  ],
-  "z": [
-   "(VK|KV)*",
-   "([^Y]|YYC)*",
-   "[^Y]*Y[^Y]*Y[^Y]*",
-   ".*",
-   ".*(..)\\1.*",
-   ".*(.)(.)\\2\\1",
-   "(Y|[DKV]GD)*.?"
-  ]
- },
- "christmas-09": {
-  "size": 7,
-  "n": 4,
-  "author": "generator (seed 2)",
-  "alphabet": "BFGINRSU",
-  "difficulty": "easy",
-  "x": [
-   "(SR|BR|IR|UF)*",
-   "[GNR].*[BGN]",
-   ".*GN",
-   "(F|SS|BNU)*",
-   "[^BG]*[BG][^BG]*",
-   "(NN|BS|SS|UR)*.",
-   ".*UFU.*"
-  ],
-  "y": [
-   "(U|FBN)*",
-   "([^N]|NGN)*",
-   ".*(.)(.).\\2\\1.*",
-   "(SSI|FRN|U)*",
-   "(NI|GI|SI|NF)*",
-   "(FF|SU|NF|SS)*.",
-   "(F|GBI)*"
-  ],
-  "z": [
-   "[FGS]*",
-   "[GIRS]*",
-   "[^NR]*",
-   ".*N.*[FU].*",
-   "B[BGNR]*U",
-   "N*I*F*",
-   ".*(..)\\1.*"
-  ]
- },
- "christmas-10": {
-  "size": 7,
-  "n": 4,
-  "author": "generator (seed 1)",
-  "alphabet": "ABCGHIJZ",
-  "difficulty": "medium",
-  "x": [
-   "(.|BZ[BCI])*",
-   "(AAA|B)*",
-   "([^J]|JII)*",
-   ".*Z[^Z]*",
-   "(Z|CGJ|GG)*",
-   ".*(.)G\\1.*",
-   "(AA|BH|AH)*"
-  ],
-  "y": [
-   ".*(.)(.)\\1\\2.*",
-   ".*[CIJZ]",
-   "A*J+H+G*",
-   "(AB|GCG|A)*.?",
-   ".*GAC.*",
-   "[^A]*A[^A]*",
-   ".*AB.*"
-  ],
-  "z": [
-   ".*(..)\\1.*",
-   "(B|BG|A)*.?",
-   "(G[AH]|J[CJ]|JI)*",
-   ".*AJ.*",
-   "[^C]*",
-   "[^BG]*",
-   "([^Z]|ZHA)*"
-  ]
- },
- "christmas-11": {
-  "size": 7,
-  "n": 4,
-  "author": "generator (seed 2)",
-  "alphabet": "ADJKMNVZ",
-  "difficulty": "medium",
-  "x": [
-   "(..?)\\1*",
-   ".*AV.*[JMN].*",
-   "(AJ|DZ|KN)*",
-   "(ZV|VN|ZN)*.",
-   ".*NK.*",
-   "(N|DNZ)*.?",
-   ".*[^AZ]"
-  ],
-  "y": [
-   ".*A[^A]*A[^A]*",
-   "([^A]|A[NV])*",
-   "V.*",
-   "D*[AJ]*N*",
-   "(AJ|AD|ZA|MZ)*",
-   ".*(.)A\\1.*",
-   "(DD|KJ|VM|NA)*"
-  ],
-  "z": [
-   "([^A]|AAA)*",
-   ".*",
-   ".*AV.*",
-   "([^V]|VN)*",
-   "[^J]*J[^J]*",
-   "(N|JVK|A)*",
-   "(..).*\\1"
-  ]
- },
- "christmas-12": {
-  "size": 7,
-  "n": 4,
-  "author": "generator (seed 1)",
-  "alphabet": "ACGHMPQZ",
-  "difficulty": "hard",
-  "x": [
-   "(Z|CA[AQZ])*",
-   "[^P]*P[^P]*P[^P]*",
-   "M*A*",
-   "M*A*[CHZ]*",
-   ".*",
-   "[CGM]*",
-   "(..?)\\1*"
-  ],
-  "y": [
-   "[^H]*H[^H]*",
-   ".*H[MQ].*C.*",
-   ".*H[MP].*G.*",
-   "([^C]|C[MZ]M)*",
-   "(HA|MM|CM|PM)*",
-   "([CHM]M|CGA)*",
-   ".*[^GPZ]"
-  ],
-  "z": [
-   "([^A]|A[GH])*",
-   ".*(.)(.)\\2\\1.*",
-   "[AM].*G",
-   "Q.*",
-   ".*(.)C\\1.*",
-   "(MM|M|MG)*",
-   ".*(.)(.)\\2\\1"
-  ]
- },
- "christmas-13": {
-  "size": 7,
-  "n": 4,
-  "author": "generator (seed 2)",
-  "alphabet": "CDEHINPS",
-  "difficulty": "hard",
-  "x": [
-   "(IP|SN|IN|NI)*",
-   ".*(.)\\1.*\\1.*",
-   ".*I.*I.*[IP].*",
-   "(P|I[DEN]I|CCH)*",
-   "(D|NNN|EI)*.?",
-   ".*E[CHN].*",
-   "([^P]|PPD)*"
-  ],
-  "y": [
-   "(.).*\\1",
-   "(..).*\\1",
-   "[IN]*I",
-   "[^C]*C.*C[^C]*",
-   "([PS]C|CN|DD|ES)*",
-   "[CIPS]*",
-   "[EP]*"
-  ],
-  "z": [
-   "[CEI]*D*P*",
-   "(NIC|E|C)*",
-   "[^P]*P[^P]*",
-   ".*P",
-   "I*N*D*P*",
-   "I*N*C*D*",
-   ".*(.)S\\1.*"
-  ]
- },
- "christmas-14": {
-  "size": 7,
-  "n": 4,
-  "author": "generator (seed 28)",
-  "alphabet": "AJKLPTUW",
-  "difficulty": "expert",
-  "x": [
-   ".*(.)(.)\\2\\1",
-   ".*(.)(.).\\2\\1.*",
-   ".*L[JPW].*",
-   ".(KK|PL|UJ|WA)*",
-   "([^U]|[AUW]U[JPU])*",
-   "(T|[KP]W|[TU]TK)*",
-   ".*W.*K.*"
-  ],
-  "y": [
-   "[^TU]*",
-   ".(UK|WW|KL)*",
-   "(T|W[AK]P|JK)*",
-   ".*P.*LT.*",
-   "([^L]|LJW)*",
-   "(.|AK[LUW])*",
-   "(..)\\1*"
-  ],
-  "z": [
-   "([^W]|[ALW]WT)*",
-   "[JL].*J",
-   "(J[JKW]|P[JW])*",
-   "W*J*L*",
-   ".*L.*",
-   "(P|L[KTW]|T)*.?",
-   ".*[JKL].*TL.*"
-  ]
- },
- "christmas-15": {
-  "size": 9,
-  "n": 5,
-  "author": "generator (seed 1)",
-  "alphabet": "BCHILNRWXZ",
-  "difficulty": "easy",
-  "x": [
-   "[^W]*W[^W]*",
-   "(LL|NNI)*",
-   "(.).*\\1.*\\1",
-   ".*(.)(.).\\2\\1.*",
-   "(ZR|IC|NN|NB)*.",
-   "H*X*N*B*",
-   "(.)(.).*\\2\\1",
-   "(NZ|ZH)*",
-   "(ZB|RH|IZ)*."
-  ],
-  "y": [
-   "[^C]*C.*",
-   "[^H]*H[^H]*H[^H]*",
-   ".*(.)(.)(.)\\3\\2\\1.*",
-   "(C|HNB|ZIZ)*.?",
-   "(NNH|NZ|HNH)*.?",
-   "(HL|HB|NL|BC)*",
-   "(.|BLI)*",
-   "N.*H.*Z.*",
-   ".*[CHR]C.*"
-  ],
-  "z": [
-   "[LNZ]*",
-   "[^R]*R[^R]*R[^R]*",
-   "B[BHI]*C",
-   "(HNZ|HCH|CN)*",
-   ".*(.)H\\1.*",
-   "(NHL|IZ|Z)*",
-   ".*L.*N.*[HIL].*",
-   ".*(.)\\1.*\\1.*",
-   ".*B.*HX.*"
-  ]
- },
- "christmas-16": {
-  "size": 9,
-  "n": 5,
-  "author": "generator (seed 5)",
-  "alphabet": "FGIJNORWYZ",
-  "difficulty": "easy",
-  "x": [
-   "[ORW]*",
-   "[IJRZ].*",
-   "[OW].*",
-   "(YR|OW|OI|RN)*",
-   "[FNORW]*",
-   "(.)(.)(.)\\3\\2\\1.*",
-   "[^FGJ]*",
-   "[^GJNY]*",
-   "(N|GNW)*"
-  ],
-  "y": [
-   "R*F+",
-   "(WYN|G|YW)*",
-   ".*GJN.*",
-   "(ZR|RR|OO|RW)*",
-   "(WR|WNO|OYI)*.?",
-   "(ONG|RR|Y)*.?",
-   "(GR|W[FGI]O|F)*.?",
-   "(ON|NI|N[RY]|JI)*",
-   "[^IR]*[IR][^IR]*"
-  ],
-  "z": [
-   "([^O]|OW)*",
-   "O.*[ORW]",
-   "O*F*",
-   ".*Z.*F.*",
-   ".*(.)\\1.*\\1.*",
-   "R.*N.*",
-   "(...)\\1*.?",
-   "(RW|IN|FR)*",
-   "F+G+W*"
-  ]
- },
- "christmas-17": {
-  "size": 9,
-  "n": 5,
-  "author": "generator (seed 1)",
-  "alphabet": "CHJMNPRSYZ",
-  "difficulty": "medium",
-  "x": [
-   "Z[CP]*",
-   "(YR|CR|RC)*",
-   ".*YP.*",
-   "(M[MY][YZ]|JP|YNY)*",
-   ".(ZR|JP|PH|SR)*",
-   ".*(.)[HMN]\\1.*",
-   "(HM[NR]|HR|JM)*",
-   ".*[CR]",
-   "([^H]|HH[CH])*"
-  ],
-  "y": [
-   ".*P.*J.*H.*",
-   "(M|JP|P[JSY])*.?",
-   "[^C]*C[^C]*",
-   "[CJNYZ]*",
-   ".(PM|YR|[HNZ]H|CH)*",
-   "(RHZ|[JNZ]M|MRM)*",
-   "P*M*H*",
-   ".*",
-   ".(HP|ZH)*"
-  ],
-  "z": [
-   ".*R[NPS].*Z.*",
-   ".*CC.*M.*",
-   "[^PRY]*",
-   "[CHMPRYZ]*",
-   "([^M]|MHM)*",
-   ".*",
-   ".*RJ.*",
-   "(P|SJ)*.?",
-   ".*(.)(.)\\1\\2.*"
-  ]
- },
- "christmas-18": {
-  "size": 9,
-  "n": 5,
-  "author": "generator (seed 2)",
-  "alphabet": "CDFGIKLOUY",
-  "difficulty": "medium",
-  "x": [
-   "[CKOY]*",
-   ".*(..)\\1.*",
-   ".*(.)F\\1.*",
-   "(KGF|[KU]|LIL)*.?",
-   ".(ID|CC|CL)*",
-   "(IC|[GL]C|FL|FO)*",
-   "(LL|KC|OC)*.",
-   "(C|KUF|K[GKL])*",
-   "[^L]*L[^L]*L.*"
-  ],
-  "y": [
-   "(DD|OFU)*",
-   ".*K[IU].*",
-   "(OUF|O|F[GLO]L)*",
-   "[^DLU]*",
-   ".(CO|KC|U[DGO]|FK)*",
-   ".*CL[LY].*",
-   ".*IO.*U.*",
-   "([^L]|[FGL][CL])*",
-   "[DFIY].*"
-  ],
-  "z": [
-   "([FL]F|CCC)*",
-   "[DGK].*",
-   "K*O*L*",
-   "Y.*",
-   "[CFGIKLOU]*",
-   "(FC|IY)*",
-   "[CDGLU].*",
-   ".*(.)(.)\\2\\1.*",
-   ".(..)\\1*"
-  ]
- },
- "christmas-19": {
-  "size": 9,
-  "n": 5,
-  "author": "generator (seed 1)",
-  "alphabet": "BCKMNPSVWY",
-  "difficulty": "hard",
-  "x": [
-   "V*M*B*",
-   ".*(.)P\\1.*",
-   "(MP|KC|VS|MS)*.",
-   ".*K.*B.*",
-   "[KMNSY].*",
-   "(YSW|WW|MC)*.?",
-   ".(WY|KV|BM)*",
-   "K*M*S*",
-   "([^B]|BWN)*"
-  ],
-  "y": [
-   "(M|C|WVV)*",
-   "(.).*\\1",
-   "M.*[KSV]",
-   "(SW|M[CMV]|KS|PS)*",
-   "([^Y]|Y[SW])*",
-   "(SWS|V|CYY)*.?",
-   ".*Y[^Y]*Y.*",
-   ".*B[CW][BP].*",
-   "(..?)\\1*"
-  ],
-  "z": [
-   ".*(.)\\1.*\\1.*",
-   ".*M.*C.*M",
-   "[CMSVY]*",
-   "(MBP|PY[PY]|B)*.?",
-   ".(..)\\1*",
-   "(W|W[KVWY]W|WS)*",
-   ".(BV|SB|WY)*",
-   "([^V]|VKW)*",
-   "[BC].*[BMN]"
-  ]
- },
- "christmas-20": {
-  "size": 9,
-  "n": 5,
-  "author": "generator (seed 2)",
-  "alphabet": "CDEGLQRVXZ",
-  "difficulty": "hard",
-  "x": [
-   ".*(..)\\1.*",
-   "[^X]*X[^X]*X[^X]*",
-   ".(DX|QZ)*",
-   "G.*[EGX]",
-   ".*(.)(.)(.)\\3\\2\\1.*",
-   "(DGZ|DD|DQL)*",
-   ".(EG|GE|VG)*",
-   "(ZG|XV|EX|[DE]E)*",
-   "(VE|RG|D)*"
-  ],
-  "y": [
-   ".*(.)(.)\\2\\1",
-   "G*D*",
-   "Q.*VD.*",
-   "([^Q]|QL)*",
-   "(EX|[QR])*.?",
-   ".*R.*R",
-   ".*(.)Q\\1.*",
-   "(V|GVG|G)*",
-   ".*"
-  ],
-  "z": [
-   "(.)(.).*\\2\\1",
-   "[DEGQVX]*",
-   ".*R.*[ER].*V",
-   "[^Z]*Z.*Z[^Z]*",
-   "(LXD|XGX|G[GLX])*.?",
-   "([^D]|[DEZ]ZV)*",
-   ".*(.)\\1.*\\1.*",
-   "[DERX]*",
-   "([^E]|EL[CV])*"
-  ]
- },
- "christmas-21": {
-  "size": 9,
-  "n": 5,
-  "author": "generator (seed 6)",
-  "alphabet": "EFIJKMNQRZ",
-  "difficulty": "expert",
-  "x": [
-   "(RN|F[IRZ]I)*",
-   ".*(.)[JM]\\1.*",
-   ".*[KNQ].*K[^K]*",
-   "([^Z]|[RZ][EKQ]M)*",
-   "([JN]I|IK|ZZ|II)*.",
-   "[EK].*N",
-   "I*F*",
-   "(.)(.)(.)\\3\\2\\1.*",
-   "M*R*I*J*"
-  ],
-  "y": [
-   "([IR]M|[EJN]NQ)*",
-   "[IKNQZ][NZ]*",
-   "(.).*\\1.*\\1",
-   ".*[KMN].*Q.*",
-   "(.|[FIJK]M)*",
-   "[JN].*",
-   "(JZ|[FIM][MZ]|IF)*.",
-   ".*[IJN].*[FJM]",
-   "[EIM]*"
-  ],
-  "z": [
-   "(JM|[KQR][NQ])*.",
-   "[NR]*Z*[FIJMR]*E*",
-   ".(II|NJ|JK|K[EJ])*",
-   ".*(.)\\1.*\\1.*",
-   "(M[IR]|M|I[ENQ]Z)*",
-   "(ZM|MZ|KF|M[EK])*",
-   "[EKM].*[KR]",
-   "[FMNRZ]*",
-   "[FMQR][EFN]*[JM]"
-  ]
- },
- "christmas-22": {
-  "size": 11,
-  "n": 6,
-  "author": "generator (seed 1)",
-  "alphabet": "CDIKMNPRSTYZ",
-  "difficulty": "hard",
-  "x": [
-   "[INYZ]*",
-   ".*",
-   ".*[RS]",
-   ".*[NS].*T.*",
-   ".*R.*N.*Y.*",
-   ".(NR|CY|KD|RN|YD)*",
-   "[^C]*C[^C]*C[^C]*",
-   ".*N.*Y.*",
-   "(DI|YS|IK|SR)*",
-   "[YZ].*[RTY]",
-   ".*[NP]S.*"
-  ],
-  "y": [
-   "([^S]|SD)*",
-   "[^R]*R[^R]*[MRZ][^R]*",
-   "(N[DKR]Y|ZD|IT)*.?",
-   "(.)(.)(.)\\3\\2\\1.*",
-   ".*I.*C.*R.*",
-   "(CC|SSS|N)*",
-   "[^P]*P[^P]*",
-   ".*(.)(.)\\2\\1.*",
-   "(..)\\1*",
-   ".*I.*[DNPT].*",
-   "(D|ZS|NN[CMS])*"
-  ],
-  "z": [
-   "([NP]K|IZ|YN|TR)*",
-   "([^N]|NKD)*",
-   "(NNN|YY|C)*.?",
-   "(MCC|I|[DK]I)*.?",
-   "(NT|IZ|KK|TN|ND)*",
-   "(RC|ZK|ZR|IK|PS)*.",
-   "(M[CNY]C|NK|KYD)*",
-   "[SY].*",
-   "(...?)\\1*",
-   "[DMNSY]*",
-   "R*N*S*"
-  ]
- },
- "christmas-23": {
-  "size": 11,
-  "n": 6,
-  "author": "generator (seed 2)",
-  "alphabet": "CDGHJKNQRUWZ",
-  "difficulty": "hard",
-  "x": [
-   "(J|RR|HRG)*",
-   "(GZJ|UW|R)*.?",
-   "W*Q*R*H*",
-   "(KU|JZ|GC)*.",
-   "([HU]R|DJ|R[CN]|KW|QK)*",
-   "(CC|KN|ZJ|HR|QG)*.",
-   "(R|[DGQ]H)*",
-   ".(D[JNU]|RR|HK|UD)*",
-   ".*(.)[NR]\\1.*",
-   "(..?)\\1*",
-   "[CHK]*D+H*"
-  ],
-  "y": [
-   "[CR][GHJWZ]*[QZ]",
-   "[CDR]*",
-   "([^H]|HH)*",
-   ".*",
-   ".*(.)W\\1.*",
-   "[^H]*H[^H]*H[^H]*",
-   ".*(.)(.)\\1\\2.*",
-   "(JGR|WZK|Z[JW])*.?",
-   "[^K]*K.*",
-   ".*G.*W.*",
-   "[CDKQ].*[CDGJ]"
-  ],
-  "z": [
-   "([^J]|JUC)*",
-   "[CDGHJQRWZ]*",
-   "(.).*\\1",
-   ".(J[HR]|UW|JK)*",
-   ".*RJD.*",
-   "([^C]|[CK]JD)*",
-   ".*(.)(.)(.)(.)\\4\\3\\2\\1.*",
-   ".(GH|DJ|CK|[HJN]D)*",
-   "(WJH|GN|W[DQW]H)*",
-   "(.)(.)(.)\\3\\2\\1.*",
-   "[HJUZ].*"
-  ]
- },
- "christmas-24": {
-  "size": 13,
-  "n": 7,
-  "author": "generator (seed 1)",
-  "alphabet": "ABCEHIJOQTUVY",
-  "difficulty": "medium",
-  "x": [
-   "(HO|BEU|EA)*",
-   "(AA|AYE|TE)*.?",
-   "(BYE|U[AT]|OAA)*.?",
-   "(EU|EB|VY|EC|CU)*",
-   ".(QU|VE|CB|JE|EV)*",
-   ".*(.)(.).\\2\\1.*",
-   ".*VY.*",
-   ".*V.*B.*Y.*",
-   "A.*U",
-   "A*U*",
-   ".*(.)(.)\\2\\1",
-   "([QU]U|OU|AA|QO)*",
-   "(ECU|QC)*"
-  ],
-  "y": [
-   ".(BE|JY|[CT]T)*",
-   "E*V*",
-   "(YY|U)*",
-   ".*[BCE][^E]*E[^E]*",
-   "[^B]*B[^B]*B[^B]*",
-   "([^V]|[EJV]JH)*",
-   "([^T]|TYO)*",
-   ".*C.*[CJUV]I.*",
-   ".(AO|UQ|OC|EQ|C[BQ])*",
-   ".*(.)I\\1.*",
-   "[CU]*",
-   "(..?)\\1*",
-   ".*V.*Q.*E.*"
-  ],
-  "z": [
-   "(EU|A|HAO)*.?",
-   "O*A*C*",
-   ".*(.)(.)(.)\\3\\2\\1.*",
-   "(EE|UU|VCC)*.?",
-   ".(AA|OQ|OU|A[OQV]|VV)*",
-   ".*TAT.*",
-   "[^T]*T[^BCIJQT]*",
-   "([^Q]|QAO)*",
-   "Y[BEOQUY]*[BOQUV]",
-   ".*AB.*",
-   ".*(.)(.)\\2\\1.*",
-   "(A[CQT]|TV|UI|Q[JTV])*",
-   ".*UT.*"
-  ]
- },
- "christmas-25": {
-  "size": 13,
-  "n": 7,
-  "author": "generator (seed 2)",
-  "alphabet": "FIJKLNQSTUXYZ",
-  "difficulty": "hard",
-  "x": [
-   "(TT|JY|Y)*",
-   "(XUS|FT|IN)*.?",
-   "K*I*U*Z*",
-   "(K|YQT|UJ)*.?",
-   "([^T]|T[FT]Z)*",
-   "([^K]|K[IKS])*",
-   ".*(.)N\\1.*",
-   "(...)\\1*",
-   ".([KS]X|LU|UI|QQ|NF)*",
-   "[UZ][INQTY]*Q",
-   "(ZU|Q[LN]J|[SZ]QI)*.?",
-   ".*",
-   ".*QS.*"
-  ],
-  "y": [
-   "(..).*\\1",
-   "[JNQSTUXZ]*",
-   "[IYZ][FIKQYZ]*",
-   "[IJKLNQSTXYZ]*",
-   "[JS].*[JKZ]",
-   "(SQ|TX|UY|SI|NI)*",
-   "([^K]|KTJ)*",
-   ".*F.*U.*",
-   "([^I]|III)*",
-   "([IKLQ]|[STZ]Z)*",
-   "(UX|TIS|XXU)*.?",
-   "(YYQ|LQQ|IZ)*",
-   "[JK][QSUY]*[IQ]"
-  ],
-  "z": [
-   "[IKTUY]*",
-   "(XY|TN|KUQ)*.?",
-   ".(JI|ZX|QU|[QX]U)*",
-   "[^J]*J[^J]*",
-   ".*Y.*Z.*[QU].*",
-   "[ST].*Y",
-   "[^FKNQSU]*",
-   "(YN|TZ|QQ|SZ|XS)*",
-   "Z+[XYZ]*Q*L*",
-   "(KL|NJ|XQ|XU|TX)*",
-   "(IQ|ZI|IY|L[LS])*.",
-   "(FQ|QN|TU)*",
-   "[FQTXYZ]*T"
-  ]
- },
- "count-1": {
+ "both-1": {
   "size": 5,
   "n": 3,
-  "author": "generator (seed 3)",
-  "alphabet": "HMOTU",
-  "difficulty": "easy",
+  "author": "generator (seed 22)",
+  "alphabet": "ABCDE",
+  "defs": {},
   "x": [
-   ".{2}H",
-   "([HMU].)*",
-   "O.{3}U.*",
-   "[^U]*U[^U]*",
-   ".{2}O"
+   "¬B*∧Exx",
+   "…xx[BD]",
+   "¬C*∧…xx_",
+   "(EDA∨D)*",
+   "¬A*A¬A*"
   ],
   "y": [
-   "[^O]*O[^O]*",
-   "[OU]{2}[HM]{2}",
-   "(.*T){2}.*",
-   ".*HOT.*",
-   ".{2}M"
+   "[BC]²A",
+   "¬A*∧CE…",
+   "¬C*∧…B…A…",
+   "[AC]*xx",
+   "(BE∨D)*"
   ],
   "z": [
-   "[MT]{2}.*",
-   ".*O.*HU.*",
-   "([^U]|U[^U]*U)*",
-   ".*M{2}.*",
-   "[HOU]{3}"
+   "[BCE]*",
+   "CE…",
+   "¬A*∧…xx",
+   "[ABC]:xx…",
+   "…D…A…"
   ]
  },
- "count-2": {
+ "both-2": {
   "size": 7,
   "n": 4,
-  "author": "generator (seed 4)",
-  "alphabet": "DHIKQRT",
-  "difficulty": "medium",
+  "author": "generator (seed 22)",
+  "alphabet": "ABCDEF",
+  "defs": {},
   "x": [
-   "[HQ]{2}[IT]{2}",
-   "(.*D){2}.*",
-   ".*H.{2}I.*",
-   "(.*Q){2}.*",
-   "([^I]|I[^I]*I)*",
-   ".*H.{2}",
-   "([DR].)*"
+   "(EBA∨E)*",
+   "…xx",
+   "…xx[CF]",
+   "¬B…BE…",
+   "D*BF*D",
+   "¬[AC]*∧…BF…",
+   "…C¬[BF]"
   ],
   "y": [
-   ".*RQD.*",
-   ".*Q.{2}I.*",
-   "(.*H){3}.*",
-   ".*D.{3}K",
-   ".*K.{3}R",
-   ".*Q{2}.*",
-   "(R[KQ]|ID)+"
+   "[BCE]*",
+   "¬C*C¬C*",
+   "(BB∨FD)*",
+   "xyyx…",
+   "(A∨AB∨FF∨C)*",
+   "[BDE]*",
+   "[DF]*∧xx…"
   ],
   "z": [
-   "[DQR]{2}.*",
-   ".*H.*DQ.*",
-   "I.{3}R.*",
-   "T.{3}R.*",
-   ".*D{2}.*",
-   "(.*K){2}.*",
-   "[^Q]*Q[^Q]*"
+   "(E∨A∨ED)*",
+   "(¬D*D)³¬D*∧…xx",
+   "¬F*∧…D…B…",
+   "[BEF]*∧…EF…",
+   "[DEF]*∧…xxD",
+   "[CF]*∧x…x",
+   "Bxx[BC]"
+  ]
+ },
+ "both-3": {
+  "size": 11,
+  "n": 6,
+  "author": "generator (seed 22)",
+  "alphabet": "ABCDEFG",
+  "defs": {},
+  "x": [
+   "¬B*∧D…G",
+   "D…F",
+   "(EEB∨EA∨FD∨D)*",
+   "¬G*",
+   "¬B*∧Dx…xE…",
+   "(¬B∨BF)*∧…FC…",
+   "…FCC…",
+   "(¬D∨DE)*",
+   "(DG∨G∨DF∨EEF)*",
+   "Gx…x[AG]",
+   "_C²…"
+  ],
+  "y": [
+   "¬E*E¬E*",
+   "(EFD∨DFA∨G)*",
+   "(A∨DFD∨DGG∨C)*",
+   "…DD…",
+   "…CEE…",
+   "¬E*E¬E*∧…F…D…",
+   "(DE∨CFB∨DBF∨A)*",
+   "…CD…",
+   "(DGG∨EG∨GFC)*",
+   "¬E*∧…[BCG]³",
+   "¬F*F¬F*∧G…A"
+  ],
+  "z": [
+   "xx…G",
+   "(CF∨EAG)*",
+   "EA*BCG⁺",
+   "(AB∨EBF∨D∨EBD)*",
+   "(¬A∨AB)*∧…xyxy…",
+   "¬A*A¬A*∧…F…E…",
+   "¬E*∧[DF]³…",
+   "(¬F*F)²¬F*∧…FAC",
+   "¬D*∧B¬[BG]…C",
+   "(EA∨GF∨EBA)*",
+   "(FG∨C)*"
+  ]
+ },
+ "both-4": {
+  "size": 13,
+  "n": 7,
+  "author": "generator (seed 33)",
+  "alphabet": "ABCDEFG",
+  "defs": {
+   "φ": "Aφ?B",
+   "ψ": "Cψ*D"
+  },
+  "x": [
+   "D…[AEG]⁴_",
+   "(ψ∨F∨G)*",
+   "…CψF…",
+   "(B∨DDC∨DFD∨CC)*",
+   "ψ…E",
+   "…Aψ…",
+   "ψ[CDF]*∧C…D",
+   "E[CDG]³…D",
+   "…CE…φ",
+   "(DDE∨EC∨CFD)*",
+   "(FDC∨DEG∨ACB)*",
+   "…φ",
+   "(EG∨EFE∨GC)*"
+  ],
+  "y": [
+   "…GC…[EF]²D",
+   "(EDF∨CEB∨FD)*",
+   "(GCC∨CD∨B)*",
+   "…xxD…",
+   "…[ACD]⁴…",
+   "ψ…ψA…",
+   "…Eψ[CDG]*φ_",
+   "…xyxy…",
+   "…DF…ψB…",
+   "…GD…",
+   "…CD…",
+   "…xx…",
+   "…Eψ…"
+  ],
+  "z": [
+   "(D∨F∨EBC∨FC)*",
+   "ψ[CE]*",
+   "(ADC∨DFD∨CCC)*",
+   "(ψ∨E)*",
+   "…E…C…",
+   "…CC…ψ…G",
+   "(ψ∨φ∨E)*",
+   "(ψ∨F∨G)*∧…ψ[EG]",
+   "C*D*E*FE?",
+   "[BEG]*¬CC…",
+   "…ψ…",
+   "[BCFG]*",
+   "…B…C…"
   ]
  },
  "count-3": {
@@ -1312,32 +537,166 @@ var generated_boards = {
    }
   ]
  },
- "exclude-1": {
-  "size": 5,
-  "n": 3,
-  "author": "generator (seed 4)",
-  "alphabet": "BGVZ",
-  "difficulty": "easy",
+ "count-4": {
+  "size": 7,
+  "n": 4,
+  "author": "generator (seed 11)",
+  "alphabet": "ABCDE",
+  "defs": {
+   "φ": "¬Aφ?A"
+  },
   "x": [
-   "[^GZ]*G[^B]*",
-   "([^Z][^BG])*",
-   "[^GV]{3}[^Z]*",
-   "[^GZ]{2}[^V]*",
-   "[^BVZ][^GZ]*"
+   "…xx",
+   "(φ∨B)*",
+   "A*BD*A",
+   "A⁺E*B*",
+   "(φ∨A∨C)*",
+   "φ[AC]*∧…C…C…",
+   "(AED∨A)*"
   ],
   "y": [
-   "[^BGV][^BZ]*",
-   "[^B]*B[^BG]*",
-   "[^BG]{2}[^Z]*",
-   "[^B]*B",
-   "([^B]|B[^BV])*"
+   "xx…",
+   "xx…C",
+   "…φC",
+   "(¬E*E)²¬E*",
+   "(B∨BE∨EA∨D)*",
+   "…B…E…",
+   "A*φ"
   ],
   "z": [
-   "[^BG]*G[^V]*",
-   "[^BV]*[^GV]*",
-   "[^GV]*[^B]*",
-   "[^B]*G[^Z]*",
-   "[^VZ].*[^BZ]"
+   "(CB∨A)*",
+   "(φ∨D)*",
+   "[AB]x…x",
+   "[AD]*φ",
+   "[ABD]³…",
+   "Aφ[AD]*",
+   "¬A*A¬A*"
+  ]
+ },
+ "count3-1": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 2)",
+  "alphabet": "ABCD",
+  "defs": {
+   "φ": "Aφ?¬A"
+  },
+  "x": [
+   "[AC]φ",
+   "…φ",
+   "(C∨BCD∨D)*",
+   "C⁺B⁺D*C*",
+   "(DD∨B)*"
+  ],
+  "y": [
+   "¬C*∧…B…D…",
+   "φ⁺",
+   "(φ∨B)*",
+   "φ…",
+   "¬D*D¬D*"
+  ],
+  "z": [
+   "(φ∨A)*",
+   "¬B*B¬B*",
+   "¬C:x…x_",
+   "¬[BC]*",
+   "(DC∨B)*"
+  ]
+ },
+ "count3-2": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 2)",
+  "alphabet": "ABCD",
+  "defs": {},
+  "x": [
+   "x_x",
+   "_[AB]³",
+   "(¬A*A)³¬A*",
+   "…A[AC]²",
+   "[AB]³"
+  ],
+  "y": [
+   "[AC]²A",
+   "¬B*∧¬[BC]A…",
+   "¬D*D¬D*∧…BDC…",
+   "…A…B…",
+   "xxB"
+  ],
+  "z": [
+   "¬D*D¬D*",
+   "[AB]²[AD]*",
+   "[BC]x…xB",
+   "[ABC]⁴",
+   "xxA"
+  ],
+  "rings": [
+   {
+    "radius": 1,
+    "clue": "…¬[AB]B…"
+   }
+  ]
+ },
+ "excl3-1": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 3)",
+  "alphabet": "ABCDE",
+  "defs": {},
+  "x": [
+   "_¬[AD]E",
+   "(ABE∨B)*",
+   "¬[AB]*",
+   "(BDC∨A)*",
+   "x…x"
+  ],
+  "y": [
+   "(¬B∨BD)*",
+   "xxE…",
+   "E…¬B_",
+   "¬E*E¬E*",
+   "[CE]¬CC"
+  ],
+  "z": [
+   "¬C*",
+   "¬D*",
+   "¬A*∧…EC…",
+   "[BE]*¬DC",
+   "¬[BE]*"
+  ]
+ },
+ "excl3-2": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 2)",
+  "alphabet": "ABCDEF",
+  "defs": {},
+  "x": [
+   "D¬E:xx",
+   "¬A*",
+   "…D¬D:x…x",
+   "…C[AD]:xx",
+   "¬[AC]*"
+  ],
+  "y": [
+   "¬D*∧¬F…",
+   "¬[BF]*",
+   "¬C*",
+   "¬D*D¬D*",
+   "…C…B…"
+  ],
+  "z": [
+   "(¬D∨DE)*",
+   "¬E*E¬E*",
+   "¬D:x…xE",
+   "(B∨EAB)*",
+   "[DF]¬FB"
+  ],
+  "rings": [
+   {
+    "radius": 1,
+    "clue": "xyxy…"
+   }
   ]
  },
  "exclude-2": {
@@ -1424,242 +783,44 @@ var generated_boards = {
    }
   ]
  },
- "hex3-e1": {
-  "size": 5,
-  "n": 3,
-  "author": "generator (seed 1)",
-  "alphabet": "AGKOVX",
-  "difficulty": "easy",
-  "x": [
-   "[KOX]*",
-   "[AX].*K",
-   "[AKV]*",
-   "([^A]|AX)*",
-   ".(XA|XX)*"
-  ],
-  "y": [
-   "([AOV]K|K)+",
-   "(O[GO]|VK)*",
-   "(.)(.)([AX])\\1\\2",
-   "(GV|KG|AX|AA)*",
-   ".*(.)\\1.*\\1.*"
-  ],
-  "z": [
-   ".*V",
-   "[^O]*O.*",
-   "(V|(.)\\2)*",
-   ".*K.*XX.*",
-   "X*K*A*"
-  ]
- },
- "hex3-m1": {
-  "size": 5,
-  "n": 3,
-  "author": "generator (seed 1)",
-  "alphabet": "ANORVY",
-  "difficulty": "medium",
-  "x": [
-   "([^R]|RRN)*",
-   "[NOY]*",
-   ".*A.*V.*",
-   "(.)(.)\\1\\1",
-   ".*N[^N]*"
-  ],
-  "y": [
-   ".(N[NOV]|A[OY])*",
-   "([AOR]|N(N|A))*",
-   "([OV]|NV|R[RY])*",
-   ".*YAY.*",
-   ".*(.)N\\1.*"
-  ],
-  "z": [
-   "(Y|RY)*",
-   ".*[NOY]",
-   "([NO]|(.)\\2)*",
-   ".*N[NY].*N.*",
-   ".(..)\\1*"
-  ]
- },
- "hex4-e1": {
-  "size": 7,
-  "n": 4,
-  "author": "generator (seed 1)",
-  "alphabet": "CDFGHKVY",
-  "difficulty": "easy",
-  "x": [
-   "((.).\\2|[KY])*",
-   "F*H*K*Y*",
-   ".*GY.*Y",
-   "(DH?|Y)*",
-   "(.)(.)\\1\\1H.*",
-   "(KF|GC|KC|YY)*.",
-   "(..).*\\1"
-  ],
-  "y": [
-   "(.)(\\1|H)*",
-   ".*F.*Y.*V.*",
-   ".*C.*HG",
-   "[^Y]*Y[^Y]*Y[^Y]*",
-   ".(.)(\\1|V)*",
-   "[CHKV]*",
-   "(..)(GY|\\1)*"
-  ],
-  "z": [
-   "(F[DFK]|H)*.?",
-   ".*(..)\\1.*",
-   "(FKF|Y|KG)*",
-   "(YGD|Y|YC)*",
-   "V*Y*H*G*",
-   ".(YY|YH|GK)*",
-   ".*"
-  ]
- },
- "hex4-h1": {
-  "size": 7,
-  "n": 4,
-  "author": "generator (seed 1)",
-  "alphabet": "ACGHMPQZ",
-  "difficulty": "hard",
-  "x": [
-   "(..)(\\1|[AHM][CZ])*",
-   ".*(.)(.).\\2\\1.*",
-   "(.)(.)([^GQ])\\3\\3\\2",
-   "[AGZ].*[ACG]",
-   "(.).*\\1.*\\1",
-   "([CHQ][HMQ]|HQ?)+",
-   "(ZQ|MA)*"
-  ],
-  "y": [
-   "(ZP?|[GMQ])*",
-   "([^Z]|ZP)*",
-   "(P|CQC|ZH)*",
-   ".*GPC.*",
-   ".*(.)Q\\1.*",
-   ".*C.*",
-   "(.).*\\1"
-  ],
-  "z": [
-   "P*C*Z*[HQ]*",
-   "([PQZ]AM|Z)*.?",
-   "(..)\\1*",
-   "[^Q]*Q[^Q]*Q[^Q]*",
-   "[^H]*H.*",
-   "([^Z]|ZMZ)*",
-   "[AGHP]*"
-  ]
- },
- "hex4-m1": {
-  "size": 7,
-  "n": 4,
-  "author": "generator (seed 1)",
-  "alphabet": "ABCGHIJZ",
-  "difficulty": "medium",
-  "x": [
-   "(.|ZC[HIJ])*",
-   ".*",
-   "(J[CJZ]|BA|CC|JB)*",
-   "A*Z*H*C*",
-   "G*A+B*[AJ]*",
-   "(..)([BG]A|\\1)*.?",
-   "([^Z]|[GHZ]CI)*"
-  ],
-  "y": [
-   "H.*[CIZ]",
-   "([BHJ][CGH]|B|G|C)+",
-   "(AC|B)*",
-   "(HB|B[HZ]|AA)*.",
-   "(C|HG[GHI]|J[CZ])*",
-   "(.)([CHJ])(.)\\2\\3",
-   "(...)\\1*.?"
-  ],
-  "z": [
-   "[CGHJ]*",
-   "(..)(Z[GHJ]|\\1)*.",
-   "(H|G[BI]B|[CG]H)*",
-   "[^J]*J.*J[^J]*",
-   ".*B.*[CJZ].*G.*",
-   "(.)(\\1|A)*",
-   ".*[ACG]B.*A.*"
-  ]
- },
- "hex5-h1": {
+ "exclude-4": {
   "size": 9,
   "n": 5,
-  "author": "generator (seed 1)",
-  "alphabet": "BCKMNPSVWY",
-  "difficulty": "hard",
+  "author": "generator (seed 22)",
+  "alphabet": "ABCDEFG",
+  "defs": {},
   "x": [
-   ".*(.)(.)\\1\\2.*",
-   "[BKMNPSVWY]*",
-   "[BCKMPSVWY]*",
-   "((.).\\2|[MP])*",
-   ".*([^WY])..\\1\\1",
-   ".*(.)P\\1.*",
-   "(MM|M|N[BW]|YM)*",
-   "[^P]*P[^P]*",
-   ".*[CPWY]"
+   "…xx…",
+   "¬B*∧A…G",
+   "(BDF∨AGD∨G)*",
+   "(CFC∨GEE∨BG)*",
+   "(E∨GFC∨ABG∨C)*",
+   "(D∨E∨GFF∨FGD)*",
+   "_¬[AB]…",
+   "(¬E*E)²¬E*",
+   "(¬G∨GC)*∧…AG…"
   ],
   "y": [
-   "[CM]*Y*K*",
-   ".*(.)(.)\\2\\1.*",
-   "(B|MP|[MY]KM)*",
-   "([^N]|NV)*",
-   ".*(.)(.)(.).*\\3N\\1",
-   "(PC|VM|VY|MM)*",
-   "(MM|[MVY]S|CV|KC)*.",
-   ".*B[^B]*[BW][^B]*",
-   "[BCNVY]*"
+   "C*G⁺C*",
+   "(¬A∨AC)*∧…D…D…",
+   "¬A*∧…E…F…",
+   "(GGA∨EAF∨F)*",
+   "¬D*",
+   "…¬[AD]…FB…",
+   "…F…G…",
+   "…C¬[AF]C",
+   "¬G*∧x__x_"
   ],
   "z": [
-   "(NYW|V)*",
-   "(S|MSY|BB)*",
-   "(SY|CVC|[MY]K)*",
-   "(..)(M[SVW]|\\1)*",
-   "(.)(\\1|B)*",
-   "(..?)\\1*",
-   "[KMW].*P",
-   "([^M]|M[MN])*",
-   "(M|VB?|C)+"
-  ]
- },
- "hex5-m1": {
-  "size": 9,
-  "n": 5,
-  "author": "generator (seed 1)",
-  "alphabet": "CHJMNPRSYZ",
-  "difficulty": "medium",
-  "x": [
-   "[CJMPY]*",
-   "(CZ|SC|SR|JP)*",
-   ".*M.*",
-   ".*N.*P.*R.*",
-   ".*(.).*\\1\\1",
-   "(CJP|RJ|PMZ)*",
-   ".*(.)(.)\\1\\2.*",
-   "([^P]|PP)*",
-   ".*[CHMSY]"
-  ],
-  "y": [
-   ".(PR|C[MSY])*",
-   "J.*[CSZ]",
-   "(H|P(P|Y)|MZ)*",
-   ".*(.)(.)\\2\\1.*",
-   "P*Y*",
-   "(.)(.).*\\2\\1",
-   "(ZH|YJ|JC)*.",
-   "([NZ]NN|JZ)*",
-   "(RJ|NC[PR]|S)*"
-  ],
-  "z": [
-   ".*PJY.*",
-   "[HRY].*J.*",
-   "([^C]|CY[CHP])*",
-   "(..)(\\1|ZR|RC)*",
-   "(.)(\\1|[JY])*",
-   ".*YNP.*",
-   ".(.)(.)(.)\\3\\3\\1",
-   "(MHP|PR)*.?",
-   ".*ZZS.*"
+   "¬F*∧[BDF]:x…x…",
+   "(GA∨D∨FG)*",
+   "…E…F…",
+   "(AGA∨GC∨GCE)*",
+   "(CC∨GEE∨FFC∨A)*",
+   "¬E*E¬E*∧…BC",
+   "(¬F*F)²¬F*∧…¬E",
+   "¬C*∧…F…A…",
+   "¬B…"
   ]
  },
  "hex5-vh1": {
@@ -1742,130 +903,70 @@ var generated_boards = {
    "([BM][BUZ]?|CX)*"
   ]
  },
- "hex6-1": {
-  "size": 11,
-  "n": 6,
-  "author": "generator (seed 1)",
-  "alphabet": "CDIKMNPRSTYZ",
-  "difficulty": "hard",
-  "x": [
-   "(SM|P|CN)*.?",
-   ".*(.)(.).*\\2\\2",
-   ".*",
-   ".*NY.*",
-   "([^I]|IN)*",
-   ".*(.)(.)\\2\\1.*",
-   "([ISZ]NN|Z[SZ]N|NN)*",
-   "(.)(.)([MPST]).*\\1\\3\\2.*",
-   ".*(.)(.)\\2\\1",
-   "(DM|NR?|I)*",
-   "((.)\\2|[IRY])*"
-  ],
-  "y": [
-   "(DK|NN|N[IY])*",
-   "(ND?|P|[MT]N)+",
-   "(NY|[CIM]P)*",
-   "(.)(.)(.).\\2\\3\\2\\2.*",
-   "(MD|PN|NYN)*.?",
-   "((.).\\2|[KNT])*",
-   ".*C.*R.*R.*",
-   "N*D*Z*[TY]*",
-   ".*(.)(.)(.).\\3\\2\\1.*",
-   ".*(..)\\1.*",
-   "(ZZ|NP|IS)*"
-  ],
-  "z": [
-   "(NZ|PPP|S)*",
-   "(.)(.)([NS])\\2\\3Z.",
-   "[CDNSZ]*",
-   "(..)\\1*.",
-   "(PY|ZI|NY|[IY]N|NP)*",
-   "N*[DRY]*S*",
-   "[^D]*D[^D]*",
-   "(N|(.)\\2)*",
-   "(NRN|YM|Y[NSZ]P)*",
-   "([^PY])(.)(.).\\3\\1\\2.*",
-   "[DKR].*"
-  ]
- },
- "hex7-1": {
-  "size": 13,
-  "n": 7,
-  "author": "generator (seed 1)",
-  "alphabet": "ABCEHIJOQTUVY",
-  "difficulty": "medium",
-  "x": [
-   ".*([^AO]).*\\1\\1",
-   "(..)(\\1|[OV]B)*",
-   "(.).*\\1.*\\1",
-   "C*J*",
-   "[^B]*B[^B]*",
-   "([IJU]E|TJ?|AI|[HU]O?)*",
-   "[^J]*J[^J]*J[^J]*",
-   "([^I]|I[CY])*",
-   "(.)(.)(.)\\3\\2\\1.*",
-   "C.*[IQ]",
-   "([IU]EI|EII|II)*.?",
-   "(.)(.).*\\1\\2\\1.*",
-   "(..)(CH|\\1)*."
-  ],
-  "y": [
-   "([^C]|COT)*",
-   "(HI|[IU]C|ET|YO)*",
-   "(OHH|C)*",
-   ".*",
-   "(J[CQU]|[BH]A|C[AHJ]|I)+",
-   ".*H[^H]*",
-   "(U[AUV]|CI|H[AHIY]|B)*",
-   ".*([^C])\\1\\1.*",
-   "(TC|EJ|OV)*.",
-   "([AIO][CY]|[ACU]|Q)*",
-   "(TA[BOT]|YC|VIB)*.?",
-   "(HY|[HI]O|UQ|OI)*",
-   "(IYI|CQ|CE)*"
-  ],
-  "z": [
-   "(..).*\\1",
-   "(QH|BC|YY|CA)*",
-   "(EIT|BC|II)*",
-   "(EJ|YY|QI|OC|U[EHV])*",
-   ".*[AT]I[CV].*",
-   ".*CB.*",
-   "(Q|Y|I[EUV]|H[CIOT])+",
-   "(JJ|HI|CA|VI|BQ)*",
-   "(QU|[AB]T|OT|EC|TC)*.",
-   "(.)(.)(.)\\3\\1\\3\\3.*",
-   "(VA|EIC|[CO]OH)*.?",
-   "(YC|TIC|IUH)*",
-   "[CJQV]*"
-  ]
- },
- "mirror-1": {
+ "mir3-1": {
   "size": 5,
   "n": 3,
-  "author": "generator (seed 1)",
-  "alphabet": "DEMQWZ",
-  "difficulty": "medium",
+  "author": "generator (seed 3)",
+  "alphabet": "ABCD",
+  "defs": {
+   "ψ": "xψ?x"
+  },
   "x": [
-   ".*(.)D\\1.*",
-   "[DEQ].*Q",
-   "[DEMWZ]*",
-   ".*(.)(.)\\2\\1",
-   "([DEWZ]).*\\1"
+   "(A∨AC)*",
+   "[AD]*",
+   "ψ[AD]*",
+   "[CD]:xx…",
+   "ψB"
   ],
   "y": [
-   "([EMW]).\\1",
-   ".(.)\\1.*",
-   ".(.)Z\\1.",
-   ".*(.)\\1.*",
-   "([EZ])D\\1"
+   "(CA∨A)*",
+   "…D…B…",
+   "ψ…",
+   "xyyx",
+   "ψA"
   ],
   "z": [
-   "(.)Q\\1",
-   "(.)(.)\\2\\1",
-   "(.)(.).*\\2\\1",
-   ".*WWM.*",
-   "(.).\\1"
+   "xx_",
+   "ψ⁺",
+   "(ψ∨A)*",
+   "…A¬D:xx",
+   "Aψ"
+  ]
+ },
+ "mir3-2": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 8)",
+  "alphabet": "ABCD",
+  "defs": {
+   "ψ": "xψ?x"
+  },
+  "x": [
+   "…D…C…",
+   "(CCD∨D)*",
+   "…ψ",
+   "(ψ∨B∨D)*",
+   "Bψ"
+  ],
+  "y": [
+   "(¬D∨DA)*",
+   "…Dψ",
+   "x…x…",
+   "C…ψ",
+   "[CD]ψ"
+  ],
+  "z": [
+   "x…x",
+   "ψ*",
+   "…Dxx_",
+   "ψ",
+   "(ψ∨D)*"
+  ],
+  "rings": [
+   {
+    "radius": 1,
+    "clue": "A*ψ"
+   }
   ]
  },
  "mirror-2": {
@@ -1908,44 +1009,529 @@ var generated_boards = {
    }
   ]
  },
- "mirror-3": {
-  "size": 9,
-  "n": 5,
-  "author": "generator (seed 2)",
-  "alphabet": "ACEHJNSUWY",
-  "difficulty": "hard",
+ "mirror-4": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 11)",
+  "alphabet": "ABCD",
+  "defs": {
+   "ψ": "xψx∨_"
+  },
   "x": [
-   ".*(.)U\\1.",
-   "[AE][ENS]*",
-   "(.)C(.)U\\2C\\1",
-   ".(.)U(.).\\2U\\1",
-   ".*(.)(.)C\\2.\\1",
-   ".*([ACY])J\\1.*",
-   ".*(.)(.).\\2\\1.*",
-   ".*(.)(.)(.)\\3\\2\\1.*",
-   "J*Y*A*W*"
+   "¬[AC]*",
+   "ψB∧¬D*",
+   "_ψ_",
+   "A[ABD]³",
+   "ψ∧[BC]¬A_"
   ],
   "y": [
-   "(SY|W|Y[ASW])*",
-   "(.)N\\1.*",
-   "U[AEJ]*",
-   "(.)(.)U\\2\\1.*",
-   "[ACJSUW]*",
-   "A[CJUW]*",
-   ".*(.)(.).*\\2\\1",
-   "(AA|N|Y|W[CEN])*",
-   "W*H*U*J*"
+   "ψ",
+   "ψA",
+   "BC?D*C*",
+   "[AD]²…B",
+   "D[AC]²"
   ],
   "z": [
-   "(.)(.)S\\2\\1",
-   "[ACHSY]*",
-   ".(.)(.).*\\2\\1.",
-   ".*(.)(.).\\2\\1",
-   ".*(.)(.)\\2\\1",
-   "[^U]*U[^U]*",
-   ".(.)(.)\\2\\1.*",
-   "(.)(.)\\2\\1.*",
-   ".*(.)E\\1.*"
+   "…B…A…",
+   "¬A*A¬A*",
+   "B…¬[AD]C",
+   "x…x",
+   "(¬A∨AC)*"
+  ]
+ },
+ "mirror-5": {
+  "size": 9,
+  "n": 5,
+  "author": "generator (seed 13)",
+  "alphabet": "ABCDEF",
+  "defs": {
+   "ψ": "xψ?x"
+  },
+  "x": [
+   "xx…C",
+   "ψ",
+   "E…A",
+   "ψ…BD…",
+   "(ψ∨B)*",
+   "¬F…BE…",
+   "(BAB∨CDC∨E)*",
+   "(AFF∨EAB)*",
+   "(ψ∨A)*"
+  ],
+  "y": [
+   "¬[AD]…",
+   "ψEψE",
+   "(DBC∨BC∨CE)*",
+   "…xyyx…",
+   "…ED…ψA",
+   "[BF]x…x",
+   "…AEB…",
+   "…[AF]³E",
+   "ψ[ABF]*"
+  ],
+  "z": [
+   "ψ[CDE]*",
+   "(BEF∨ACD)*",
+   "…[AB]²",
+   "…BAC…",
+   "…[AE]²…F",
+   "…E…C…",
+   "(¬A*A)²¬A*",
+   "B…ψ…",
+   "(¬B*B)²¬B*"
+  ]
+ },
+ "notation-1": {
+  "size": 9,
+  "n": 5,
+  "author": "generator (seed 5)",
+  "alphabet": "ABCDEF",
+  "defs": {
+   "φ": "Aφ?B",
+   "ψ": "xψx∨_"
+  },
+  "x": [
+   "FEF…",
+   "D…A¬F",
+   "xyz…zyx",
+   "…xxD…",
+   "xyyx…",
+   "ABA…",
+   "…φCF",
+   "BC?EB⁺E",
+   "(F∨DEA)*∧…FDE…"
+  ],
+  "y": [
+   "F⁺B⁺F",
+   "(CA∨CD∨ED)*∧…D_D",
+   "ψ",
+   "[CEF]³F…",
+   "FD³…",
+   "…B_B…",
+   "[BD]³A…",
+   "D⁺B⁺C?F",
+   "A_D_F"
+  ],
+  "z": [
+   "F…D¬F",
+   "(EDE∨BD∨A)*",
+   "FFψ",
+   "(φ∨C∨D)*",
+   "F_D_D_D_F",
+   "B…D³…",
+   "…xxE…",
+   "BC⁺BE⁺",
+   "F…A"
+  ]
+ },
+ "rec-1": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 1)",
+  "alphabet": "ABCD",
+  "defs": {
+   "φ": "Aφ?B"
+  },
+  "x": [
+   "xx_",
+   "A*xx",
+   "(φ∨D)*",
+   "…φ",
+   "xx[AC]"
+  ],
+  "y": [
+   "[AB]*",
+   "(φ∨B∨D)*",
+   "D…xxC",
+   "A¬[BC]B…",
+   "_xx"
+  ],
+  "z": [
+   "…A…D…",
+   "(φ∨A∨D)*",
+   "(φ∨A)*",
+   "[AB]*φ",
+   "_[BC]²"
+  ]
+ },
+ "rec-2": {
+  "size": 7,
+  "n": 4,
+  "author": "generator (seed 2)",
+  "alphabet": "ABCD",
+  "defs": {
+   "φ": "Aφ*B"
+  },
+  "x": [
+   "φ…",
+   "…C…A…",
+   "…xy…xy",
+   "D…φ_",
+   "(¬A*A)³¬A*",
+   "(φ∨C)*",
+   "[BC]:x…xB"
+  ],
+  "y": [
+   "(¬B*B)²¬B*",
+   "(φ∨D)*",
+   "…DBA…",
+   "…Cφ",
+   "Bx…x",
+   "[AD]*xxA",
+   "[CD]*φ"
+  ],
+  "z": [
+   "[AB]*¬A_",
+   "B*AC*",
+   "xyyx…",
+   "xx…AC…",
+   "…φA",
+   "[BC]*[AB]²_",
+   "¬A*"
+  ]
+ },
+ "rec-3": {
+  "size": 7,
+  "n": 4,
+  "author": "generator (seed 11)",
+  "alphabet": "ABCDE",
+  "defs": {
+   "φ": "Aψ?B",
+   "ψ": "Cφ?D"
+  },
+  "x": [
+   "x…x",
+   "[AC]¬[AE]…",
+   "φB…",
+   "…D…B…",
+   "[AC]*xx…",
+   "…xx",
+   "…¬A"
+  ],
+  "y": [
+   "¬A*A¬A*",
+   "(ψ∨B)*∧ψ…",
+   "(φ∨B∨E)*",
+   "(φ∨B∨C)*",
+   "(φ∨ψ)*",
+   "xxC…",
+   "(B∨AEE)*"
+  ],
+  "z": [
+   "…φ",
+   "…E…C…",
+   "xy…xy",
+   "(¬D*D)²¬D*",
+   "(CBB∨BCB)*",
+   "(ψ∨D)*",
+   "x…xC"
+  ]
+ },
+ "rec-4": {
+  "size": 7,
+  "n": 4,
+  "author": "generator (seed 2)",
+  "alphabet": "ABCD",
+  "defs": {
+   "φ": "Aφ*B"
+  },
+  "x": [
+   "¬[BC]*",
+   "[AC]φ…",
+   "D…[ABD]:x…xD",
+   "[BCD]*φ",
+   "φ⁺",
+   "(C∨ADB∨A)*",
+   "(AA∨BB)*"
+  ],
+  "y": [
+   "(AA∨DB)*",
+   "¬C*",
+   "φ…AA…",
+   "(DA∨AAB∨BB)*",
+   "…B…B…",
+   "…B…A…",
+   "[AD]¬B:x…x"
+  ],
+  "z": [
+   "D*CD*",
+   "(φ∨A)*",
+   "(¬A∨AC)*",
+   "¬C*C¬C*",
+   "A…φ[AD]*",
+   "(DB∨A∨B)*",
+   "…φ"
+  ],
+  "rings": [
+   {
+    "radius": 2,
+    "clue": "(φ∨D)*"
+   }
+  ]
+ },
+ "rec-5": {
+  "size": 9,
+  "n": 5,
+  "author": "generator (seed 1)",
+  "alphabet": "ABCDE",
+  "defs": {
+   "φ": "Aψ*B",
+   "ψ": "Cφ*D"
+  },
+  "x": [
+   "C[AC]²…",
+   "φ[AB]*",
+   "B…D",
+   "(¬C*C)³¬C*",
+   "[CD]*[AE]²…EE…",
+   "…φ[CD]*",
+   "…¬[AC]",
+   "A…φ_",
+   "(ψ∨B)*"
+  ],
+  "y": [
+   "(ψ∨A∨D)*",
+   "φ…",
+   "(φ∨ψ∨E)*",
+   "C…φ…ψ",
+   "(CCA∨E∨EBC∨BD)*",
+   "…D…B…",
+   "BA*ECA*",
+   "(DCB∨A∨DC)*",
+   "…E…A…"
+  ],
+  "z": [
+   "(ψ∨D)*",
+   "…CAC…",
+   "…ψ",
+   "A*BAE⁺A*",
+   "D…φ",
+   "(¬B*B)³¬B*",
+   "…CCA…",
+   "…AC…xx",
+   "xx…"
+  ]
+ },
+ "rec-6": {
+  "size": 9,
+  "n": 5,
+  "author": "generator (seed 13)",
+  "alphabet": "ABCDE",
+  "defs": {
+   "φ": "Aφ?B",
+   "ψ": "xψx∨_"
+  },
+  "x": [
+   "CE*DA*",
+   "Bψ",
+   "ψA…",
+   "(E∨BDD∨CB∨DA)*",
+   "¬E*∧D…x…x[BCD]*",
+   "AψBψ",
+   "(CDA∨A∨BBB)*",
+   "ψ_",
+   "(φ∨E)*"
+  ],
+  "y": [
+   "(φ∨D)*",
+   "φ…",
+   "(DB∨EBC∨AB)*",
+   "E…φ",
+   "¬A*A¬A*∧…BA…",
+   "Bψψ[BE]",
+   "φψA…",
+   "…ACD…",
+   "Dx…x"
+  ],
+  "z": [
+   "…C…D…",
+   "_x…x…A",
+   "_¬[AD]…",
+   "(ABA∨DDD∨DE)*",
+   "…Bψ_",
+   "(BCB∨AB∨AAA)*",
+   "D…φ…",
+   "…DA…¬E",
+   "x…x[BE]*"
+  ]
+ },
+ "rec-7": {
+  "size": 11,
+  "n": 6,
+  "author": "generator (seed 12)",
+  "alphabet": "ABCDEF",
+  "defs": {
+   "φ": "Aψ*B",
+   "ψ": "xφx∨C"
+  },
+  "x": [
+   "(C∨BAB∨FA)*",
+   "(¬E*E)²¬E*",
+   "F…C",
+   "φ[AB]",
+   "[DE]φ…A",
+   "[BC]φ…BD…",
+   "(ψ∨E)*",
+   "[ABCF]*",
+   "F…φ",
+   "(EBC∨DBB∨D)*",
+   "φ…"
+  ],
+  "y": [
+   "φA*",
+   "…FD…φ",
+   "(BED∨C∨CA∨BC)*",
+   "…¬D…CF…",
+   "B…D",
+   "(CAB∨CC∨DB∨B)*",
+   "Aψ…BB…",
+   "xy…yx…",
+   "A*B⁺A⁺F⁺C*",
+   "_φ…FB…",
+   "x_x…"
+  ],
+  "z": [
+   "¬E*",
+   "¬C*∧…A…E…",
+   "φ⁺",
+   "(BE∨DC∨CEA∨AF)*",
+   "…φ…BE…",
+   "…Fψ…AC…",
+   "(CDC∨C∨FBC∨FC)*",
+   "x__x…CB…",
+   "…CA…ψ",
+   "…FφF",
+   "φ…BD…"
+  ]
+ },
+ "rec3-1": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 7)",
+  "alphabet": "ABC",
+  "defs": {
+   "φ": "Aφ*B"
+  },
+  "x": [
+   "[AB]³",
+   "(φ∨A∨C)*",
+   "[BC]⁴A",
+   "_xx_",
+   "…B…B…"
+  ],
+  "y": [
+   "…A…A…",
+   "[AC]³[AB]",
+   "(φ∨B∨C)*",
+   "φ…",
+   "¬[AC]…"
+  ],
+  "z": [
+   "xxB",
+   "(φ∨B)*",
+   "xyyx…",
+   "A⁺C*B*",
+   "(φ∨A)*"
+  ],
+  "rings": [
+   {
+    "radius": 2,
+    "clue": "φ⁺"
+   }
+  ]
+ },
+ "rec3-2": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 1)",
+  "alphabet": "ABCD",
+  "defs": {
+   "φ": "Aφ?B∨C"
+  },
+  "x": [
+   "¬B*B¬B*",
+   "…B…B…",
+   "…φ",
+   "(BCB∨D)*",
+   "(BB∨C)*"
+  ],
+  "y": [
+   "(φ∨B)*",
+   "φC…",
+   "…φC",
+   "φ…",
+   "…D…B…"
+  ],
+  "z": [
+   "¬C*",
+   "φ*",
+   "Ax…x",
+   "BC*B*",
+   "[BD]²[AC]"
+  ]
+ },
+ "reg3-1": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 3)",
+  "alphabet": "ABCDE",
+  "defs": {},
+  "x": [
+   "(E∨AC)*",
+   "[AB]*∧x_x_",
+   "…¬[BD]",
+   "¬D*D¬D*",
+   "¬[AE]*∧x…x"
+  ],
+  "y": [
+   "(CB∨E)*",
+   "xx…",
+   "[BDE]⁴_",
+   "[AC]*¬B",
+   "¬D*∧…A…B…"
+  ],
+  "z": [
+   "[AE]*∧…A…A…",
+   "…B…A…",
+   "(C∨A∨DC)*",
+   "¬C*∧…[ADE]:xx",
+   "[CE]*∧…xx"
+  ],
+  "rings": [
+   {
+    "radius": 1,
+    "clue": "D…E"
+   }
+  ]
+ },
+ "reg3-2": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 1)",
+  "alphabet": "ABCDE",
+  "defs": {
+   "φ": "Aφ?B"
+  },
+  "x": [
+   "(DD∨A)*",
+   "¬D*",
+   "Exx…",
+   "[ABC]:xx…",
+   "(φ∨B)*"
+  ],
+  "y": [
+   "¬C*C¬C*",
+   "…C…E…",
+   "(φ∨D)*",
+   "A[AB]³",
+   "(¬B∨BA)*"
+  ],
+  "z": [
+   "¬C*∧…D…A…",
+   "…φ",
+   "φ…",
+   "x…xB",
+   "(¬E∨EB)*"
   ]
  },
  "ring4-1": {
@@ -2110,68 +1696,6 @@ var generated_boards = {
    }
   ]
  },
- "tile-1": {
-  "size": 5,
-  "n": 3,
-  "author": "generator (seed 1)",
-  "alphabet": "GJLOWY",
-  "difficulty": "easy",
-  "x": [
-   "(JW|LW)*.",
-   "(J|Y|GO)*",
-   "(GYW|J)*.?",
-   "(OO|WL|JG)*",
-   "([JLY]|OL)+"
-  ],
-  "y": [
-   "(J|YG)*",
-   "(WO|J)*.?",
-   "(GW|L|WJ)*",
-   "(JY|GL|WJ)*",
-   "(J[OW]|G)*"
-  ],
-  "z": [
-   ".(OL|JG)*",
-   "(WG|YJ)*",
-   ".(OW|GO)*",
-   "(YJ|J)+(WL|L)*",
-   "(L[JWY]|G)+"
-  ]
- },
- "tile-2": {
-  "size": 7,
-  "n": 4,
-  "author": "generator (seed 2)",
-  "alphabet": "ABORSTVW",
-  "difficulty": "medium",
-  "x": [
-   "(BT|RA)*",
-   "(A|OS|R)*",
-   "(WS?|B|V)*",
-   "(WWS|RAV|V)*",
-   "(VR|O|BBA)*",
-   "(BA|A|OS)*",
-   ".(BOR|AWT)*"
-  ],
-  "y": [
-   "(WV|AR)*",
-   "(R|AB)+(T|SO)*",
-   ".(RVW|AA)*",
-   "(BSB|WB|BT)*",
-   ".(SVB|AW)*",
-   "(S|W|AR?)*",
-   "(R|V|O[ABS])*"
-  ],
-  "z": [
-   "(WR|BO)*",
-   ".(AV|SS)*",
-   "(R|BV|RR)*.?",
-   "(VWB|AA|SS)*",
-   "(RB|AA|WB)*",
-   "(TV|WS)+(BW|A)*",
-   "(AT|VO)*"
-  ]
- },
  "tile-3": {
   "size": 7,
   "n": 4,
@@ -2213,6 +1737,112 @@ var generated_boards = {
    {
     "radius": 2,
     "clue": ".(AA|SYY|SVC|BHS)*"
+   }
+  ]
+ },
+ "tile-4": {
+  "size": 9,
+  "n": 5,
+  "author": "generator (seed 1)",
+  "alphabet": "ABCDE",
+  "defs": {
+   "φ": "AB∨Cφ*D"
+  },
+  "x": [
+   "(φ∨A)*",
+   "…φ_",
+   "…φ",
+   "¬E:x…xB",
+   "…φE…",
+   "(BDD∨AD∨AAE)*",
+   "D*CA*B⁺C*",
+   "C¬[AB]…DB…",
+   "¬[CE]*"
+  ],
+  "y": [
+   "(DC∨D∨BD)*",
+   "[CDE]*",
+   "Ax__x…C",
+   "(BC∨DDB∨A∨CA)*",
+   "φ…DE…",
+   "Eφ…AA…",
+   "(φ∨C)*",
+   "φ⁺",
+   "(EB∨D∨CD)*"
+  ],
+  "z": [
+   "_[CE]⁴",
+   "(B∨BA∨CCB)*",
+   "_φ",
+   "φD…",
+   "…DB…¬E",
+   "φ*",
+   "D¬[AE]…",
+   "(BEA∨CBB)*",
+   "[CDE]*φ"
+  ]
+ },
+ "tile3-1": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 1)",
+  "alphabet": "ABCD",
+  "defs": {
+   "φ": "AB∨Cφ*D"
+  },
+  "x": [
+   "[ABC]³",
+   "_φ[CD]",
+   "…φA",
+   "B*C⁺",
+   "B¬A:xx"
+  ],
+  "y": [
+   "¬[BC]*",
+   "¬A:x…x",
+   "…Cφ",
+   "φ⁺",
+   "C¬[AD]_"
+  ],
+  "z": [
+   "(B∨CC)*",
+   "(φ∨A∨C)*",
+   "(φ∨B∨C)*",
+   "(φ∨D)*",
+   "[ACD]³"
+  ]
+ },
+ "tile3-2": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 7)",
+  "alphabet": "ABCDE",
+  "defs": {},
+  "x": [
+   "(C∨BE)*",
+   "…E…A…",
+   "(¬E∨EC)*",
+   "(ED∨E∨B)*",
+   "(A∨BC)*"
+  ],
+  "y": [
+   "…xx",
+   "[BDE]⁴",
+   "¬[AB]*",
+   "(A∨ED∨B)*",
+   "(DE∨A)*"
+  ],
+  "z": [
+   "¬A*A¬A*",
+   "…D…E…",
+   "_¬D…",
+   "(AD∨E∨B)*",
+   "(AB∨C)*"
+  ],
+  "rings": [
+   {
+    "radius": 1,
+    "clue": "(¬E∨ED)*"
    }
   ]
  },
@@ -2335,26 +1965,108 @@ var generated_boards = {
    ".[^SPIRIT]*",
    "[^JULY]*"
   ]
+ },
+ "words3-1": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 2)",
+  "alphabet": "ACEHIOPRTUZ",
+  "difficulty": "medium",
+  "x": [
+   "[^SIGMA]*",
+   ".*CHI.*",
+   ".*IOT..*",
+   "([^Z]|ZETA)*",
+   ".*(RHO|TAU)"
+  ],
+  "y": [
+   ".*(ETA|CHI)",
+   "[PSI]+[BETA]*",
+   "(RHO|[TAU])*",
+   "[CHI]+[^RHO]*",
+   ".[^BETA]*."
+  ],
+  "z": [
+   "(.)[CHU]\\1",
+   "[PHI].*[ZETA]",
+   "[^ALPHA]*",
+   "[DELTA]{4}",
+   "[TAU]*"
+  ]
+ },
+ "words3-2": {
+  "size": 5,
+  "n": 3,
+  "author": "generator (seed 4)",
+  "alphabet": "ABDEILMNRU",
+  "difficulty": "medium",
+  "x": [
+   ".*AU.*",
+   ".[SUMER]*",
+   ".*U.*LB.*",
+   ".*(UR|ADAB)",
+   ".[ELAM]*"
+  ],
+  "y": [
+   "[EBLA]{3}",
+   ".*.R.*",
+   "[MARI]*[ELAM]*",
+   "[^LAGASH]*.",
+   "[ANU]+[^ADAB]*"
+  ],
+  "z": [
+   "([^A]|ANU)*",
+   "([^U]|UMMA)*",
+   "(ERIDU|[UR])*",
+   "([^E]|ELAM)*",
+   "[EBLA].*[ENKI]"
+  ]
  }
 };
+var clue_text = {
+ "original":{"x":["¬X*(DN∨TE∨NI)","[RONMHC]*I[RONMHC]*","…xyxyP⁺","(E∨RC∨NM)*","(¬[MC]∨MM∨CC)*","R?(CR)*MC[MA]*","…","…CDD…RRP…","(XHH∨¬[XH])*","(¬[CME]∨ME)*","…RXO…","…LR…RL…","…EU…ES…"],"y":["…H…H…","(DI∨NS∨TH∨OM)*","F…[AO]…[AO]…","(O∨RHH∨MM)*","…","C*MC(CCC∨MM)*","¬C*¬R*III…","(___?):pp*","(¬X∨XCC)*","(RR∨HHH)*_?","N…X_X_X…E","R*D*M*","_(C∨HH)*"],"z":["…H…V…G…","[RC]*","M*XEX…","…MCC…DD…","…X…RCHX…","…xyzwwzyx…","(NI∨ES∨IH)…","¬C*MMM¬C*","…xXxCx…","[ROMEA]*HO[UMIEC]*","(XR∨¬R)*","¬M*M¬M*","(S∨MM∨HHH)*"]},
+ "tumbler":{"x":["(AC∨KR∨SH)","_?[JKR][ACH]_?","(CS∨KH∨RE)"],"y":["(CK∨HJ∨RA)","_?[AEH][AKS]_?","(AK∨HR∨JC)"],"z":["(AH∨KJ∨SA)","_?[KRS][CHK]_?","(AS∨JH∨KE)"]},
+ "colors":{"x":["…RED…","…BLUE…","…BLACK…","…VIOLET…","(¬K∨K¬K)*K?","__[RED]…[RED]³","_[ORANGE]⁴_⁴[BLUE]⁴","xyz(W∨x∨y∨z)*","__R_⁵[GREEN]*_","¬[RGB]*","xyz(xyz)*_?","[FUCHSIA]_W[FUCHSIA]…W","(BLACK∨LACK∨ACK∨K)*"],"y":["(¬T∨TK)*xx","x_y(x∨y)*_","[COLOR]*","[RAINBOW]*","(WLL¬[RED])*¬L*","T_?[PURPLE]___[DRY]…","T*PINK…BLACK…","(…):pp⁺_?","_?_K[IR]*___","___¬[GREY][GREY]*___","[RGB]⁺¬[RGB]R…","x(x∨RED∨BLUE∨BLACK)*","[DARKRED]*"],"z":["_xy(xy)*(WHITE)*","…(RED)?R…RED","[WHITE]*","[BLUE]⁺([RGB]*[PINK]*)²","__…¬E___","…W…[IR]²__","_¬[RED]*","(RED)?…(BLUE)⁺…(GREEN)?","([RT]_[RT])⁺___[PINK]⁺","…(WHITE∨PINK∨BLACK∨LIGHT∨DARK)","___[OR][AN][GE]___","___[RGBLD]*___","_[LIGHTBLUE]*___"]},
+ "digital":{"x":["(IF∨AA∨LS)*_","…AYA…","…[16]:x[FMA]*x","…OFF…ON…","(_C∨_CPP_)⁺__B_?","¬[LED]*[BIN]_","(_⁺):pxpx[BE]⁺(_⁺x):qq_","[JMP]⁵…[IO]⁵","_[MAP]*BFS…[TEST]","_(¬[BP]∨BP)*B?","[STACK]*","[CAST]:x_x…X86…","_?(YYYY∨MM∨DD)*_?"],"y":["#[0-9A-F]⁶","[BINARY]*","[AND]*[OR]*[NOT]*","F*_B_B*","[FUNCTION]*_[SH]*","[FORKBOMB]*_","…IF…[THEN]…ELSE…","(¬[FP]∨FP)*","_[BMP]*[SYM]³","[CODE]*[MORE]³[TIS100]*_","…JAVA…","_[PRINT]*[DIRS]*","xy…xy…"],"z":["…MOUSE…","_(C∨CPP)*","(¬[IO]∨IO)*","F*_[JPEG]*","__xy(xy)⁺[PROGRAM]*","A*F*H⁺¬[PARTITION]*","…KEY…BOARD…","[MAP]*OFN¬[MAPS]*","xy…yx…x_","[BIT]*[BYTE]*","xyzzxyx…","…¬[ABI]:x…x…","xy…xy_?"]},
+ "backref-3":{"x":["xEyxy","…xxyy","(S∨yy)*","…xxyzzy","…xx…x…","x…yyx","R[DRSV]*D","[DMQS]*[DRY]","x…x"],"y":["xx…","xy_yxE","…xy_yxD","x_x…","(EM?∨RM∨QR∨AV)⁺","xy…xy…","xyzAzxy","A*Y*V*D*","x_y…xy"],"z":["[AMR]*[EMR]","[DEMY]*","…xVx","…x…x_","[DLMRS]*","(LD?∨S∨M[DR]∨AS)*","x_y…yx","xy(QQ∨xy∨VD)*","(yy∨R)*"],"rings":["xy(RS∨RE∨xy)*"]},
+ "count-3":{"x":["(…R)²…","(¬W∨W¬W*W)*","…K_⁴M","[ALR]⁴[GOW]⁴","(TA?∨LO∨KT∨OM)⁺","(…L)²…","(OO∨TA∨[KM])*","…O_³T…","¬O*O¬O*"],"y":["…A²…","(…W)²…","(L[KOT]∨RM∨KO?)*","(…M)²…","(¬[GR]*[GR])³¬[GR]*","(…R)³…","…A_⁴G…","¬W*W¬W*","[LW]²[LORT]³"],"z":["…MW…R…","[KRTW]³[AOW]³","…L_³A…","([ARW]_)*","(AK?∨R∨OO)⁺","…M_³","(…G)²…","…W_²A…","…O_²G…"],"rings":["[GLT]²[GMW]²…"]},
+ "exclude-2":{"x":["¬[GM]*","I[GMU]*","¬[DGM]*I¬[DPU]*","…PPG…","¬[GP]*","¬[DIPU]²¬[IM]*","D[GMU]*"],"y":["I…MD…","P[DIU]*","[GMU][IM]*G","¬[IPU]*P¬G*","(¬M¬[DMP])*","_¬[IMU]*¬[IMP]","(¬P∨P¬[MU])*"],"z":["¬[MP]*U¬D*","¬[IMP]²¬[DGM]*","¬[DIU]*¬[GPU]*","¬M*M¬[IMP]*","G[DI]*[MU]","[DMP]*[GI]","(¬U¬[DGU])*"],"rings":["¬[DMPU]³¬G*"]},
+ "exclude-3":{"x":["¬J*A¬[AZ]*","¬[JNZ]*N¬R*","¬[AKR]*A¬[KRZ]*","¬[ANZ]*¬[AJ]","¬[AK]*K¬[AKN]*","¬[RZ]*","¬[NZ]*"],"y":["(¬K∨K¬[KN])*","¬[JKZ]*K¬[AZ]*","¬[JKN]*J¬[RZ]*","[AJK][ARZ]*","¬[RZ]*¬[ANZ]*","…K…JK…","[KRZ]*[JN]"],"z":["[KN][AN]*R","(¬[JR]¬[AZ])*¬[JR]","¬[AN]*","N…K…","…K…K…J…","[JK]…[NR]","[JZ][NR]*A"],"rings":["¬[AKR]³¬[ANR]*","¬[KNRZ]⁴¬[JZ]*"]},
+ "hex5-vh1":{"x":["_¬[CKS]:xyyx","…","[BV]…","(y_y∨[MP])*","…¬Y:xy_yx","…xPx…","(MM∨M∨N[BW]∨YM)*","¬P*P¬P*","¬Y*"],"y":["_xy(xy)*","¬Y:xyz(xyz)*¬[BP]?","(B∨MP∨[MY]KM)*","(¬N∨¬[CVY]V)*","…xy…xxy…","(PC∨VM∨VY∨MM)*","xyz(xyz)*_?","…xxx","¬M*"],"z":["xyxyx","(S∨MSY∨BB)*","…xyzzyx…","xy(¬Y[VY]∨xy)*","x(x∨B)*","(yy)*","…xy…yxy…","xx…","…xx…x…"]},
+ "hex5-vh2":{"x":["([BSZ]N∨B∨S[FNSZ])*","([BCEN]E∨[EZ]F∨FC)*","(CS¬[ENXZ]∨M∨SB)*_?","…[BENZ]…[FSZ]…","_xy(xy∨[UX]C∨MC)*","…[FNSUZ]¬[FM]*","(M∨[FMX]U[FMX]∨MF)*","…[FMZ]:xy_yx","(y[CEXZ]y∨[XZ])*"],"y":["[BCEFNSUX]*[EMX]…","…¬[FNUZ]:x[BF]x…","_([CS]S∨N¬[BM]∨CM)*","¬C*x_x¬[CU]*","(¬E∨[EFZ]F[UZ])*","[MNSX]*xyyx…","…[CUXZ]:xyyx…","([BCMX]∨U¬[MZ])*","([XZ]∨[EMXZ]ZX∨X)*"],"z":["…Z…[ESUZ]…","…xx…x¬F*","…M…¬[NUXZ]…","…¬B:x_x…","…x¬[MNU]x¬[CF]*","(FB∨NX∨EM∨[BCMZ]C)*","(UE[CF]∨B[BEF]∨MX)*","x¬[EN]:y…y_x","([BM][BUZ]?∨CX)*"]},
+ "mirror-2":{"x":["…x…x","(GH∨TE?)*","[GIKM]*","xy…yx","x…x…","xFx…","xHx_"],"y":["x_x…","…¬[GT]:xx","…xy_yx…","(G[FKT]∨E∨M[EIT]∨T)*","xIyy_x","¬[IM]:xEx…","…xEx…"],"z":["[KT]*I","…xx","…F…I","…xyyx…","[EHI]*","[EK]:x_x…","xyyx"],"rings":["¬[FK]:xEyyx_"]},
+ "ring4-1":{"x":["(G∨MI∨C)*","(CI?∨G∨P)*","xx…","[IP]…","([JPR]R∨[JPR]G)*","xy…yx","(GG∨CC)*"],"y":["[CG]*CG*","(I∨CMJ)*_?","¬[CJL]*","¬[IP]*","(R[GP]∨IJ∨JP∨PR)*","_(RR∨GG)*","[MP]…"],"z":["(PR[PR]∨[GR])*","[CJMR](CR∨RJ)*","…x[GMR]x…","(¬J∨JJG)*","G…","(G∨JPG)*","G*R*"],"rings":["J*I*R*"]},
+ "ring4-2":{"x":["…[ACMR]","…M¬[AR]*","(¬M∨MM)*","M…","(¬R∨RM)*","…CU…T…","(C[APU]∨F[FP])⁺"],"y":["(FRF∨R)*","[AMPT]*","xy(RT∨xy∨[CP]F)*","(MF∨[ACP]A∨P[CU]C)*","x(x∨[ACT])*","…C…_","(CF∨MM)*"],"z":["…[CMPT]","([MU]U?∨A_)⁺","P*M*F*C*","([RU]M?∨R∨F∨[PU]P)*","x…x","(¬R∨RP)*","(¬T∨TA)*"],"rings":["M*P*F*C*","[MT]¬[AMT]*[CU]"]},
+ "ring7-1":{"x":["…D…B…","([BV]∨[BTVZ]B)*","(CIA∨BA∨BS)*","(DO∨BA)*","([BLNO]∨¬[IOT])⁺","xy(TB∨xy∨BA)*","([DLNQST]∨yy)*","(III∨OQ∨B)*_?","…","(ZI∨LT∨DB∨[DO]O∨[LV]T)*","(TAB∨QBI∨VO)*_?","…","…I…"],"y":["(AA∨AB∨BAB)*","C*B*","(IQ∨ABB∨ABA)*_?","…xx[BIOST]*x…","(¬Z∨ZV)*","…xy_xy…","…[LOSTV]¬[NQ]*[BIT]O…","…x¬V:y_yx…","([OS]I∨AS∨BO∨AL∨[BO]B)*_","[DLQSTZ]*","(¬T∨TV)*","[BIN]*","(B∨[BCSV]AD∨Q[LNO])*_?"],"z":["(DL∨[AI]∨ZBB)*_?","(DBS∨B∨OLD)*[BDLOS]?","(ABB∨BB∨TNB)*_?","(I[BD]∨A[ADV]∨S[DO]∨BB)*","(BS∨QTB∨ABC)*[ABCQST]?","(B[BLV]∨IA?∨[ALV]T∨SV?)⁺","[ABIT]*","…","¬[ISV]*","A[BDIQSZ]*","_([BO][TV]∨IA∨[BOQTV]I)*","(S[NQV]∨QO∨AB∨ZO)*","([LS]L∨B[BV]Z∨IV)*"],"rings":["…C…T…I…","[ADZ]…A","xy__xDy…","_xyxyB…","xyLyx…","[ANT]:x_Zxx…"]},
+ "tile-3":{"x":["_(SAH∨QHS)*","(YS?∨A∨Q)⁺","_(VB∨SHY)*","(H∨CS?∨BV?)*","¬V*","(S∨BA∨H)*_?","(AQ∨SC)*"],"y":["_(QBS∨HAS)*","_(SV∨QH∨CQ)*","(A∨S∨YYV)*_?","(AA∨YY∨HB)*_","(AS∨B∨HB)*_?","(H∨V∨BS)*_?","(A∨C∨H[BSV])⁺"],"z":["(Y∨AV)*_?","(H∨SYS)⁺(BH∨A)*","¬A*A¬A*","(BH∨HS∨YB)*_","(AB∨QVV)*_?","(S∨AA∨BC)*","(BC∨SQ∨YSQ)*"],"rings":["(YVA∨HH)*_?","_(AA∨SYY∨SVC∨BHS)*"]},
+ "words-fungi":{"x":["…HAP…","_¬[LICHEN]*_","¬[SMUT]*_","[SPORE]⁺¬[CEP]*","_¬[HYPHA]*","¬[RUSSULA]*_","¬[RUST]*_","_¬[MOREL]*","_[MYCELIUM]*"],"y":["(YEAST∨[INKCAP])*","(GILL∨[CEP])*","…AGARIC…","…BOLETE…","(¬S∨SHIITAKE)*","…_ORCINI…","(MOLD∨[MOREL])*","(ERGOT∨[HYPHA])*","…KD…"],"z":["(MOREL∨[SMUT])*","…(SPORE∨YEAST)","_¬[CEP]*_","[SPORE]…[MOLD]","…A…A…","[ERGOT]³…","__[AMANITA]*","¬[HYPHA]*","…YG…"]},
+ "words-math":{"x":["…(NORM∨COSET)","(ORBIT∨[RING])*","…TRAC_…","…TOPOS…","…RING","…SOA…","Q…V…N…","_[QUIVER]*_","…G_RM…"],"y":["[TENSOR]*__","_¬[LEMMA]*_","_¬[KNOT]*_","[OPERAD]⁺[TORUS]*","…T_RUS…","(TENSOR∨[MONOID])*","(QUIVER∨[IDEAL])*","(MOTIVE∨[TRACE])*","…EP…C…"],"z":["_[TENSOR]*__","¬[KERNEL]*_","_¬[MONOID]*_","[FIBER]³…","¬[KERNEL]*","[STACK]⁺¬[STACK]*","[FIELD]…[ORBIT]","…EO…","(¬G∨GENUS)*"]},
+ "words-psych":{"x":["(CAN∨[ZOMBIES])*","_¬[CAN]*","[DOORS]…¬[CREAM]","…JMD…","xyzyz__x…","¬[KAK]*_","[MOBYGRAPE]*","__[ELOY]*__","_¬[LOVE]*_"],"y":["…LOVE…","(SEEDS∨[TOMORROW])*","(NIRVANA∨[CAN])*","(¬T∨TEMPLES)*","…GONG","(TOMORROW∨[DOORS])*","(JULY∨[TEMPLES])*","…(MORGEN∨JULY)…","(DOORS∨[NEU])*"],"z":["_¬[NAZZ]*_","…U…JO…","…NTA…","[CREAM]…[BYRDS]","[BYRDS]⁺¬[GONG]*","…[MORGEN]⁴","[LOVE]…[TRAFFIC]","_¬[SPIRIT]*","¬[JULY]*"]},
+ "words3-1":{"x":["¬[SIGMA]*","…CHI…","…IOT_…","(¬Z∨ZETA)*","…(RHO∨TAU)"],"y":["…(ETA∨CHI)","[PSI]⁺[BETA]*","(RHO∨[TAU])*","[CHI]⁺¬[RHO]*","_¬[BETA]*_"],"z":["x[CHU]x","[PHI]…[ZETA]","¬[ALPHA]*","[DELTA]⁴","[TAU]*"]},
+ "words3-2":{"x":["…AU…","_[SUMER]*","…U…LB…","…(UR∨ADAB)","_[ELAM]*"],"y":["[EBLA]³","…_R…","[MARI]*[ELAM]*","¬[LAGASH]*_","[ANU]⁺¬[ADAB]*"],"z":["(¬A∨ANU)*","(¬U∨UMMA)*","(ERIDU∨[UR])*","(¬E∨ELAM)*","[EBLA]…[ENKI]"]}};
 var catalogue = [
  {
   "title": "Regular",
-  "example": ".*(..)\\1P+",
+  "example": "…xy…xyP⁺",
   "puzzles": [
    {
-    "id": "hex3-e1",
-    "title": "Warm-up",
+    "id": "both-1",
+    "title": "Propaedeutic",
     "stars": 1
    },
    {
-    "id": "hex4-e1",
-    "title": "Dot Star",
+    "id": "reg3-1",
+    "title": "Hexaëmeron",
     "stars": 2
    },
    {
-    "id": "ring4-1",
-    "title": "Roundabout",
+    "id": "reg3-2",
+    "title": "Amuse-Bouche",
+    "stars": 2
+   },
+   {
+    "id": "notation-1",
+    "title": "Characteristica Universalis",
     "stars": 2
    },
    {
@@ -2363,39 +2075,24 @@ var catalogue = [
     "stars": 3
    },
    {
-    "id": "hex3-m1",
-    "title": "Honeycomb",
+    "id": "ring4-1",
+    "title": "Annulus",
     "stars": 3
    },
    {
-    "id": "hex5-m1",
-    "title": "Escape Character",
+    "id": "both-2",
+    "title": "Syzygy",
     "stars": 3
-   },
-   {
-    "id": "hex4-m1",
-    "title": "Wildcard",
-    "stars": 3
-   },
-   {
-    "id": "hex5-h1",
-    "title": "Greedy Match",
-    "stars": 4
-   },
-   {
-    "id": "hex7-1",
-    "title": "Full House",
-    "stars": 5
-   },
-   {
-    "id": "hex6-1",
-    "title": "Quantifier",
-    "stars": 5
    },
    {
     "id": "ring4-2",
-    "title": "Double Ring",
+    "title": "Epicycle",
     "stars": 5
+   },
+   {
+    "id": "both-3",
+    "title": "Vesica Piscis",
+    "stars": 6
    },
    {
     "id": "original",
@@ -2403,19 +2100,19 @@ var catalogue = [
     "stars": 6
    },
    {
-    "id": "hex4-h1",
-    "title": "Backtracking",
-    "stars": 6
+    "id": "both-4",
+    "title": "Pumping Lemma",
+    "stars": 7
    },
    {
     "id": "ring7-1",
     "title": "Inferno",
-    "stars": 7
+    "stars": 8
    },
    {
     "id": "hex5-vh1",
     "title": "Catastrophic Backtracking",
-    "stars": 7
+    "stars": 8
    },
    {
     "id": "hex5-vh2",
@@ -2425,28 +2122,89 @@ var catalogue = [
   ]
  },
  {
-  "title": "Words",
-  "example": ".*(BLUE|GREEN)",
+  "title": "Recursion",
+  "example": "φ=Aφ?B",
   "puzzles": [
    {
-    "id": "words-math",
-    "title": "Commutative Diagram",
+    "id": "rec-1",
+    "title": "Mise en Abyme",
+    "stars": 1
+   },
+   {
+    "id": "rec3-1",
+    "title": "Amphisbaena",
+    "stars": 2
+   },
+   {
+    "id": "rec3-2",
+    "title": "Droste",
+    "stars": 2
+   },
+   {
+    "id": "rec-2",
+    "title": "Dyck Language",
+    "stars": 3
+   },
+   {
+    "id": "rec-3",
+    "title": "Drawing Hands",
+    "stars": 4
+   },
+   {
+    "id": "rec-4",
+    "title": "Ouroboros",
+    "stars": 4
+   },
+   {
+    "id": "rec-5",
+    "title": "Tangled Hierarchy",
     "stars": 5
    },
    {
-    "id": "digital",
-    "title": "Digital",
-    "stars": 5
+    "id": "rec-6",
+    "title": "Ackermann",
+    "stars": 6
+   },
+   {
+    "id": "rec-7",
+    "title": "Quine",
+    "stars": 7
+   }
+  ]
+ },
+ {
+  "title": "Words",
+  "example": "…(BLUE∨GREEN)",
+  "puzzles": [
+   {
+    "id": "words3-2",
+    "title": "Cuneiform",
+    "stars": 1
+   },
+   {
+    "id": "words3-1",
+    "title": "Stoicheia",
+    "stars": 1
    },
    {
     "id": "words-fungi",
     "title": "Foraging",
-    "stars": 5
+    "stars": 3
    },
    {
     "id": "words-psych",
     "title": "Summer of ’67",
-    "stars": 5
+    "stars": 4
+   },
+   {
+    "id": "words-math",
+    "title": "Commutative Diagram",
+    "stars": 4
+   },
+   {
+    "id": "digital",
+    "title": "Digital",
+    "stars": 6
    },
    {
     "id": "colors",
@@ -2457,32 +2215,47 @@ var catalogue = [
  },
  {
   "title": "Backreferences",
-  "example": "(.)(.).*\\1\\2",
+  "example": "xy…xy",
   "puzzles": [
    {
-    "id": "backref-1",
-    "title": "Echo",
+    "id": "back3-1",
+    "title": "Anaphora",
     "stars": 2
    },
    {
-    "id": "backref-2",
-    "title": "Déjà Vu",
-    "stars": 5
+    "id": "back3-2",
+    "title": "Epizeuxis",
+    "stars": 2
+   },
+   {
+    "id": "backref-4",
+    "title": "Haecceity",
+    "stars": 3
    },
    {
     "id": "backref-3",
-    "title": "Total Recall",
-    "stars": 6
+    "title": "Funes",
+    "stars": 7
    }
   ]
  },
  {
   "title": "Mirrors",
-  "example": "(.)(.)\\2\\1",
+  "example": "ψ=xψx∨_",
   "puzzles": [
    {
-    "id": "mirror-1",
-    "title": "Looking Glass",
+    "id": "mirror-4",
+    "title": "Sator Square",
+    "stars": 2
+   },
+   {
+    "id": "mir3-1",
+    "title": "Enantiomorph",
+    "stars": 2
+   },
+   {
+    "id": "mir3-2",
+    "title": "Boustrophedon",
     "stars": 2
    },
    {
@@ -2491,72 +2264,92 @@ var catalogue = [
     "stars": 4
    },
    {
-    "id": "mirror-3",
-    "title": "Able Was I",
-    "stars": 6
+    "id": "mirror-5",
+    "title": "Crab Canon",
+    "stars": 5
    }
   ]
  },
  {
   "title": "Counting",
-  "example": ".{3}A.*",
+  "example": "_³A…",
   "puzzles": [
    {
-    "id": "count-1",
-    "title": "Headcount",
+    "id": "count3-1",
+    "title": "Gematria",
     "stars": 2
    },
    {
-    "id": "count-2",
-    "title": "Interval",
+    "id": "count3-2",
+    "title": "Quipu",
+    "stars": 2
+   },
+   {
+    "id": "count-4",
+    "title": "Buridan’s Ass",
     "stars": 3
    },
    {
     "id": "count-3",
-    "title": "Bean Counter",
-    "stars": 6
+    "title": "Abacist",
+    "stars": 5
    }
   ]
  },
  {
   "title": "Exclusion",
-  "example": "[^ABC]*",
+  "example": "¬[ABC]*",
   "puzzles": [
    {
-    "id": "exclude-1",
-    "title": "Not This One",
-    "stars": 1
+    "id": "excl3-1",
+    "title": "Lipogram",
+    "stars": 2
+   },
+   {
+    "id": "excl3-2",
+    "title": "Shibboleth",
+    "stars": 2
    },
    {
     "id": "exclude-2",
     "title": "Persona Non Grata",
+    "stars": 3
+   },
+   {
+    "id": "exclude-4",
+    "title": "Apophasis",
     "stars": 4
    },
    {
     "id": "exclude-3",
-    "title": "None of the Above",
-    "stars": 6
+    "title": "Tertium Non Datur",
+    "stars": 4
    }
   ]
  },
  {
   "title": "Tiling",
-  "example": "(AB|CDE|F)*",
+  "example": "(AB∨CDE∨F)*",
   "puzzles": [
    {
-    "id": "tile-1",
-    "title": "Bricks",
-    "stars": 1
+    "id": "tile3-1",
+    "title": "Opus Sectile",
+    "stars": 2
    },
    {
-    "id": "tile-2",
-    "title": "Parquet",
-    "stars": 3
+    "id": "tile3-2",
+    "title": "Tesserae",
+    "stars": 2
    },
    {
     "id": "tile-3",
-    "title": "Tessellation",
-    "stars": 4
+    "title": "Wang Tiles",
+    "stars": 2
+   },
+   {
+    "id": "tile-4",
+    "title": "Girih",
+    "stars": 5
    }
   ]
  }
@@ -3026,33 +2819,223 @@ function ringCells(radius, sz) {   // sz: the board's row count, if it isn't the
   for (ii = bottom - 1; ii > top; --ii) { out.push([ii, left]); }
   return out;
 }
+function judge(id, str, fits) {
+  var full = str.indexOf('?') < 0;
+  $('#' + id).toggleClass('match', full && !!fits).toggleClass('nomatch', !(full && fits)).toggleClass('wrong', full && !fits);
+}
+$.each(clue_text, function(id, text) { all_boards[id].text = text; });
+function clueFits(board, clue, str) {
+  return board.defs ? Notation.fits(clue, board.defs, str) : new RegExp('^(?:' + clue + ')$').test(str);
+}
+function clueHtml(axis, idx) {
+  var clue = axis == 'r' ? board_data.rings[idx].clue : board_data[axis][idx];
+  if (board_data.defs) { return Notation.toHtml(clue); }
+  // a board from an address is ordinary regex
+  return board_data.text ? Notation.toHtml(board_data.text[axis == 'r' ? 'rings' : axis][idx]) : escapeHtml(clue);
+}
 function checkRings() {
   $.each(board_data.rings || [], function(idx, ring) {
-    var regex = new RegExp('^(?:' + ring.clue + ')$');
     var str = $.map(ringCells(ring.radius), function(c) { return user_data.rows[c[0]][c[1]]; }).join('');
     var match = false;
     for (var start = 0; start < str.length; ++start) {
-      match = match || regex.test(str.slice(start) + str.slice(0, start));
+      match = match || clueFits(board_data, ring.clue, str.slice(start) + str.slice(0, start));
     }
-    $('#rule_r_' + idx).addClass(match ? 'match' : 'nomatch').removeClass(match ? 'nomatch' : 'match');
+    judge('rule_r_' + idx, str, match);
   });
 }
 
+// The extended notation. Shared by the page and the generator (no dependencies).
+//   A         that letter              x y z   any letter, the same one each time
+//   _         any one letter           …       anything, even nothing
+//   [AB]      A or B                   ¬A ¬[AB]  one letter, but not these
+//   * ⁺ ? ³   any number, one or more, one or none, exactly three (²..⁹)
+//   ∨         or                       ( )     grouping
+//   ∧         and (between whole clues): the line fits both sides
+//   φ ψ       a piece that fits the board's definition of φ or ψ
+//   [AB]:x    a part with a name (drawn as a small x after it): x is that letter
+//             from then on. p and q name pieces of any length: (__?):p p*
+var Notation = (function() {
+  var POWERS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  // text -> list of conjuncts, each a tree
+  function parse(src) {
+    var s = src.replace(/ /g, ''), i = 0;
+    function fail(m) { throw new Error(m + ' in "' + src + '" at ' + i); }
+    function alt() {
+      var items = [cat()];
+      while (s.charAt(i) == '∨') { i++; items.push(cat()); }
+      return items.length > 1 ? {t: 'alt', items: items} : items[0];
+    }
+    function cat() {
+      var items = [];
+      while (i < s.length && '∨∧)'.indexOf(s.charAt(i)) < 0) { items.push(post()); }
+      if (!items.length) { fail('empty part'); }
+      return {t: 'cat', items: items};
+    }
+    function post() {
+      var a = atom();
+      if (s.charAt(i) == ':') { a = {t: 'name', a: a, name: s.charAt(i + 1)}; i += 2; }
+      var c = s.charAt(i), p = POWERS.indexOf(c);
+      if (c && c == '*') { a = {t: 'rep', a: a, min: 0, max: Infinity, sym: '*'}; i++; }
+      else if (c == '⁺') { a = {t: 'rep', a: a, min: 1, max: Infinity, sym: '+'}; i++; }
+      else if (c == '?') { a = {t: 'rep', a: a, min: 0, max: 1, sym: '?'}; i++; }
+      else if (c && p > 0) { a = {t: 'rep', a: a, min: p, max: p, sym: '{' + p + '}'}; i++; }
+      return a;
+    }
+    function set() {
+      var c = s.charAt(i++), out = '';
+      if (/[A-Z0-9#]/.test(c)) { return c; }
+      if (c != '[') { fail('letter expected'); }
+      while (/[A-Z0-9#-]/.test(s.charAt(i))) { out += s.charAt(i++); }
+      if (s.charAt(i++) != ']' || !out) { fail('bad ['); }
+      return out;
+    }
+    function atom() {
+      var c = s.charAt(i), a;
+      if (c == '(') { i++; a = alt(); if (s.charAt(i++) != ')') { fail('missing )'); } return {t: 'group', a: a}; }
+      if (c == '_') { i++; return {t: 'any'}; }
+      if (c == '…') { i++; return {t: 'rest'}; }
+      if (c == '¬') { i++; return {t: 'not', set: set()}; }
+      if (/[A-Z0-9#\[]/.test(c)) { return {t: 'set', set: set()}; }
+      if (/[xyzwpq]/.test(c)) { i++; return {t: 'var', name: c}; }
+      if (/[φψ]/.test(c)) { i++; return {t: 'def', name: c}; }
+      return fail('unexpected ' + c);
+    }
+    var out = [alt()];
+    while (s.charAt(i) == '∧') { i++; out.push(alt()); }
+    if (i < s.length) { fail('leftover'); }
+    return out;
+  }
+  // One conjunct as a plain JavaScript regex for a line of L cells. A definition
+  // is unfolded as deep as L cells can hold, so nothing is lost: every level of
+  // these definitions takes at least one letter.
+  function unfold(tree, defs, L) {
+    var groups = 0;
+    function go(nd, scope, room) {   // null: can't fit
+      var i, r, parts;
+      switch (nd.t) {
+      case 'cat':
+        var used = groups, names = {};
+        for (i in scope) { names[i] = 1; }
+        for (parts = [], i = 0; i < nd.items.length; ++i) {
+          r = go(nd.items[i], scope, room);
+          if (r === null) {   // dropped: give its group numbers back
+            groups = used;
+            for (i in scope) { if (!names[i]) { delete scope[i]; } }
+            return null;
+          }
+          parts.push(r);
+        }
+        return parts.join('');
+      case 'alt':
+        for (parts = [], i = 0; i < nd.items.length; ++i) {
+          r = go(nd.items[i], scope, room);
+          if (r !== null) { parts.push(r); }
+        }
+        return parts.length ? '(?:' + parts.join('|') + ')' : null;
+      case 'group': r = go(nd.a, scope, room); return r === null ? null : '(?:' + r + ')';
+      case 'rep':
+        r = go(nd.a, scope, room);
+        return r === null ? (nd.min ? null : '') : r + nd.sym;
+      case 'name':
+        scope[nd.name] = ++groups;
+        r = go(nd.a, scope, room);
+        return r === null ? null : '(' + r + ')';
+      case 'any': return '.';
+      case 'rest': return '.*';
+      case 'not': return '[^' + nd.set + ']';
+      case 'set': return nd.set.length > 1 ? '[' + nd.set + ']' : nd.set;
+      case 'var':
+        if (scope[nd.name]) { return '\\' + scope[nd.name]; }
+        scope[nd.name] = ++groups;
+        return '(.)';
+      case 'def':
+        if (room < minLength(nd.name, defs)) { return null; }
+        r = go(parse(defs[nd.name])[0], {}, room - levelCost(nd.name, defs));
+        return r === null ? null : '(?:' + r + ')';
+      }
+    }
+    var out = go(tree, {}, L);
+    return out === null ? '[^\\s\\S]' : out;
+  }
+  function shortest(nd, defs, seen) {
+    var i, best;
+    switch (nd.t) {
+    case 'cat': for (best = 0, i = 0; i < nd.items.length; ++i) { best += shortest(nd.items[i], defs, seen); } return best;
+    case 'alt': for (best = Infinity, i = 0; i < nd.items.length; ++i) { best = Math.min(best, shortest(nd.items[i], defs, seen)); } return best;
+    case 'group': case 'name': return shortest(nd.a, defs, seen);
+    case 'rep': return nd.min ? nd.min * shortest(nd.a, defs, seen) : 0;
+    case 'rest': return 0;
+    case 'def': return seen[nd.name] ? Infinity : minLength(nd.name, defs, seen);
+    }
+    return 1;
+  }
+  function minLength(name, defs, seen) {
+    var s2 = {}; for (var k in seen || {}) { s2[k] = 1; } s2[name] = 1;
+    return shortest(parse(defs[name])[0], defs, s2);
+  }
+  // letters one level surely uses besides the φ inside it (at least 1)
+  function levelCost(name, defs) {
+    var lone = Infinity;
+    (function branch(nd) {
+      if (nd.t == 'alt') { for (var i = 0; i < nd.items.length; ++i) { branch(nd.items[i]); } return; }
+      if (!/"def"/.test(JSON.stringify(nd))) { return; }
+      lone = Math.min(lone, (function own(n) {
+        var j, sum = 0;
+        if (n.t == 'def' || n.t == 'rest') { return 0; }
+        if (n.t == 'cat') { for (j = 0; j < n.items.length; ++j) { sum += own(n.items[j]); } return sum; }
+        if (n.t == 'group' || n.t == 'name') { return own(n.a); }
+        if (n.t == 'rep') { return n.min * own(n.a); }
+        if (n.t == 'alt') { for (sum = Infinity, j = 0; j < n.items.length; ++j) { sum = Math.min(sum, own(n.items[j])); } return sum; }
+        return 1;
+      })(nd));
+    })(parse(defs[name])[0]);
+    if (lone < 1) { throw new Error('a level of ' + name + ' may use no letter'); }
+    return lone === Infinity ? 1 : lone;
+  }
+  // conjuncts as JavaScript regex sources (without ^(?:)$)
+  function toRegexes(src, defs, L) {
+    var c = parse(src), out = [];
+    for (var i = 0; i < c.length; ++i) { out.push(unfold(c[i], defs || {}, L)); }
+    return out;
+  }
+  var ready = {};
+  function fits(src, defs, str) {
+    var key = str.length + src + JSON.stringify(defs || {}), r = ready[key], i;
+    if (!r) {
+      r = ready[key] = toRegexes(src, defs, str.length);
+      for (i = 0; i < r.length; ++i) { r[i] = new RegExp('^(?:' + r[i] + ')$'); }
+    }
+    for (i = 0; i < r.length; ++i) { if (!r[i].test(str)) { return false; } }
+    return true;
+  }
+  // As HTML: letters stay plain, everything else gets a class and the maths font
+  function toHtml(src) {
+    var italic = {x: '𝑥', y: '𝑦', z: '𝑧', w: '𝑤', p: '𝑝', q: '𝑞', 'φ': '𝜑', 'ψ': '𝜓'}, out = '', s = src.replace(/ /g, '');
+    for (var i = 0, inset = false; i < s.length; ++i) {
+      var c = s.charAt(i), k = POWERS.indexOf(c);
+      if (c == '[' || c == ']') { inset = c == '['; }
+      if (c == ':') { out += '<sub class="nv">' + italic[s.charAt(++i)] + '</sub>'; }
+      else if (/[A-Z0-9#]/.test(c)) { out += c; }
+      else if (inset && c == '-') { out += '<span class="ns">–</span>'; }
+      else if (/[xyzwpq]/.test(c)) { out += '<i class="nv">' + italic[c] + '</i>'; }
+      else if (/[φψ]/.test(c)) { out += '<i class="nd">' + italic[c] + '</i>'; }
+      else if (c == '*' || c == '⁺' || k >= 0) { out += '<sup class="ns' + (c == '*' ? ' nstar' : '') + '">' + (c == '*' ? '⋆' : c == '⁺' ? '+' : k) + '</sup>'; }
+      else if (c == '∨' || c == '∧' || c == '=') { out += '<span class="ns no' + (c == '∧' ? ' nand' : '') + '">' + c + '</span>'; }
+      else { out += '<span class="ns' + (c == '_' ? ' ndot' : c == '…' ? ' nrest' : '') + '">' + c + '</span>'; }
+    }
+    return out;
+  }
+  return {parse: parse, toRegexes: toRegexes, fits: fits, toHtml: toHtml};
+})();
+if (typeof module !== 'undefined') { module.exports = Notation; }
 function checkRules() {
   var ii;
   var debug = [];
 
   function check(str, axis, idx) {
     var rule = board_data[axis][idx];
-    var regex = new RegExp('^(?:' + rule + ')$');
-    var match = str.match(regex);
-    if (match) {
-      $('#rule_' + axis + '_' + idx).removeClass('nomatch');
-      $('#rule_' + axis + '_' + idx).addClass('match');
-    } else {
-      $('#rule_' + axis + '_' + idx).removeClass('match');
-      $('#rule_' + axis + '_' + idx).addClass('nomatch');
-    }
+    var match = clueFits(board_data, rule, str);
+    judge('rule_' + axis + '_' + idx, str, match);
     debug.push(axis + idx + ': ' + str + (match?' (match)':'') );
   }
 
@@ -3286,7 +3269,7 @@ function ruleDisplay(axis, idx) {
     open = '<span ondblclick="editRule(\'' + axis + '\', ' + idx + ');">';
     close = '</span>';
   }
-  var text = open + '<span class="rule_text">' + escapeHtml(board_data[axis][idx]) + '</span>' + close;
+  var text = open + '<span class="rule_text">' + clueHtml(axis, idx) + '</span>' + close;
   var num = '<span class="rule_num">' + ruleNumber(axis, idx) + '</span>';
   // on the end furthest from the board
   return axis == 'y' ? num + text : text + num;
@@ -3421,7 +3404,7 @@ function starsHtml(n) {
 function boardSolved(board, rows) {
   var sz = Number(board.size), m = (sz - 1) / 2, ok = rows.length == sz;
   $.each(rows, function(_, row) { if (row.indexOf('?') >= 0) { ok = false; } });
-  function fits(clue, str) { return new RegExp('^(?:' + clue + ')$').test(str); }
+  function fits(clue, str) { return clueFits(board, clue, str); }
   for (var i = 0; ok && i < sz; ++i) {
     var x = '', z = '';
     for (var j = 0; j < sz; ++j) {
@@ -3461,7 +3444,7 @@ function boardPicture(board, rows, solved) {
 function drawMenu() {
   var html = '<button class="help_button" type="button" aria-label="Help" title="Help">?</button><h1>RegEx Crossword</h1>';
   $.each(catalogue, function(_, section) {
-    html += '<section><h2>' + escapeHtml(section.title) + '<code>' + escapeHtml(section.example) + '</code></h2><ul>';
+    html += '<section><h2>' + escapeHtml(section.title) + '<code>' + Notation.toHtml(section.example) + '</code></h2><ul>';
     $.each(section.puzzles, function(_, p) {
       var board = all_boards[p.id], data = localLoad('xword_data_' + p.id);
       var rows = data && data.rows || [], solved = rows.length > 0 && boardSolved(board, rows);
@@ -3545,7 +3528,10 @@ function openBoard() {
     });
     // with several rings, colour and cell count tell them apart
     $('#rings').append('<div class="ring_row ring-' + idx + '">'
-      + '<span class="rule rule_r" id="rule_r_' + idx + '"><span class="rule_text">' + escapeHtml(ring.clue) + '</span></span></div>');
+      + '<span class="rule rule_r" id="rule_r_' + idx + '"><span class="rule_text">' + clueHtml('r', idx) + '</span></span></div>');
+  });
+  $.each(board_data.defs || {}, function(name, text) {
+    $('#rings').append('<div class="def_row">' + Notation.toHtml(name + '=' + text) + '</div>');
   });
   $('.cell_input').change(onInputChange);
   $('.cell_input').keyup(onInputChange);
@@ -4155,18 +4141,18 @@ $(function() {
 @font-face{font-family:'Fira Mono';font-weight:700;src:url(data:font/woff2;base64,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) format("woff2")}
 @font-face{font-family:'Fira Sans';font-weight:400;src:url(data:font/woff2;base64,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) format("woff2")}
 :root {
-  --bg: #1a1a1a;
-  --panel: #252525;
-  --line: #4a4a4a;
-  --cell: #2a2a2a;
-  --cell-focus: #656565;
-  --hint-fill: #403b1c;
-  --hint-fill-focus: #625927;
-  --text: #dedede;
-  --soft: #9b9b9b;
-  --off: #555555;
-  --match: #8fc28a;
-  --nomatch: #cfcfcf;
+  --bg: #0f1b20;
+  --panel: #172830;
+  --line: #38545f;
+  --cell: #1e323b;
+  --cell-focus: #4f7686;
+  --hint-fill: #3d3d20;
+  --hint-fill-focus: #625e2c;
+  --text: #dde8ea;
+  --soft: #8ea6ae;
+  --off: #47626d;
+  --match: #8ed694;
+  --nomatch: #cad8dc;
   --hint: #f0c95a;
   --ui: "Fira Sans", "Segoe UI", sans-serif;
   --mono: "Fira Mono", Menlo, Consolas, monospace;
@@ -4226,14 +4212,14 @@ body
 #menu a { display: block; color: var(--text); text-decoration: none; text-align: center; font-size: 15px; }
 #menu a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
 #menu svg { display: block; width: 104px; height: 104px; margin: 0 auto 6px; }
-#menu path { fill: #333333; }
+#menu path { fill: #223842; }
 #menu path.in-ring { fill: color-mix(in srgb, rgb(var(--ring)) 60%, var(--cell)); }
-#menu path.full { fill: #9a9a9a; }
+#menu path.full { fill: #8ea6ae; }
 #menu .solved path { fill: var(--match); }
 #menu a:hover svg { filter: brightness(1.25); }
 #menu a:hover .title { text-decoration: underline; }
 #menu .title { display: block; margin-bottom: 3px; }
-.stars { font-size: 12px; letter-spacing: 1px; color: #454545; white-space: nowrap; }
+.stars { font-size: 12px; letter-spacing: 1px; color: #2f4d5a; white-space: nowrap; }
 .stars span { color: var(--hint); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #footer {
@@ -4282,12 +4268,12 @@ body
 .help_ring path.start { fill: #a9b6da; }
 .help_ring path.turn { fill: none; stroke: var(--soft); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .help_ring text { fill: #ffffff; font: 17px var(--ui); text-anchor: middle; }
-.help_ring path.start + text { fill: #1a1a1a; }
+.help_ring path.start + text { fill: #0f1b20; }
 #help_close { position: sticky; top: 0; float: right; margin: -8px -12px 0 0; width: 36px; height: 36px; padding: 0; background: var(--panel); border: 0; color: var(--soft); font: 26px/1 var(--ui); cursor: pointer; }
 #help_close:hover { color: #ffffff; }
 #help_close:focus-visible { outline: 2px solid var(--text); }
 #menu .help_button { float: right; width: 36px; height: 36px; padding: 0; background: var(--panel); border: 0; color: var(--text); font: 18px var(--ui); cursor: pointer; }
-#menu .help_button:hover { background: #353535; }
+#menu .help_button:hover { background: #243c47; }
 @media (max-width: 860px) {
   .help_columns { display: block; }
 }
@@ -4361,7 +4347,7 @@ body
   list-style: none;
 }
 #history li { display: flex; border-bottom: 1px solid var(--line); }
-#history li:hover { background: #303030; }
+#history li:hover { background: #1f343d; }
 #history button {
   background: none;
   border: 0;
@@ -4693,17 +4679,17 @@ span {
 /* the wrappers overlap neighbouring clues and would swallow their taps */
 .phone .rule_parent { pointer-events: none; }
 .phone .rule { pointer-events: auto; }
-#keypad { flex: none; padding: 6px 4px 8px; background: #151515; -webkit-user-select: none; user-select: none; }
+#keypad { flex: none; padding: 6px 4px 8px; background: #0a1317; -webkit-user-select: none; user-select: none; }
 #keypad .keys { display: flex; justify-content: center; }
 #keypad .keys + .keys { margin-top: 6px; }
 #keypad .keys .mid { flex: 1; min-width: 0; margin: 0; }
 #keypad button {
   flex: 0 1 60px; min-width: 0; height: 42px; margin: 0 2px; padding: 0;
-  font-family: var(--ui); font-size: 19px; color: var(--text); background: #353535;
+  font-family: var(--ui); font-size: 19px; color: var(--text); background: #243c47;
   border: 0; border-radius: 3px; touch-action: manipulation;
 }
-#keypad button:active { background: #5a5a5a; }
-#keypad button.fn { flex: 0 0 60px; font-size: 14px; background: #262626; }
+#keypad button:active { background: #587480; }
+#keypad button.fn { flex: 0 0 60px; font-size: 14px; background: #172830; }
 #keypad button.hint-on { background: var(--hint); color: #111; }
 /* full A-Z: ten equal columns, as on a phone keyboard */
 #keypad.full button { flex: 0 0 calc(10% - 4px); }
@@ -4718,6 +4704,51 @@ span {
   .phone #keypad { grid-column: 2; grid-row: 3; }
 }
 
+
+/* Subset of STIX Two Math (SIL Open Font License 1.1) */
+@font-face { font-family: "Notation"; src: url(data:font/woff;base64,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) format("woff"); }
+.ns, .nv, .nd { font-family: "Notation", "Cambria Math", serif; font-weight: 400; font-style: normal; letter-spacing: 0; }
+.ns { color: color-mix(in srgb, currentColor 72%, var(--bg)); }
+.nv { color: #7cc6f2; font-size: 1.16em; margin: 0 1px; }
+.nd { color: #e3a3dc; font-size: 1.16em; margin: 0 1px; }
+.rule.match .nv, .rule.match .nd, .rule.wrong .nv, .rule.wrong .nd { color: inherit; }
+.rule.wrong, .colorblind .rule.wrong { color: #f2708c; font-weight: bold; }
+/* the number becomes a mark, so colour is never the only sign */
+.rule.match .rule_num, .rule.wrong .rule_num { font-size: 0; }
+.rule.match .rule_num::before, .rule.wrong .rule_num::before, .rule_r.match::after, .rule_r.wrong::after { font: 15px/0 "Notation", serif; color: color-mix(in srgb, currentColor 80%, var(--bg)); }
+.rule.match .rule_num { color: var(--match); }
+.rule.wrong .rule_num { color: #f2708c; }
+.rule.match .rule_num::before { content: "✓"; }
+.rule.wrong .rule_num::before { content: "×"; font-size: 19px; }
+.rule_r.match::after { content: "✓"; margin-left: 8px; }
+.rule_r.wrong::after { content: "×"; margin-left: 8px; }
+sup.ns { font-size: 0.8em; line-height: 0; vertical-align: 0.46em; margin: 0 2px 0 1px; }
+sup.nstar { font-size: 0.68em; vertical-align: 0.6em; }
+.ndot { font-family: var(--mono); margin: 0 2px; position: relative; top: -0.06em; }
+.nrest { margin: 0 3px; }
+.ndot + sup.ns { margin-left: -1px; }
+sub.nv { font-size: 0.78em; line-height: 0; vertical-align: -0.3em; margin: 0 2px 0 0; }
+.nv, .nd, .ns { line-height: 0; }
+.no { margin: 0 0.28em; }
+/* every clue on the middle line of its cells, starting equally far from the board */
+.rule.top { translate: 6.0px 0.2px; }
+.rule.side.rule_x { translate: 2.3px -9.8px; }
+.rule.side.rule_z { translate: 1.2px 4.2px; }
+.rule.bottom { translate: 4.9px -1.4px; }
+.rule.leftside { translate: -1.0px -8.5px; }
+.rule_num { color: #587480; }
+.nand { margin: 0 0.5em; }
+.rule_text { font-size: 19px; }
+.def_row { padding: 2px 16px; font-family: var(--mono); font-size: 22px; white-space: nowrap; }
+.phone .def_row { font-size: 18px; padding: 5px 12px; }
+/* on one line with the title */
+#menu .help_button { margin-top: 24px; }
+#help .help_note { margin-top: 12px; max-width: 30em; }
+#help code { font-size: 15px; }
+#help td:last-child { white-space: nowrap; }
+html:not(.phone) #help { max-width: min(1000px, calc(100vw - 32px)); }
+@media (min-width: 900px) { .help_columns { grid-template-columns: minmax(290px, 1fr) auto; } }
+.phone #rings { display: flex; justify-content: center; }
 </style>
   </head>
   <body>
@@ -4743,7 +4774,7 @@ span {
     <dialog id="help" aria-labelledby="help_title">
       <button id="help_close" type="button" aria-label="Close">&times;</button>
       <h2 id="help_title" tabindex="-1" autofocus>How to play</h2>
-      <p>Fill in the board so that every clue fits its whole line. Each clue reads in the direction it&rsquo;s written, and turns green when its line fits.</p>
+      <p>Fill in the board so that every clue fits its whole line. Each clue reads in the direction it&rsquo;s written, and once the line is full it turns green if it fits, or red if it doesn&rsquo;t.</p>
       <div class="help_columns">
       <div>
       <h3>Controls</h3>
@@ -4762,27 +4793,31 @@ span {
       <h3>Rings</h3>
       <div class="help_ring">
         <svg viewBox="4 0 112 112" class="ring-0" role="img" aria-label="A ring of six cells, clockwise from the marked one: A, A, B, C, C, C"><path d="M43.0 8.1l16.0 9.2v18.5l-16.0 9.2l-16.0 -9.2v-18.5z"/><text x="43.0" y="32.6">C</text><path d="M77.0 8.1l16.0 9.2v18.5l-16.0 9.2l-16.0 -9.2v-18.5z"/><text x="77.0" y="32.6">C</text><path class="start" d="M94.0 37.5l16.0 9.2v18.5l-16.0 9.2l-16.0 -9.2v-18.5z"/><text x="94.0" y="62.0">A</text><path d="M77.0 67.0l16.0 9.2v18.5l-16.0 9.2l-16.0 -9.2v-18.5z"/><text x="77.0" y="91.4">A</text><path d="M43.0 67.0l16.0 9.2v18.5l-16.0 9.2l-16.0 -9.2v-18.5z"/><text x="43.0" y="91.4">B</text><path d="M26.0 37.5l16.0 9.2v18.5l-16.0 9.2l-16.0 -9.2v-18.5z"/><text x="26.0" y="62.0">C</text><path class="turn" d="M68 52a9 9 0 1 0 -1 11M68 45v7h-7"/></svg>
-        <p>A ring clue goes once round the cells in its colour, clockwise. You aren&rsquo;t told where it starts. Here, <code>A*B*C*</code> starts at the light cell.</p>
+        <p>A ring clue goes once round the cells in its colour, clockwise. You aren&rsquo;t told where it starts. Here, <code>A<sup class="ns nstar">⋆</sup>B<sup class="ns nstar">⋆</sup>C<sup class="ns nstar">⋆</sup></code> starts at the light cell.</p>
       </div>
       </div>
       <div>
       <h3>Symbols</h3>
       <table>
         <tr class="sr"><th>Symbol</th><th>Meaning</th><th>Example</th><th>Fits</th></tr>
-        <tr><th><code>.</code></th><td>any letter</td><td><code>A.C</code></td><td><code>ABC  AXC</code></td></tr>
-        <tr><th><code>[AB]</code></th><td>A or B</td><td><code>[AB]C</code></td><td><code>AC  BC</code></td></tr>
-        <tr><th><code>[^AB]</code></th><td>any letter except A and B</td><td><code>[^AB]C</code></td><td><code>CC  XC</code></td></tr>
-        <tr><th><code>[A-F]</code></th><td>any letter from A to F</td><td><code>X[A-F]</code></td><td><code>XB  XF</code></td></tr>
-        <tr><th><code>A*</code></th><td>any number of As, even none</td><td><code>AB*</code></td><td><code>A  AB  ABBB</code></td></tr>
-        <tr><th><code>A+</code></th><td>one or more As</td><td><code>AB+</code></td><td><code>AB  ABBB</code></td></tr>
-        <tr><th><code>A?</code></th><td>one A or none</td><td><code>AB?C</code></td><td><code>AC  ABC</code></td></tr>
-        <tr><th><code>A{3}</code></th><td>exactly three As</td><td><code>A{3}B</code></td><td><code>AAAB</code></td></tr>
-        <tr><th><code>.*</code></th><td>anything, even nothing</td><td><code>A.*</code></td><td><code>A  AXYZ</code></td></tr>
-        <tr><th><code>AB|CD</code></th><td>AB or CD</td><td><code>(AB|CD)E</code></td><td><code>ABE  CDE</code></td></tr>
-        <tr><th><code>(AB)*</code></th><td>brackets repeat as a whole</td><td><code>(AB)*C</code></td><td><code>C  ABC  ABABC</code></td></tr>
-        <tr><th><code>\1</code></th><td>the same as in the first brackets</td><td><code>(.)X\1</code></td><td><code>AXA  BXB</code></td></tr>
-        <tr><th><code>\2</code></th><td>the same as in the second</td><td><code>(.)(.)\2\1</code></td><td><code>ABBA  XYYX</code></td></tr>
+        <tr><th><code><span class="ns ndot">_</span></code></th><td>any one letter</td><td><code>A<span class="ns ndot">_</span>C</code></td><td><code>ABC</code>, <code>AXC</code></td></tr>
+        <tr><th><code><span class="ns nrest">…</span></code></th><td>anything, even nothing</td><td><code>A<span class="ns nrest">…</span></code></td><td><code>A</code>, <code>AXYZ</code></td></tr>
+        <tr><th><code><span class="ns">[</span>AB<span class="ns">]</span></code></th><td>A or B</td><td><code><span class="ns">[</span>AB<span class="ns">]</span>C</code></td><td><code>AC</code>, <code>BC</code></td></tr>
+        <tr><th><code><span class="ns">¬</span>A</code></th><td>any one letter except A</td><td><code><span class="ns">¬</span>AC</code></td><td><code>BC</code>, <code>XC</code></td></tr>
+        <tr><th><code><span class="ns">¬</span><span class="ns">[</span>AB<span class="ns">]</span></code></th><td>any one letter except A and B</td><td><code><span class="ns">¬</span><span class="ns">[</span>AB<span class="ns">]</span>C</code></td><td><code>CC</code>, <code>XC</code></td></tr>
+        <tr><th><code>A<sup class="ns nstar">⋆</sup></code></th><td>any number of As, even none</td><td><code>AB<sup class="ns nstar">⋆</sup></code></td><td><code>A</code>, <code>ABBB</code></td></tr>
+        <tr><th><code>A<sup class="ns">+</sup></code></th><td>one or more As</td><td><code>AB<sup class="ns">+</sup></code></td><td><code>AB</code>, <code>ABBB</code></td></tr>
+        <tr><th><code>A<span class="ns">?</span></code></th><td>one A or none</td><td><code>AB<span class="ns">?</span>C</code></td><td><code>AC</code>, <code>ABC</code></td></tr>
+        <tr><th><code>A<sup class="ns">3</sup></code></th><td>exactly three As</td><td><code>A<sup class="ns">3</sup>B</code></td><td><code>AAAB</code></td></tr>
+        <tr><th><code>AB<span class="ns no">∨</span>CD</code></th><td>AB or CD</td><td><code><span class="ns">(</span>AB<span class="ns no">∨</span>CD<span class="ns">)</span>E</code></td><td><code>ABE</code>, <code>CDE</code></td></tr>
+        <tr><th><code><span class="ns">(</span>AB<span class="ns">)</span><sup class="ns nstar">⋆</sup></code></th><td>brackets repeat as a whole</td><td><code><span class="ns">(</span>AB<span class="ns">)</span><sup class="ns nstar">⋆</sup>C</code></td><td><code>C</code>, <code>ABABC</code></td></tr>
+        <tr><th><code><span class="ns no nand">∧</span></code></th><td>and: the line fits both sides</td><td><code><span class="ns">[</span>AB<span class="ns">]</span><sup class="ns nstar">⋆</sup><span class="ns no nand">∧</span><span class="ns nrest">…</span>BB</code></td><td><code>ABB</code>, <code>BABB</code></td></tr>
+        <tr><th><code><i class="nv">𝑥</i><i class="nv">𝑦</i><i class="nv">𝑧</i><i class="nv">𝑤</i></code></th><td>any letter, the same one each time</td><td><code><i class="nv">𝑥</i><i class="nv">𝑦</i><i class="nv">𝑦</i><i class="nv">𝑥</i></code></td><td><code>ABBA</code>, <code>CDDC</code></td></tr>
+        <tr><th><code><span class="ns">[</span>AB<span class="ns">]</span><sub class="nv">𝑥</sub></code></th><td>A or B, and every x is then that same letter</td><td><code><span class="ns">[</span>AB<span class="ns">]</span><sub class="nv">𝑥</sub>C<i class="nv">𝑥</i></code></td><td><code>ACA</code>, <code>BCB</code></td></tr>
+        <tr><th><code><span class="ns">(</span><span class="ns ndot">_</span><span class="ns ndot">_</span><span class="ns">?</span><span class="ns">)</span><sub class="nv">𝑝</sub></code></th><td>one or two letters, and every p is then those same letters</td><td><code><span class="ns">(</span><span class="ns ndot">_</span><span class="ns ndot">_</span><span class="ns">?</span><span class="ns">)</span><sub class="nv">𝑝</sub>C<i class="nv">𝑝</i></code></td><td><code>ACA</code>, <code>ABCAB</code></td></tr>
+        <tr><th><code><i class="nd">𝜑</i><i class="nd">𝜓</i></code></th><td>any piece that fits the pattern above the board</td><td><code>C<i class="nd">𝜑</i></code></td><td><code>CAB</code>, <code>CAABB</code></td></tr>
       </table>
+      <p class="help_note">A pattern can contain itself. <code><i class="nd">𝜑</i><span class="ns no">=</span>A<i class="nd">𝜑</i><span class="ns">?</span>B</code> gives AB, then AABB with another AB inside, then AAABBB. <code><i class="nd">𝜓</i><span class="ns no">=</span><i class="nv">𝑥</i><i class="nd">𝜓</i><i class="nv">𝑥</i><span class="ns no">∨</span><span class="ns ndot">_</span></code> reads the same both ways: A, ABA, CABAC.</p>
       </div>
       </div>
     </dialog>
