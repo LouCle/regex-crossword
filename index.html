@@ -2464,7 +2464,14 @@ function onCellKeyDown(event) {
     event.preventDefault();
     toggleHint.call(this);
     rememberValue.call(this);
+  } else if (!event.ctrlKey && !event.metaKey && (event.originalEvent.key || '').length == 1) { // jQuery leaves out key
+    selectLetter.call(this);
   }
+}
+// A cell holds one letter, so keep it selected: the next one typed replaces it.
+// Before each key, and after each input for on-screen keyboards without key codes.
+function selectLetter() {
+  if (!$(this).hasClass('hint')) { this.select(); }
 }
 function onCellBeforeInput(event) {
   if (event.data && event.data.indexOf(' ') >= 0) {
@@ -2476,7 +2483,7 @@ function onCellBeforeInput(event) {
 function rememberValue() {
   $(this).data('prev', this.value);
 }
-function onCellInput() {
+function onCellInput(event) {
   if (this.value.indexOf(' ') >= 0) {
     var prev = $(this).data('prev');
     this.value = prev !== undefined ? prev : this.value.replace(/ /g, '');
@@ -2486,6 +2493,9 @@ function onCellInput() {
     fillLinked(this);
   }
   rememberValue.call(this);
+  if (document.activeElement === this && !(event.originalEvent && event.originalEvent.isComposing)) {
+    selectLetter.call(this);
+  }
 }
 
 // Links: cells known to hold the same letter share a number, stored as
@@ -2739,7 +2749,9 @@ function getData() {
       var v = $('#' + id).val();
       if (v.toUpperCase() !== v) {
         v = v.toUpperCase();
-        $('#' + id).val(v.toUpperCase());
+        $('#' + id).val(v);
+        var el = document.getElementById(id);
+        if (el === document.activeElement) { selectLetter.call(el); }   // the change dropped the selection
       }
       row.push(v || '?');
     }
@@ -3502,6 +3514,7 @@ function openBoard() {
   $('.cell_input').keydown(onCellKeyDown);
   $('.cell_input').each(function() { this.addEventListener('beforeinput', onCellBeforeInput); });
   $('.cell_input').bind('input', onCellInput);
+  $('.cell_input').bind('compositionend', selectLetter);
   applyHints();
   $('.cell_input').each(rememberValue);
   $('.cell_input').focus(rememberValue);
