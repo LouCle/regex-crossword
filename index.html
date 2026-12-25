@@ -1,5 +1,54 @@
 <!DOCTYPE html>
 <html><head>
+<script>
+// For the old address (loucle.github.io/regex-crossword), as the first script in its page.
+// Sends this browser's progress along after the #, which no server sees or logs.
+// It never removes anything here, so nothing is lost if the move goes wrong.
+(function() {
+  var NEW_SITE = 'https://grammagon.com/';
+  var OLD_HOST = 'loucle.github.io';
+  if (location.hostname != OLD_HOST) { return; }   // a copy on someone's computer keeps working
+  // no glimpse of the old page, unless the move doesn't happen
+  var root = document.documentElement;
+  root.style.visibility = 'hidden';
+  setTimeout(function() { root.style.visibility = ''; }, 4000);
+  var KINDS = { data: 'rows', hints: 'hints', links: 'links', done: 'done' };
+  var puzzles = {}, any = false, gone = false;
+  try {
+    for (var i = 0; i < localStorage.length; ++i) {
+      var key = localStorage.key(i), m = /^xword_(data|hints|links|done)_(.+)$/.exec(key);
+      if (!m) { continue; }
+      try {
+        var v = JSON.parse(localStorage.getItem(key));
+        if (m[1] == 'data') { v = v && v.rows; }
+        if (!v) { continue; }
+        (puzzles[m[2]] = puzzles[m[2]] || {})[KINDS[m[1]]] = v;
+        any = true;
+      } catch (e) {}
+    }
+  } catch (e) {}
+
+  function go(hash) {
+    if (gone) { return; }
+    gone = true;
+    location.replace(NEW_SITE + location.search + hash);
+  }
+  function send(kind, bytes) {
+    var bin = '';
+    for (var i = 0; i < bytes.length; ++i) { bin += String.fromCharCode(bytes[i]); }
+    go('#import=' + kind + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''));
+  }
+  if (!any) { go(''); return; }
+  var plain = new TextEncoder().encode(JSON.stringify(puzzles));
+  if (!window.CompressionStream) { send('j', plain); return; }
+  try {
+    new Response(new Blob([plain]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()
+      .then(function(b) { send('z', new Uint8Array(b)); })
+      .catch(function() { send('j', plain); });
+  } catch (e) { send('j', plain); }
+})();
+</script>
+<link rel="canonical" href="https://grammagon.com/">
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
     <title>RegEx Crossword</title>
     <!-- meta http-equiv="refresh" content="1" -->
